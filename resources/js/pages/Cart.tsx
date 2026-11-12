@@ -130,11 +130,12 @@ export function Cart({ account = false }: { account?: boolean }) {
                 Revisa los productos marcados antes de continuar.
               </p>
             )}
-            {checking ? (
-              <button type="button" className="flow-button" disabled>
+            {checking && (
+              <p className="flow-note" role="status">
                 Verificando disponibilidad…
-              </button>
-            ) : issues.size > 0 ? (
+              </p>
+            )}
+            {issues.size > 0 ? (
               <button type="button" className="flow-button" disabled>
                 Continuar con la compra
               </button>
