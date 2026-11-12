@@ -1,66 +1,43 @@
-import { publicBrand } from '../lib/productPresentation';
 import { useState } from 'react';
 import { categoryIcon } from '../lib/categoryIcon';
-import { referencePhoto } from '../lib/catalogPhotos';
-import { catalogPhotoFrames } from '../lib/catalogPhotoFrames';
 import type { Product } from '../types';
+
+/**
+ * Photos in the platform's products/referencial folder show the kind of product, not the exact
+ * item (stock photos until the real ones arrive), so the store labels them.
+ */
+export const isReferencePhoto = (url?: string | null) =>
+  Boolean(url && /\/images\/products\/referencial\//.test(url));
 
 /** Product photo; without one (or if it fails to load) the icon of its category and its brand. */
 export function ProductImage({
   product,
   loading = 'lazy',
+  badge = true,
 }: {
   product: Product;
   loading?: 'lazy' | 'eager';
+  /** Small thumbnails (cart lines, dialogs) hide the "Imagen referencial" label. */
+  badge?: boolean;
 }) {
-  const [failedSources, setFailedSources] = useState<string[]>([]);
-  const reference = referencePhoto(product);
-  const source = reference && !failedSources.includes(reference) ? reference : product.imageUrl;
-  const isReference = source === reference && Boolean(reference);
-  const frame = reference
-    ? catalogPhotoFrames[reference.slice('/examples/catalog-photos/'.length)]
-    : undefined;
-  const [left, top, width, height, sourceAspect] = frame ?? [0, 0, 1, 1, 1];
-  const aspect = (width * sourceAspect) / height;
-  const photo =
-    source && !failedSources.includes(source) ? (
+  const [failedSource, setFailedSource] = useState<string | null>(null);
+  const source = product.imageUrl;
+  const reference = isReferencePhoto(source);
+  return source && failedSource !== source ? (
+    <>
       <img
         src={source}
         alt={product.name}
         loading={loading}
-        style={
-          isReference
-            ? {
-                width: `${100 / width}%`,
-                height: `${100 / height}%`,
-                left: `${(-100 * left) / width}%`,
-                top: `${(-100 * top) / height}%`,
-              }
-            : undefined
-        }
-        onError={() => setFailedSources((previous) => [...previous, source])}
+        className={reference ? 'is-reference-photo' : undefined}
+        onError={() => setFailedSource(source)}
       />
-    ) : (
-      <span className="image-fallback">
-        <img src={categoryIcon(product.category ?? '')} alt="" />
-        {publicBrand(product) && <small>{publicBrand(product)}</small>}
-      </span>
-    );
-  return isReference ? (
-    <span className="product-reference-photo">
-      <span className="product-photo-frame">
-        <span
-          className="product-photo-crop"
-          style={{
-            width: `min(100cqw, ${100 * aspect}cqh)`,
-            height: `min(100cqh, ${100 / aspect}cqw)`,
-          }}
-        >
-          {photo}
-        </span>
-      </span>
-    </span>
+      {reference && badge && <span className="reference-badge">Imagen referencial</span>}
+    </>
   ) : (
-    photo
+    <span className="image-fallback">
+      <img src={categoryIcon(product.category ?? '')} alt="" />
+      {product.brand && <small>{product.brand}</small>}
+    </span>
   );
 }

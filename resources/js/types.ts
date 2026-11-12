@@ -284,6 +284,10 @@ export type StaffAccount = {
   validatedAt: string | null;
   lastLoginAt: string | null;
   createdAt: string | null;
+  /** Effective staff permissions (empty for customers). */
+  permissions?: string[];
+  /** True when the superadmin chose this admin's permissions instead of the standard set. */
+  customPermissions?: boolean;
 };
 export type NewAdmin = {
   email: string;
@@ -350,16 +354,45 @@ export type Profile = {
 export type SignUp = {
   firstName: string;
   lastName: string;
-  documentType: DocumentType;
-  documentNumber: string;
   phone: string;
   email: string;
   password: string;
-  password_confirmation: string;
+  contactConsent: boolean;
+  termsAccepted: boolean;
 };
 export type CartLine = { product: Product; quantity: number };
 
 /** Entities returned as-is by supplier-service. */
+/** A sheet of the virtual Libro de Reclamaciones, as the consumer fills it in. */
+export type ComplaintInput = {
+  type: 'RECLAMO' | 'QUEJA';
+  consumerName: string;
+  documentType: 'DNI' | 'CE' | 'PASAPORTE' | 'RUC';
+  documentNumber: string;
+  address: string;
+  phone: string;
+  email: string;
+  guardianName?: string;
+  itemType: 'PRODUCTO' | 'SERVICIO';
+  itemDescription: string;
+  amount?: string;
+  orderReference?: string;
+  detail: string;
+  consumerRequest: string;
+  accepted: boolean;
+};
+
+export type Complaint = Omit<ComplaintInput, 'accepted' | 'amount'> & {
+  id: string;
+  code: string;
+  amount: string | null;
+  status: 'PENDING' | 'ANSWERED';
+  response: string | null;
+  respondedAt: string | null;
+  dueOn: string;
+  createdAt: string;
+};
+
 export type Supplier = {
   id: string;
   name: string;
@@ -367,6 +400,49 @@ export type Supplier = {
   active: boolean;
   minIntervalMinutes: number;
 };
+/** Reference prices (soles, IGV included) and the selling price they suggest. */
+export type PriceSuggestion = {
+  productId: string;
+  sku: string;
+  name: string;
+  category: string | null;
+  active: boolean;
+  currentPrice: string;
+  referencePrice: string;
+  referenceSource: string;
+  checkedAt: string | null;
+  references: { source: string; price: string; status: PriceReferenceStatus }[];
+  categoryMargin: string | null;
+  currentMargin: string;
+  suggestedPrice: string | null;
+  /** UP / DOWN: a change to review · OK: already at the suggestion · REVIEWED: approved or ignored for this cost. */
+  status: 'UP' | 'DOWN' | 'OK' | 'REVIEWED' | 'NO_MARGIN';
+};
+export type PriceReferenceStatus = 'PENDING' | 'OK' | 'MANUAL' | 'ERROR' | 'SUPPLIER';
+export type PriceSource = {
+  id: string;
+  name: string;
+  host: string;
+  active: boolean;
+  links: number;
+};
+export type PriceReference = {
+  id: string;
+  productId: string;
+  product: string;
+  sku: string;
+  sourceId: string;
+  source: string;
+  sourceActive: boolean;
+  /** Price that arrives with a supplier CSV sync: not read from a website nor typed by hand. */
+  fromSupplier: boolean;
+  url: string;
+  price: string | null;
+  status: PriceReferenceStatus;
+  error: string | null;
+  checkedAt: string | null;
+};
+export type CategoryMargin = { categoryId: string; category: string; margin: string | null };
 export type SupplierJob = {
   id: string;
   supplier: Supplier;

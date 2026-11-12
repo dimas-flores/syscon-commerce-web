@@ -10,11 +10,13 @@ import { ChatIcon, SearchIcon } from '../components/icons';
 import {
   catalogParams,
   catalogPriceBounds,
+  catalogSearchQuery,
   filterProducts,
   groupProducts,
   pageNumbers,
   paginate,
   readFilters,
+  relatedSearches,
   sortOptions,
   type CatalogFilters,
 } from '../lib/catalog';
@@ -153,6 +155,7 @@ export function Catalog() {
     window.scrollTo({ top: 0 });
   };
   const chips = appliedFilters(filters);
+  const related = useMemo(() => relatedSearches(data ?? [], filters.query), [data, filters.query]);
 
   return (
     <div className="container catalog-page">
@@ -205,6 +208,18 @@ export function Catalog() {
           ) : null}
         </div>
       )}
+      {related.length > 0 && (
+        <nav className="catalog-related" aria-label="Búsquedas relacionadas">
+          <strong>Búsquedas relacionadas:</strong>
+          <ul>
+            {related.map((term) => (
+              <li key={term}>
+                <Link to={`/catalogo${catalogSearchQuery('', term)}`}>{term}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {loading ? (
         <CatalogLoading size={size} />
@@ -221,8 +236,6 @@ export function Catalog() {
             filters={filters}
             categories={facets.categories}
             brands={facets.brands}
-            total={facets.total}
-            inStock={facets.inStock}
             priceBounds={facets.bounds}
             results={facets.results.length}
             open={filtersOpen}

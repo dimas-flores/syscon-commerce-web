@@ -3,12 +3,14 @@ import { permissions, type Permission } from '../../lib/auth';
 import { ActivityAdmin } from './ActivityAdmin';
 import { BillingAdmin } from './BillingAdmin';
 import { CashRegister } from './CashRegister';
+import { ComplaintsAdmin } from './ComplaintsAdmin';
 import { Dashboard } from './Dashboard';
 import { DirectSale } from './DirectSale';
 import { InternalUseAdmin } from './InternalUseAdmin';
 import { InventoryAdmin } from './InventoryAdmin';
 import { OrdersAdmin } from './OrdersAdmin';
 import { PaymentsAdmin } from './PaymentsAdmin';
+import { PricingAdmin } from './PricingAdmin';
 import { ProductBulkAdmin } from './ProductBulkAdmin';
 import { ProductImagesAdmin } from './ProductImagesAdmin';
 import { ProductsAdmin } from './ProductsAdmin';
@@ -75,6 +77,14 @@ export const sections: Section[] = [
     element: <ProductImagesAdmin />,
   },
   {
+    path: 'precios',
+    description: 'Comparar precios con las webs de otras empresas y aprobar los ajustes sugeridos.',
+    label: 'Precios de referencia',
+    group: 'Catálogo',
+    permission: permissions.catalogWrite,
+    element: <PricingAdmin />,
+  },
+  {
     path: 'proveedores',
     description: 'Gestionar proveedores y consultar sus actualizaciones.',
     label: 'Proveedores',
@@ -138,6 +148,14 @@ export const sections: Section[] = [
     group: 'Ventas',
     permission: permissions.paymentsConfirm,
     element: <PaymentsAdmin />,
+  },
+  {
+    path: 'reclamaciones',
+    description: 'Atender las hojas del Libro de Reclamaciones dentro del plazo legal.',
+    label: 'Libro de Reclamaciones',
+    group: 'Ventas',
+    permission: permissions.ordersManage,
+    element: <ComplaintsAdmin />,
   },
   {
     path: 'facturacion',

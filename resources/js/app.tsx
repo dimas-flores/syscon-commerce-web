@@ -1,3 +1,4 @@
+import { IdleSession } from './components/IdleSession';
 import { StrictMode, lazy, Suspense, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
@@ -33,6 +34,13 @@ const Backoffice = lazy(() =>
   import('./pages/backoffice/Backoffice').then((module) => ({ default: module.Backoffice })),
 );
 const About = lazy(() => import('./pages/About').then((module) => ({ default: module.About })));
+const Ficon = lazy(() => import('./pages/Ficon').then((module) => ({ default: module.Ficon })));
+const InfoPage = lazy(() =>
+  import('./pages/InfoPage').then((module) => ({ default: module.InfoPage })),
+);
+const Complaints = lazy(() =>
+  import('./pages/Complaints').then((module) => ({ default: module.Complaints })),
+);
 const Recover = lazy(() =>
   import('./pages/Recover').then((module) => ({ default: module.Recover })),
 );
@@ -67,7 +75,14 @@ function StoreRoutes() {
           <Route path="/" element={<Home />} />
           <Route path="/catalogo" element={<Catalog />} />
           <Route path="/producto/:id" element={<ProductPage />} />
-          <Route path="/carrito" element={<Cart />} />
+          <Route
+            path="/carrito"
+            element={
+              <RequireAuth>
+                <Cart />
+              </RequireAuth>
+            }
+          />
           <Route
             path="/checkout"
             element={
@@ -91,6 +106,15 @@ function StoreRoutes() {
           <Route path="/informacion-de-compra" element={<PurchaseInformation />} />
           <Route path="/propuesta-fotos" element={<CatalogPhotoProposal />} />
           <Route path="/cotizacion" element={<Quote />} />
+          <Route path="/libro-de-reclamaciones" element={<Complaints />} />
+          <Route path="/ficon" element={<Ficon />} />
+          <Route path="/trabaja-con-nosotros" element={<InfoPage slug="trabaja-con-nosotros" />} />
+          <Route
+            path="/terminos-y-condiciones"
+            element={<InfoPage slug="terminos-y-condiciones" />}
+          />
+          <Route path="/privacidad" element={<InfoPage slug="privacidad" />} />
+          <Route path="/accesibilidad" element={<InfoPage slug="accesibilidad" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
@@ -113,6 +137,7 @@ function App() {
   return (
     <StateProvider>
       <BrowserRouter>
+        <IdleSession />
         <AddToCartProvider>
           <Suspense fallback={<Loading />}>
             <PasswordGate>

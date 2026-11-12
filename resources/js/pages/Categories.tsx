@@ -1,3 +1,4 @@
+import { categoryPhoto } from '../lib/categoryPhoto';
 import { ContentDisclosure } from '../components/shared/ContentDisclosure';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -19,6 +20,7 @@ import { useConfirmAdd } from '../components/cart/AddToCartDialog';
 import type { Product } from '../types';
 import { useData, ErrorBox, Loading, Empty } from '../ui';
 import '../../css/categories.css';
+import { isServicePlan, planInquiryUrl } from '../lib/servicePlans';
 
 const byCategory = (name: string) =>
   `/catalogo?${catalogParams.category}=${encodeURIComponent(name)}`;
@@ -67,18 +69,23 @@ function ShowcaseCard({ product }: { product: Product }) {
         {product.name}
       </Link>
       <p className="showcase-card-price">
-        <strong>{money(Number(product.price))}</strong> inc. IGV
+        <strong>{money(Number(product.price))}</strong>{' '}
+        {isServicePlan(product) ? 'al mes' : 'inc. IGV'}
       </p>
       <div className="showcase-card-actions">
         <Link to={url}>Ver detalle</Link>
-        <button
-          type="button"
-          onClick={() => add(product)}
-          disabled={!available}
-          aria-label={`Agregar ${product.name} al carrito`}
-        >
-          <CartIcon size={14} /> Agregar
-        </button>
+        {isServicePlan(product) ? (
+          <Link to={planInquiryUrl(product)}>Consultar</Link>
+        ) : (
+          <button
+            type="button"
+            onClick={() => add(product)}
+            disabled={!available}
+            aria-label={`Agregar ${product.name} al carrito`}
+          >
+            <CartIcon size={14} /> Agregar
+          </button>
+        )}
       </div>
     </article>
   );
@@ -204,8 +211,19 @@ export function Categories() {
                   return (
                     <li key={category.name}>
                       <Link to={byCategory(category.name)}>
-                        <span className="category-tile-media">
-                          {sample && <ProductImage product={sample} />}
+                        <span
+                          className={`category-tile-media${categoryPhoto(category.name) ? ' is-photo' : ''}`}
+                        >
+                          {categoryPhoto(category.name) ? (
+                            <img
+                              src={categoryPhoto(category.name)!}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : (
+                            sample && <ProductImage product={sample} />
+                          )}
                         </span>
                         <span className="category-tile-tag">
                           <img src={categoryIcon(category.name)} alt="" />
