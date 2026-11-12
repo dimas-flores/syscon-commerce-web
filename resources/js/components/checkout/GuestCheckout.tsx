@@ -2,8 +2,9 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PageHero, PageSection } from '../layout/PageHero';
 import { api } from '../../services/api';
-import { useShop } from '../../state';
+import { money, useShop } from '../../state';
 import { Loading } from '../../ui';
+import { OrderSummary } from '../cart/OrderSummary';
 
 /**
  * The checkout does not require an account: without a session it asks for the contact details
@@ -11,7 +12,7 @@ import { Loading } from '../../ui';
  * can sign in instead.
  */
 export function GuestCheckout({ children }: { children: ReactNode }) {
-  const { user, loadingUser, reloadUser } = useShop();
+  const { user, loadingUser, reloadUser, cart } = useShop();
   const location = useLocation();
   const [form, setForm] = useState({
     email: '',
@@ -53,7 +54,7 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
         title="Finaliza tu compra"
         text="Déjanos tus datos de contacto para registrar tu pedido. No necesitas crear una cuenta."
       />
-      <div className="container">
+      <div className="container checkout-layout">
         <PageSection title="Tus datos de contacto">
           <form className="guest-form" onSubmit={submit}>
             <label>
@@ -128,6 +129,29 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
               </Link>
             </p>
           </form>
+        </PageSection>
+        <PageSection title="Tu pedido" soft>
+          {cart.length === 0 ? (
+            <p className="flow-note">
+              Tu carrito está vacío. <Link to="/catalogo">Ver productos</Link>
+            </p>
+          ) : (
+            <OrderSummary lines={cart} totalLabel="Total a pagar">
+              <ul className="checkout-lines">
+                {cart.map(({ product, quantity }) => (
+                  <li key={product.id} className="checkout-line">
+                    <span>
+                      {product.name} × {quantity}
+                    </span>
+                    <strong>{money(Number(product.price) * quantity)}</strong>
+                  </li>
+                ))}
+              </ul>
+              <Link className="link-button" to="/carrito">
+                Editar carrito
+              </Link>
+            </OrderSummary>
+          )}
         </PageSection>
       </div>
     </>

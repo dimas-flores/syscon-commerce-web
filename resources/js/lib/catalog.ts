@@ -1,3 +1,4 @@
+import { publicProductCode } from './productPresentation';
 import type { Product } from '../types';
 
 export type CatalogGroup = { name: string; count: number };
@@ -17,7 +18,7 @@ export function productSpecifications(value?: string | null) {
 }
 
 export function productInquiryUrl(product: Pick<Product, 'name' | 'sku'>) {
-  return `/contacto?${new URLSearchParams({ producto: product.name, sku: product.sku })}#formulario`;
+  return `/contacto?${new URLSearchParams({ producto: product.name, sku: publicProductCode(product) })}#formulario`;
 }
 
 /** Groups the catalog by category or brand, most populated first. */
