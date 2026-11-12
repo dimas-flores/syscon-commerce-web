@@ -26,9 +26,9 @@ const fallback: Storefront = {
     address: 'Jr. 19 de Febrero, Mza. B5, lote 8, distrito de San Miguel, provincia de San Román, Puno',
     phone: '+51 951 520 380',
     phoneHref: 'tel:+51951520380',
-    email: 'soporte@syscon.pe',
-    // Correo público provisional (dominio syscon.pe del perfil de WhatsApp). Confirmar que el buzón exista.
-    salesEmail: 'soporte@syscon.pe',
+    email: 'sysconficon@gmail.com',
+    // Correo oficial de la empresa (confirmado por la empresa).
+    salesEmail: 'sysconficon@gmail.com',
     // WhatsApp Business de Grupo Syscon (perfil verificado por la empresa).
     whatsappLabel: '+51 951 520 380',
     whatsappHref: 'https://wa.me/51951520380',
