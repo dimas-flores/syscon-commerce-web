@@ -8,6 +8,7 @@ import { useShop } from '../state';
 import { AccountLayout } from '../components/account/AccountLayout';
 import { useAccountPath } from '../hooks/useAccountPath';
 import { ShoppingBackLink } from '../components/shared/ShoppingBackLink';
+import { reservationNote } from '../lib/cart';
 import { useQuote } from '../lib/quote';
 import { api } from '../services/api';
 import { Empty, useData } from '../ui';
@@ -34,9 +35,6 @@ export function Cart({ account = false }: { account?: boolean }) {
   const quote = useQuote();
   const methods = useData(api.paymentMethods);
   const hours = methods.data?.reservationHours;
-  const reservationNote = hours
-    ? `Al crear tu pedido reservamos tus productos por ${hours} horas. El precio final se confirma en ese momento.`
-    : undefined;
   const navigate = useNavigate();
   const quoteCart = () => {
     for (const line of cart) quote.add(line.product, line.quantity);
@@ -119,7 +117,7 @@ export function Cart({ account = false }: { account?: boolean }) {
           </ul>
         </PageSection>
         <PageSection title="Resumen de compra" soft>
-          <OrderSummary lines={cart} note={reservationNote}>
+          <OrderSummary lines={cart} note={reservationNote(hours)}>
             {!user && (
               <p className="flow-note">
                 Puedes comprar sin crear una cuenta; solo te pedimos tus datos de contacto.

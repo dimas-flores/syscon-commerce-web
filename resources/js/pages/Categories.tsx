@@ -126,7 +126,7 @@ export function Categories() {
                   </div>
                 </div>
                 <ul className="brand-tiles">
-                  {summary.brands.slice(0, 8).map((brand) => (
+                  {summary.brands.map((brand) => (
                     <li key={brand.name}>
                       <Link to={byBrand(brand.name)}>
                         <i>
