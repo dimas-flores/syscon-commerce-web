@@ -49,14 +49,11 @@ export function Contact() {
       <div className="container">
         <section className="contact-hero" aria-labelledby="contact-title">
           <div>
-            <p className="contact-eyebrow">CANAL OFICIAL DE ATENCIÓN</p>
             <h1 id="contact-title">¿Cómo podemos ayudarte?</h1>
             <p className="contact-hero-lead">
               Ventas, cotizaciones, soporte técnico y consultas sobre tus pedidos.
             </p>
-            <p className="contact-hero-note">
-              Elige el canal que te resulte más cómodo.
-            </p>
+            <p className="contact-hero-note">Elige el canal que te resulte más cómodo.</p>
           </div>
           <ul>
             <li>
@@ -79,7 +76,6 @@ export function Contact() {
             <i className="is-green">
               <ChatIcon size={22} />
             </i>
-            <p className="contact-eyebrow">ATENCIÓN COMERCIAL</p>
             <h2>WhatsApp</h2>
             <p>Escríbenos para consultar disponibilidad y solicitar una cotización.</p>
             <code>{whatsapp.label}</code>
@@ -91,7 +87,6 @@ export function Contact() {
             <i>
               <PhoneIcon size={22} />
             </i>
-            <p className="contact-eyebrow">ATENCIÓN TELEFÓNICA</p>
             <h2>Llamada Directa</h2>
             <p>Comunícate directamente con nuestro equipo de atención comercial y soporte.</p>
             <code>{company.phone}</code>
@@ -103,7 +98,6 @@ export function Contact() {
             <i>
               <MailIcon size={22} />
             </i>
-            <p className="contact-eyebrow">CORREO</p>
             <h2>Correo Electrónico</h2>
             <p>Envíanos tu consulta, requerimientos o pliegos de licitaciones formales.</p>
             <code>{company.email}</code>
@@ -115,7 +109,6 @@ export function Contact() {
             <i className="is-indigo">
               <HeadsetIcon size={22} />
             </i>
-            <p className="contact-eyebrow">AYUDA SOBRE TUS PRODUCTOS</p>
             <h2>Soporte técnico</h2>
             <p>¿Asistencia técnica para activación o instalación de tus productos?</p>
             <a href="#formulario" className="is-teal">
@@ -130,7 +123,6 @@ export function Contact() {
           <ContentDisclosure title="Datos de la empresa y cobertura">
             <aside className="contact-side">
               <section className="contact-info" aria-labelledby="contact-info-title">
-                <p className="contact-eyebrow">CENTRO DE OPERACIONES</p>
                 <h2 id="contact-info-title">Información Corporativa</h2>
                 <ul>
                   <li>
@@ -185,7 +177,7 @@ export function Contact() {
                   ubicaciones, consulta al equipo antes de confirmar tu compra. La instalación y el
                   soporte se coordinan en Juliaca y la región Puno.
                 </p>
-                <p className="contact-eyebrow">Consulta por WhatsApp los horarios vigentes.</p>
+                <p className="contact-hours-note">Consulta por WhatsApp los horarios vigentes.</p>
               </section>
             </aside>
           </ContentDisclosure>
@@ -194,7 +186,6 @@ export function Contact() {
         <ContentDisclosure title="Áreas de atención">
           <section className="contact-areas" aria-labelledby="contact-areas-title">
             <div className="contact-center">
-              <p className="contact-eyebrow">ÁREAS ESPECIALIZADAS</p>
               <h2 id="contact-areas-title">Atención técnica y comercial a tu medida</h2>
               <p>Elige el canal de contacto que prefieras para consultas comerciales o técnicas.</p>
             </div>
@@ -269,7 +260,6 @@ export function Contact() {
               </div>
             </div>
             <div className="contact-location-copy">
-              <p className="contact-eyebrow">CONTACTO Y RETIRO COORDINADO</p>
               <h2 id="contact-location-title">Atención en Juliaca</h2>
               <p>
                 Coordina con nuestro equipo la dirección exacta y el horario antes de acudir para
@@ -323,7 +313,6 @@ export function Contact() {
         <ContentDisclosure title="Atención y condiciones de compra">
           <section className="contact-commitment" aria-labelledby="contact-commitment-title">
             <div>
-              <p className="contact-eyebrow">COMPROMISO SYSCON</p>
               <h2 id="contact-commitment-title">
                 Estamos contigo antes, durante y después de tu compra
               </h2>

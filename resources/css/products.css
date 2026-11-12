@@ -52,7 +52,8 @@
   padding: 2px 8px;
   border-radius: 12px;
   background: #e7eeff;
-  font-family: var(--font-mono);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
@@ -91,7 +92,7 @@
   border: 0;
   border-radius: 4px;
   background: #fff;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
   font-size: 14px;
   box-shadow: 0 1px 2px #0000000d;
 }
@@ -119,7 +120,7 @@
 .catalog-search-clear {
   padding: 10px 16px !important;
   background: #e7eeff;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .catalog-search-clear:hover {
   background: #dee8ff;
@@ -148,7 +149,7 @@
   align-items: center;
   gap: 4px;
   padding-right: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.05em;
   color: #434751;
@@ -251,7 +252,7 @@
   padding-bottom: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
   cursor: pointer;
   list-style: none;
 }
@@ -304,8 +305,9 @@
   padding: 0 6px;
   border-radius: 2px;
   background: #f0f3ff;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: #434751;
 }
 .side-option.is-checked small {
@@ -387,7 +389,7 @@
   padding: 8px;
   border-radius: 4px;
   background: #f0f3ff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 15px;
   color: #434751;
@@ -449,16 +451,6 @@
   background: #00265d;
   color: #fff;
   box-shadow: 0 4px 6px -1px #0000001a;
-}
-.side-desk p {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #2dbcfe;
 }
 .side-desk h2 {
   margin: 0;
@@ -541,7 +533,7 @@
   margin: 0 0 0 8px;
   font-size: 13px;
   font-weight: 600;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .catalog-bar p strong {
   color: #00658d;
@@ -581,7 +573,7 @@
 .catalog-card-tags span {
   padding: 2px 8px;
   border-radius: 2px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 15px;
   letter-spacing: 0.05em;
@@ -618,7 +610,7 @@
   border-radius: 2px;
   background: #ffffffe6;
   color: #00265d;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 15px;
 }
@@ -642,7 +634,7 @@
   justify-content: space-between;
   gap: var(--syscon-space-2);
   padding-top: var(--syscon-space-2);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 14px;
   letter-spacing: 0.04em;
@@ -681,11 +673,11 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 14px;
   letter-spacing: 0.04em;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .catalog-card-stock i {
   flex-shrink: 0;
@@ -844,7 +836,7 @@
   border: 0;
   border-radius: 4px;
   background: #fff;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
   font-size: 13px;
   font-weight: 600;
   box-shadow: 0 1px 1px #0000000d;
@@ -944,7 +936,7 @@
     border-radius: 10px;
     background: #00265d;
     color: #fff;
-    font-size: 11px;
+    font-size: 12px;
   }
   .catalog-side {
     display: none;
@@ -1034,7 +1026,7 @@
   }
   .catalog-card-meta {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 14px;
     overflow-wrap: anywhere;
   }
@@ -1048,7 +1040,7 @@
     top: auto;
     bottom: 8px;
     padding: 2px 8px;
-    font-size: 9px;
+    font-size: 11px;
   }
   .catalog-card-title {
     margin-top: 6px;
@@ -1059,7 +1051,7 @@
     gap: var(--syscon-space-2);
   }
   .catalog-card-stock {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0;
   }
   .catalog-card-price {

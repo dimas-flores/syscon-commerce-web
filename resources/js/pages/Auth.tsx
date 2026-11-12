@@ -190,7 +190,6 @@ export function Auth({ register = false }: { register?: boolean }) {
   if (created)
     return (
       <AuthLayout
-        eyebrow="Comunidad y clientes SYSCON"
         title="¡Bienvenido a Grupo SYSCON!"
         text="Tu cuenta está lista. Ya puedes comprar y seguir tus pedidos."
         features={signUpFeatures}
@@ -216,7 +215,6 @@ export function Auth({ register = false }: { register?: boolean }) {
   if (!register)
     return (
       <AuthLayout
-        eyebrow="TU CUENTA SYSCON"
         title="Qué bueno verte de nuevo"
         text="Ingresa para continuar tu compra o consultar tus pedidos."
         features={loginFeatures}
@@ -266,7 +264,6 @@ export function Auth({ register = false }: { register?: boolean }) {
     form.password_confirmation.length > 0 && form.password === form.password_confirmation;
   return (
     <AuthLayout
-      eyebrow="Comunidad y clientes SYSCON"
       title="Únete a Grupo SYSCON"
       text="Crea tu cuenta para comprar, consultar tus pedidos y contactar con nuestro equipo."
       features={signUpFeatures}

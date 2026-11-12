@@ -23,7 +23,6 @@ export function Recover() {
   const location = useLocation();
   return (
     <AuthLayout
-      eyebrow="Recupera tu acceso"
       title="Recupera tu acceso"
       text="La recuperación de acceso se coordina con el equipo de soporte de SYSCON."
       features={[

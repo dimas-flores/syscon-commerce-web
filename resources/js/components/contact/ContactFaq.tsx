@@ -32,7 +32,6 @@ export function ContactFaq() {
   return (
     <section className="contact-faq" aria-labelledby="contact-faq-title">
       <div className="contact-center">
-        <p className="contact-eyebrow">CENTRO DE AYUDA</p>
         <h2 id="contact-faq-title">Preguntas Frecuentes</h2>
         <p>Respuestas rápidas a las consultas más comunes de nuestros clientes.</p>
       </div>

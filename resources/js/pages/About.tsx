@@ -246,7 +246,6 @@ export function About() {
               </div>
             </div>
             <div className="about-identity-copy">
-              <p className="about-eyebrow">NUESTRA IDENTIDAD</p>
               <h2>Tecnología para personas y empresas</h2>
               <p>
                 Somos <strong>Grupo Syscon S.A.C.</strong>, una empresa de Juliaca, Puno, dedicada a
@@ -294,7 +293,6 @@ export function About() {
         <section id="historia" className="about-band is-soft">
           <div className="container">
             <div className="about-center">
-              <p className="about-eyebrow">NUESTRA ACTIVIDAD</p>
               <h2>Tecnología y atención en Juliaca</h2>
               <p>
                 SYSCON combina la venta de tecnología con asesoría, instalación y mantenimiento para
@@ -320,7 +318,6 @@ export function About() {
               <i>
                 <SearchIcon size={22} />
               </i>
-              <p className="about-eyebrow is-mono">PROPÓSITO FUNDAMENTAL</p>
               <h2>Nuestra Misión</h2>
               <p>
                 Facilitar el acceso a tecnología y soluciones de seguridad a instituciones,
@@ -335,7 +332,6 @@ export function About() {
               <i>
                 <StoreIcon size={22} />
               </i>
-              <p className="about-eyebrow is-mono">DIRECCIÓN DE FUTURO</p>
               <h2>Nuestra Visión</h2>
               <p>
                 Ser reconocida en el sur del Perú como una empresa de tecnología y seguridad
@@ -353,7 +349,6 @@ export function About() {
         <section className="about-band is-soft">
           <div className="container">
             <div className="about-center">
-              <p className="about-eyebrow">CULTURA DE EXCELENCIA</p>
               <h2>Nuestros Valores Fundamentales</h2>
               <p>
                 Principios que guían cada consulta técnica, cada venta y cada interacción con
@@ -377,7 +372,6 @@ export function About() {
         <section className="about-band">
           <div className="container">
             <div className="about-center">
-              <p className="about-eyebrow">QUÉ OFRECE SYSCON</p>
               <h2>¿Por qué elegir a Grupo SYSCON?</h2>
               <p>
                 Compara productos y consulta las condiciones de compra y los servicios disponibles.
@@ -402,7 +396,6 @@ export function About() {
         <section className="about-band is-soft">
           <div className="container">
             <div className="about-center">
-              <p className="about-eyebrow">PASOS DE COMPRA</p>
               <h2>Cómo trabajamos: Tu compra paso a paso</h2>
               <p>Revisa disponibilidad, pago y entrega antes de confirmar el pedido.</p>
             </div>
@@ -426,7 +419,6 @@ export function About() {
         <section className="about-trust">
           <div className="container">
             <div>
-              <p className="about-eyebrow is-light">INFORMACIÓN DE COMPRA</p>
               <h2>Revisa las condiciones antes de comprar</h2>
               <p>
                 Revisa las condiciones del producto y las opciones de entrega y pago antes de
@@ -463,7 +455,6 @@ export function About() {
         <div className="container">
           <div className="about-cta">
             <div>
-              <p className="about-eyebrow">IMPULSO TECNOLÓGICO</p>
               <h2>¿Listo para impulsar tu infraestructura tecnológica?</h2>
               <p>
                 Explora nuestro catálogo completo de productos o coordina una cotización corporativa

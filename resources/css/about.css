@@ -25,13 +25,14 @@
 }
 .about-eyebrow {
   margin: 0 0 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #00658d;
 }
 .about-eyebrow.is-mono {
-  font-family: var(--font-mono);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-weight: 500;
   letter-spacing: 0.12em;
 }
@@ -55,7 +56,7 @@
   border-radius: 12px;
   background: #dee8ff;
   color: #00265d;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -101,7 +102,7 @@
   margin: 32px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #434751;
@@ -173,7 +174,8 @@
   color: #00265d;
 }
 .about-hero figcaption code {
-  font-family: var(--font-mono);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: #434751;
 }
@@ -245,7 +247,7 @@
 }
 .about-brands li strong {
   font-size: 13px;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .about-brands-box {
   display: flex;
@@ -263,7 +265,7 @@
   font-weight: 700;
 }
 .about-brands-box small {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: #7fd3ff;
 }
@@ -284,7 +286,7 @@
   color: #434751;
 }
 .about-identity-copy strong {
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .about-identity-copy ul {
   display: flex;
@@ -300,7 +302,7 @@
   gap: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .about-identity-copy li svg {
   color: #00265d;
@@ -332,8 +334,9 @@
   color: #00658d;
 }
 .about-stats-top code {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: #434751;
 }
 .about-stats strong {
@@ -369,7 +372,8 @@
   padding: 8px 6px;
   border-radius: 999px;
   background: #dee8ff;
-  font-family: var(--font-mono);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   color: #00265d;
@@ -516,9 +520,11 @@
   box-shadow: 0 1px 2px #0000000d;
 }
 .about-steps code {
-  font-family: var(--font-mono);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 28px;
-  color: #c4c6d2;
+  font-weight: 700;
+  color: #00658d;
 }
 .about-steps strong {
   font-size: 18px;
@@ -590,8 +596,9 @@
   font-size: 12px;
 }
 .about-trust li code {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: #c6d6ec;
 }
 .about-cta {
@@ -694,7 +701,7 @@
 /* Match the storefront's navy and cyan system with a calmer institutional layout. */
 .about-page {
   background: #f6f8fb;
-  color: #14243b;
+  color: var(--syscon-text-primary);
 }
 .about-hero {
   padding-top: 28px;
@@ -715,7 +722,7 @@
 .about-reasons li,
 .about-steps li,
 .about-purpose article {
-  border: 1px solid #dce4ee;
+  border: 1px solid var(--syscon-border-default);
   border-radius: 14px;
   box-shadow: 0 4px 14px #102d4c08;
 }
@@ -742,13 +749,13 @@
   color: #001a42;
 }
 .about-cta-actions a.is-primary {
-  border-color: #00a9d6;
-  background: #00a9d6;
+  border-color: var(--syscon-brand-cyan);
+  background: var(--syscon-brand-cyan);
   color: #001a42;
 }
 .about-hero-flags .is-green,
 .about-hero-flags .is-cyan {
-  background: #00a9d6;
+  background: var(--syscon-brand-cyan);
 }
 .about-hero figure img {
   border-radius: 18px;
@@ -758,7 +765,7 @@
   border-radius: 18px;
 }
 .about-hero figcaption {
-  border: 1px solid #dce4ee;
+  border: 1px solid var(--syscon-border-default);
   border-radius: 12px;
   box-shadow: 0 8px 24px #001a4218;
 }

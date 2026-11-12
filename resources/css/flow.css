@@ -38,7 +38,7 @@
 }
 .info-rows dd {
   margin: 0;
-  color: #59616e;
+  color: var(--syscon-text-secondary);
   overflow-wrap: anywhere;
 }
 .info-rows .is-success dd {
@@ -71,7 +71,7 @@
   margin: 0;
   font-size: 12px;
   line-height: 18px;
-  color: #59616e;
+  color: var(--syscon-text-secondary);
 }
 /* Receipts of an order: one row per document with its downloads */
 .document-list {
@@ -97,7 +97,7 @@
 }
 .document-list small {
   font-size: 12px;
-  color: #59616e;
+  color: var(--syscon-text-secondary);
 }
 .document-actions {
   display: flex;
@@ -132,7 +132,7 @@
   margin: 24px 0 12px;
   font-size: 18px;
   line-height: 24px;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 
 /* Primary action of each step */
@@ -183,9 +183,9 @@
   padding: 12px 16px;
   border-radius: 10px;
   background: #fff;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16px;
-  color: #59616e;
+  color: var(--syscon-text-secondary);
 }
 .flow-steps strong {
   font-size: 13px;
@@ -207,7 +207,7 @@
   align-items: center;
   gap: var(--syscon-space-4);
   padding: var(--syscon-space-4);
-  border: 1px solid #e0e8f0;
+  border: 1px solid var(--syscon-border-default);
   border-radius: var(--syscon-radius-md);
   background: #fbfcfe;
 }
@@ -219,11 +219,11 @@
 .cart-line-name {
   font-size: 16px;
   line-height: 21px;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .cart-line-meta {
   font-size: 12px;
-  color: #59616e;
+  color: var(--syscon-text-secondary);
 }
 .cart-line-total {
   font-size: 18px;
@@ -237,7 +237,7 @@
 
 /* Checkout payment option */
 .payment-option {
-  border-color: #dbe3ed;
+  border-color: var(--syscon-border-default);
   border-radius: 10px;
   background: #fbfcfe;
 }
@@ -278,7 +278,7 @@
   padding: 0;
   font-size: 13px;
   font-weight: 700;
-  color: #59616e;
+  color: var(--syscon-text-secondary);
 }
 .billing-choice {
   display: grid;
@@ -289,12 +289,12 @@
   display: flex;
   gap: 12px;
   padding: var(--syscon-space-4);
-  border: 1px solid #dbe3ed;
+  border: 1px solid var(--syscon-border-default);
   border-radius: var(--syscon-radius-md);
   background: #fbfcfe;
   font-size: 13px;
   line-height: 1.5;
-  color: #59616e;
+  color: var(--syscon-text-secondary);
   cursor: pointer;
 }
 .billing-option:hover {
@@ -312,7 +312,7 @@
 .billing-option strong {
   display: block;
   font-size: 14px;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .billing-fields .field input,
 .billing-fields .field select {
@@ -339,7 +339,7 @@
   opacity: 0.6;
 }
 .billing-option.is-disabled:hover {
-  border-color: #dbe3ed;
+  border-color: var(--syscon-border-default);
 }
 .billing-option > span {
   flex: 1;
@@ -404,7 +404,7 @@
 .purchase-information-card {
   min-width: 0;
   padding: 0;
-  border: 1px solid #dfe5ee;
+  border: 1px solid var(--syscon-border-default);
   border-radius: 12px;
   background: #fff;
   overflow-wrap: anywhere;
@@ -422,7 +422,7 @@
 .purchase-information-card summary::-webkit-details-marker { display: none; }
 .purchase-information-card summary > span:first-child { display: grid; gap: 4px; min-width: 0; }
 .purchase-information-card summary strong { color: #00265d; font-size: 16px; }
-.purchase-information-card summary small { color: #596579; font-size: 13px; line-height: 1.5; }
+.purchase-information-card summary small { color: var(--syscon-text-secondary); font-size: 13px; line-height: 1.5; }
 .purchase-disclosure-icon { flex: 0 0 24px; color: #17477b; text-align: center; }
 .purchase-disclosure-icon::before { content: '+'; font-size: 24px; line-height: 1; }
 .purchase-information-card[open] .purchase-disclosure-icon::before { content: '−'; }
@@ -445,7 +445,7 @@
 .purchase-review {
   margin: 20px 0 16px;
   padding-top: 16px;
-  border-top: 1px solid #dfe5ee;
+  border-top: 1px solid var(--syscon-border-default);
 }
 .purchase-review h3 {
   margin: 0 0 12px;
@@ -466,7 +466,7 @@
   .purchase-information-body { padding: 0 16px 16px; }
 }
 .photo-proposal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.photo-proposal-card { min-width: 0; background: #fff; border: 1px solid #dfe5ee; border-radius: 16px; overflow: hidden; }
+.photo-proposal-card { min-width: 0; background: #fff; border: 1px solid var(--syscon-border-default); border-radius: 16px; overflow: hidden; }
 .photo-proposal-image { padding: 22px; background: #fff; }
 .photo-proposal-image img { width: 100%; height: 230px; object-fit: contain; }
 .photo-proposal-copy { display: grid; gap: 12px; padding: 20px; border-top: 1px solid #f0f3f7; }

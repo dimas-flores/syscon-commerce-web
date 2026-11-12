@@ -158,7 +158,6 @@ export function Checkout() {
   return (
     <>
       <PageHero
-        eyebrow="TU COMPRA"
         title="Finaliza tu compra"
         text="Elige la entrega y el comprobante, revisa los productos y confirma tu pedido."
       />

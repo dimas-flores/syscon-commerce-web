@@ -1,14 +1,12 @@
 import type { ReactNode } from 'react';
 
-/** Navy band that opens every store page: eyebrow, title and a short description. */
+/** Navy band that opens every store page: title and a short description. */
 export function PageHero({
-  eyebrow,
   title,
   text,
   large = false,
   children,
 }: {
-  eyebrow: string;
   title: string;
   text?: string;
   large?: boolean;
@@ -17,7 +15,6 @@ export function PageHero({
   return (
     <section className={`page-hero${large ? ' is-large' : ''}`}>
       <div className="container">
-        <p className="page-hero-eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         {text && <p className="page-hero-text">{text}</p>}
         {children}

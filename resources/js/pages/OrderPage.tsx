@@ -132,18 +132,13 @@ export function OrderPage() {
       {isNew ? (
         <PageHero
           large
-          eyebrow="PEDIDO REGISTRADO"
           title="Tu pedido fue registrado"
           text="Recibimos tu pedido. Revisa aquí el estado del pago y la coordinación de entrega."
         >
           <p className="page-hero-order">Orden #{shortId(id)}</p>
         </PageHero>
       ) : (
-        <PageHero
-          eyebrow="MI PEDIDO"
-          title={`Pedido ${shortId(id)}`}
-          text="Estado, productos y pago de tu pedido."
-        />
+        <PageHero title={`Pedido ${shortId(id)}`} text="Estado, productos y pago de tu pedido." />
       )}
       <div className="container shopping-navigation">
         <ShoppingBackLink to="/cuenta/pedidos">Volver a mis pedidos</ShoppingBackLink>

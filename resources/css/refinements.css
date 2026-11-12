@@ -94,6 +94,9 @@
 .contact-page.is-account .contact-channels p, .contact-page.is-account .contact-channels i { display: none; }
 .contact-page.is-account .contact-channels a { min-height: 44px; }
 .contact-page .contact-main > .content-disclosure-wrap { width: 100%; margin: 0; align-self: start; }
+/* The disclosure wrapper is a .container; nested in the page container it shrank and lost its spacing. */
+.contact-page .container > .content-disclosure-wrap { width: 100%; margin: var(--syscon-space-4) 0 0; }
+.contact-page .container > .content-disclosure-wrap + .contact-faq { margin-top: var(--syscon-space-4); }
 
 .billing-order-list { padding: 0; margin: 16px 0; list-style: none; display: grid; gap: 12px; }
 .billing-order-list > li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(160px, .8fr); gap: 16px; padding: 16px; border: 1px solid var(--store-line); border-radius: 12px; overflow-wrap: anywhere; align-items: start; }
@@ -109,4 +112,93 @@
 .document-technical > a { display: block; min-height: 32px; padding-block: 6px; }
 @media (max-width: 1000px) {
   .billing-order-list > li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Hero product card: a grid item cannot shrink below its natural size, so the photo spilled over the text. */
+.home-carousel .home-hero-product .home-feature-media {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+.home-carousel .home-hero-product .home-feature-media > img {
+  min-width: 0;
+  min-height: 0;
+}
+/* Photos shot on white sit on the grey card without a visible white box. */
+.catalog-card-media img {
+  mix-blend-mode: multiply;
+}
+
+
+/* Whitespace: on tinted pages the footer's 64px top margin showed the white body as a stripe.
+   The page surface now carries that space itself, so the tint runs into the footer. */
+main:has(> .about-page, > .contact-page, > .categories-page) ~ .store-footer {
+  margin-top: 0;
+}
+main > .about-page,
+main > .contact-page,
+main > .categories-page {
+  padding-bottom: var(--syscon-space-16);
+}
+
+/* Reading: multi-line copy keeps a 45–75 character measure; endings avoid lone last words. */
+main p {
+  text-wrap: pretty;
+}
+.about-identity-copy p,
+.contact-hours p,
+.contact-location-copy > p {
+  max-width: 68ch;
+}
+.about-center > p,
+.contact-center > p {
+  max-width: 64ch;
+  margin-inline: auto;
+}
+
+/* Product page: brand, category and code read as one group. The label sits beside its value
+   instead of 300px away, and rows share one surface with hairline dividers. */
+#product-information .info-rows {
+  max-width: 720px;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--syscon-border-default);
+  border-radius: var(--syscon-radius-md);
+  background: #fff;
+}
+#product-information .info-rows > div {
+  grid-template-columns: 160px minmax(0, 1fr);
+  min-height: 48px;
+  border-radius: 0;
+  background: transparent;
+}
+#product-information .info-rows > div + div {
+  border-top: 1px solid var(--syscon-border-default);
+}
+#product-information .product-specifications,
+#product-information .product-description,
+#product-information .product-information-empty {
+  max-width: 720px;
+}
+#product-information .flow-note {
+  margin-top: var(--syscon-space-3);
+}
+#product-information .product-information-empty,
+#product-information .product-description {
+  margin: 0 0 var(--syscon-space-4);
+}
+
+/* Checkout summary: "Revisa tu elección" shares the right-aligned value axis of subtotal and total. */
+.checkout-layout .order-summary > .purchase-review {
+  align-self: stretch;
+}
+@media (min-width: 601px) {
+  .checkout-layout .order-summary .purchase-review .info-rows > div {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .checkout-layout .order-summary .purchase-review .info-rows dd {
+    max-width: none;
+    text-align: right;
+  }
 }

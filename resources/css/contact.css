@@ -48,13 +48,6 @@
   border-radius: 50%;
   background: #00658d;
 }
-.contact-eyebrow {
-  margin: 0 0 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #00658d;
-}
 .contact-center {
   max-width: 672px;
   margin: 0 auto 32px;
@@ -95,7 +88,7 @@
   margin: 0 0 12px;
   font-size: 18px;
   line-height: 26px;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .contact-hero-lead strong {
   font-weight: 500;
@@ -191,7 +184,8 @@
   padding: 4px 12px;
   border-radius: 4px;
   background: #f0f3ff;
-  font-family: var(--font-mono);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: #00265d;
 }
@@ -270,7 +264,7 @@
   gap: 4px;
   font-size: 13px;
   font-weight: 600;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .contact-form label em {
   font-style: normal;
@@ -278,7 +272,7 @@
 }
 .contact-form label small {
   margin-left: auto;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: #00658d;
 }
@@ -290,7 +284,7 @@
   border: 0;
   border-radius: 4px;
   background: #f0f3ff;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
   font-size: 13px;
   font-family: inherit;
 }
@@ -323,7 +317,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #434751;
 }
@@ -381,7 +375,8 @@
 }
 .contact-info li a,
 .contact-info li b {
-  font-family: var(--font-mono);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 600;
   color: #00265d;
@@ -418,11 +413,12 @@
   border-radius: 2px;
   background: #f0f3ff;
   font-size: 12px;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .contact-hours dd {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
 .contact-hours dd.is-plain {
@@ -441,7 +437,7 @@
   padding: 12px;
   border-radius: 4px;
   background: #f0f3ff;
-  font-size: 11px;
+  font-size: 12px;
   color: #434751;
 }
 .contact-response strong {
@@ -529,7 +525,8 @@
 }
 .contact-map code {
   margin-left: auto;
-  font-family: var(--font-mono);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 400;
   color: #434751;
@@ -595,7 +592,7 @@
   margin: 2px 0 0 22px;
   font-size: 12px;
   font-weight: 600;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 .contact-location-actions {
   display: grid;
@@ -634,9 +631,9 @@
   gap: 4px;
   padding: 2px 10px;
   border-radius: 999px;
-  background: var(--syscon-brand-primary);
-  color: var(--syscon-brand-primary);
-  font-size: 11px;
+  background: #ffffff1f;
+  color: #fff;
+  font-size: 12px;
   font-weight: 700;
 }
 .contact-whatsapp h2 {
@@ -658,7 +655,7 @@
   gap: 8px;
   padding: 14px 32px;
   border-radius: 4px;
-  background: var(--syscon-brand-primary);
+  background: #fff;
   color: var(--syscon-brand-primary);
   font-size: 13px;
   font-weight: 700;
@@ -750,7 +747,7 @@
   padding: 16px;
   border-radius: 4px;
   background: #fff;
-  font-size: 11px;
+  font-size: 12px;
   color: #434751;
   text-align: center;
 }
@@ -810,7 +807,7 @@
 /* Storefront refresh: clearer hierarchy, restrained brand colors, less card chrome. */
 .contact-page {
   background: #f6f8fb;
-  color: #14243b;
+  color: var(--syscon-text-primary);
 }
 .contact-hero {
   margin-top: 12px;
@@ -820,7 +817,6 @@
   background: linear-gradient(115deg, #001a42 0%, #082f62 100%);
   box-shadow: 0 16px 36px #001a421c;
 }
-.contact-hero .contact-eyebrow,
 .contact-hero li svg {
   color: #65d8f4;
 }
@@ -849,7 +845,7 @@
 .contact-location,
 .contact-areas li,
 .contact-faq {
-  border: 1px solid #dce4ee;
+  border: 1px solid var(--syscon-border-default);
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 4px 14px #102d4c08;
@@ -889,7 +885,7 @@
   color: #063b67;
 }
 .contact-page .contact-crumb-pill i {
-  background: #00a9d6;
+  background: var(--syscon-brand-cyan);
 }
 @media (max-width: 640px) {
   .contact-hero {
@@ -902,4 +898,109 @@
   .contact-hero li {
     width: 100%;
   }
+}
+
+/* Polish pass: one action color, real states, readable small text, themed browser surfaces. */
+.contact-page {
+  accent-color: #0d3b82;
+}
+.contact-page ::selection {
+  background: #c6e7ff;
+  color: #00265d;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  caret-color: #00658d;
+  transition:
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+.contact-form ::placeholder {
+  color: #5b6470;
+  opacity: 1;
+}
+.contact-form input:hover,
+.contact-form select:hover,
+.contact-form textarea:hover {
+  background: #e6ebfb;
+}
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 0;
+  background: #fff;
+  box-shadow: 0 0 0 2px #00658d;
+}
+.contact-hours-note {
+  margin: 0;
+  font-size: 12px;
+  color: #434751;
+}
+.contact-hero h1,
+.contact-center h2,
+.contact-form h2 {
+  text-wrap: balance;
+}
+.contact-hero-note,
+.contact-form-lead {
+  font-size: 13px;
+  line-height: 20px;
+}
+.contact-channels p:not(.contact-eyebrow) {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* One color for every channel action; hover and press answer the click. */
+.contact-page .contact-channels a,
+.contact-page .contact-channels a.is-green,
+.contact-page .contact-channels a.is-blue,
+.contact-page .contact-channels a.is-navy,
+.contact-page .contact-channels a.is-teal {
+  min-height: 44px;
+  background: #0d3b82;
+  transition:
+    background-color 150ms ease-out,
+    transform 120ms ease-out;
+}
+.contact-page .contact-channels a:hover,
+.contact-submit button:hover {
+  background: #00265d;
+}
+.contact-page .contact-channels a:active,
+.contact-submit button:active {
+  transform: scale(0.97);
+}
+.contact-submit button {
+  transition:
+    background-color 150ms ease-out,
+    transform 120ms ease-out;
+}
+.contact-page .contact-channels a:focus-visible,
+.contact-submit button:focus-visible,
+.contact-areas a:focus-visible {
+  outline: 3px solid var(--syscon-brand-cyan);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-page * {
+    transition: none !important;
+  }
+  .contact-page a:active,
+  .contact-page button:active {
+    transform: none;
+  }
+}
+
+/* Spacing left by the removed labels: the FAQ heading gets its own room, channel chips share a baseline. */
+.contact-faq .contact-center {
+  margin-top: 0;
+  padding-top: 40px;
+}
+.contact-channels p:not(.contact-eyebrow) {
+  margin-bottom: 16px;
+}
+.contact-channels code {
+  margin-top: auto;
 }

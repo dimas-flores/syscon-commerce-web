@@ -12,7 +12,6 @@ export type AuthFeature = { icon: ReactNode; text: ReactNode };
  * Authentication pages share the storefront header and footer around their form card.
  */
 export function AuthLayout({
-  eyebrow,
   title,
   text,
   features,
@@ -20,7 +19,6 @@ export function AuthLayout({
   children,
   below,
 }: {
-  eyebrow: string;
   title: string;
   text: string;
   features: AuthFeature[];
@@ -48,9 +46,6 @@ export function AuthLayout({
           </div>
           <div className="auth-card">
             <aside className="auth-panel">
-              <span className="auth-panel-eyebrow">
-                <i aria-hidden="true" /> {eyebrow}
-              </span>
               <h1>{title}</h1>
               <p>{text}</p>
               <ul>
