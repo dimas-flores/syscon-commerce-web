@@ -41,7 +41,7 @@ export function OrderSummary({
   const total = subtotal + (shipping ?? 0);
   const shippingLabel =
     shipping === undefined
-      ? 'Se calcula al finalizar'
+      ? 'Gratis con retiro en tienda'
       : shipping === null
         ? 'Por confirmar'
         : shipping === 0
@@ -55,9 +55,9 @@ export function OrderSummary({
             label: `Subtotal (${units} ${units === 1 ? 'unidad' : 'unidades'})`,
             value: money(subtotal),
           },
-          { label: 'Envío', value: shippingLabel },
+          { label: 'Entrega', value: shippingLabel },
           {
-            label: shipping === undefined ? 'Productos, sin envío' : totalLabel,
+            label: shipping === undefined ? 'Total' : totalLabel,
             value: shipping === null ? 'Por confirmar' : money(total),
             tone: 'total',
           },

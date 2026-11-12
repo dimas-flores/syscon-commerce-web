@@ -187,7 +187,7 @@ export function Contact() {
                   <SearchIcon size={20} /> Cobertura de atención
                 </h2>
                 <p>
-                  El checkout muestra las modalidades de entrega habilitadas. Para otras
+                  Al finalizar la compra se muestran las modalidades de entrega habilitadas. Para otras
                   ubicaciones, consulta al equipo antes de confirmar tu compra. La instalación y el
                   soporte se coordinan en Juliaca y la región Puno.
                 </p>

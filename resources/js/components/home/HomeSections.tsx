@@ -649,7 +649,7 @@ export function StoreBenefits() {
       ? 'Pago con un asesor'
       : 'Medios de pago';
   const paymentText = gateway
-    ? `Paga en línea con ${gateway.label}, sin compartir los datos de tu tarjeta con la tienda.${manual ? ' También puedes coordinar el pago con un asesor.' : ''}`
+    ? `Paga en línea con ${gateway.name}, sin compartir los datos de tu tarjeta con la tienda.${manual ? ' También puedes coordinar el pago con un asesor.' : ''}`
     : manual
       ? 'Registra tu pedido y coordina el pago con un asesor.'
       : 'Consulta con SYSCON los medios de pago disponibles.';
