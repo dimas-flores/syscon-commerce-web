@@ -1162,8 +1162,8 @@
   --tone-soft: #e8effd;
 }
 .tone-green {
-  --tone: #15803d;
-  --tone-soft: #e5f5ea;
+  --tone: #00658d;
+  --tone-soft: #e6f7fc;
 }
 .tone-amber {
   --tone: #b45309;
@@ -1598,8 +1598,8 @@
   background: currentColor;
 }
 .bo-main .status-badge.tone-success {
-  background: #e5f5ea;
-  color: #166534;
+  background: #e6f7fc;
+  color: #00658d;
 }
 .bo-main .status-badge.tone-warning {
   background: #fdf1dc;
@@ -1756,7 +1756,7 @@
   }
 }
 .pricing-gain {
-  color: #166534 !important;
+  color: #00658d !important;
   font-weight: 600;
 }
 
