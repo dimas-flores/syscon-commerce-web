@@ -206,7 +206,7 @@ export function HomeHero({
                     <span className="home-feature-details">
                       <strong>{product.name}</strong>
                       <b>{money(Number(product.price))}</b>
-                      <span>Ver producto →</span>
+                      <span>Ver producto</span>
                     </span>
                   </Link>
                 ) : (

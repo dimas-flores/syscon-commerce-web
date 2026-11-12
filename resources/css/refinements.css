@@ -209,3 +209,125 @@ main p {
   min-height: 44px;
   padding-inline: var(--syscon-space-2);
 }
+
+/* Anti-template pass (taste-skill + impeccable). */
+
+/* Empty states use a drawn icon in a quiet disc instead of a text glyph. */
+.empty .empty-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  background: #e6edf5;
+  color: var(--syscon-brand-primary);
+  font-size: 0;
+}
+
+/* Hero: the photo stays visible on the right, but the copy column sits on a scrim dark enough
+   for body text (it measured 1.2:1 on the brightest slide). */
+/* The scrim and the photo were both z-index 0, so the photo (later in the DOM) painted over it,
+   and an older decorative rule still sized the scrim to a 384px circle. */
+main .home .home-top .home-carousel .home-hero::before {
+  z-index: 1;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  transform: none;
+  filter: none;
+  opacity: 1;
+  background: linear-gradient(
+    90deg,
+    #001a42f2 0%,
+    #001a42e6 40%,
+    #001a42a3 66%,
+    #001a4240 100%
+  );
+}
+
+/* One button system: 8px radius, 44px tall, 14px labels. On dark grounds the primary is cyan
+   with navy text and the secondary an outline; on light grounds the primary is navy. */
+main .home :is(.home-carousel .home-hero-primary, .business-security-primary),
+main .home :is(.home-carousel .home-hero-secondary, .business-security-secondary, .ficon-banner-cta),
+main .home .home-catalog-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--syscon-space-2);
+  min-height: 44px;
+  padding: 0 var(--syscon-space-6);
+  border-radius: var(--syscon-radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: none;
+  transition:
+    background-color 150ms ease-out,
+    transform 120ms ease-out;
+}
+main .home :is(.home-carousel .home-hero-primary, .business-security-primary) {
+  border: 0;
+  background: var(--syscon-brand-cyan);
+  color: var(--syscon-brand-primary);
+}
+main .home :is(.home-carousel .home-hero-primary, .business-security-primary):hover {
+  background: #33b8db;
+}
+main .home .home-carousel .home-hero-primary img {
+  filter: brightness(0);
+  opacity: 0.85;
+}
+main .home :is(.home-carousel .home-hero-secondary, .business-security-secondary, .ficon-banner-cta) {
+  border: 1px solid #ffffffb3;
+  background: transparent;
+  color: #fff;
+}
+main .home
+  :is(.home-carousel .home-hero-secondary, .business-security-secondary, .ficon-banner-cta):hover {
+  background: #ffffff1a;
+}
+main .home .home-catalog-cta a {
+  border: 0;
+  background: var(--syscon-brand-cyan);
+  color: var(--syscon-brand-primary);
+}
+main .home .home-catalog-cta a:hover {
+  background: #33b8db;
+}
+main .home :is(.home-hero-primary, .home-hero-secondary, .business-security-primary, .business-security-secondary, .ficon-banner-cta, .home-catalog-cta a):active {
+  transform: scale(0.97);
+}
+main .home :is(.home-hero-primary, .home-hero-secondary, .business-security-primary, .business-security-secondary, .ficon-banner-cta, .home-catalog-cta a):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+main .home .home-catalog-cta a:focus-visible {
+  outline-color: var(--syscon-brand-primary);
+}
+
+/* Header links on the brand-blue bar show a visible ring when reached with the keyboard. */
+.store-header :is(a, button):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main .home :is(.home-hero-primary, .home-hero-secondary, .business-security-primary, .business-security-secondary, .ficon-banner-cta, .home-catalog-cta a) {
+    transition: none;
+  }
+}
+
+/* The search button sits inside the white search box, where a white ring would vanish. */
+.store-header .store-search button:focus-visible {
+  outline-color: var(--syscon-brand-primary);
+}
+
+/* On narrow screens the copy spans the whole hero, so the scrim stays even instead of opening. */
+@media (max-width: 760px) {
+  main .home .home-top .home-carousel .home-hero::before {
+    background: linear-gradient(180deg, #001a42eb 0%, #001a42e0 70%, #001a42cc 100%);
+  }
+}

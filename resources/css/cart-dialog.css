@@ -56,7 +56,7 @@
   flex: none;
   border: 0;
   border-radius: 8px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   color: #00265d;
 }
 .add-dialog-close:hover {
@@ -69,7 +69,7 @@
   align-items: center;
   padding: 14px;
   border-radius: 12px;
-  background: #f0f3ff;
+  background: #f0f4f8;
 }
 .add-dialog-media {
   display: grid;
@@ -189,7 +189,7 @@
   font-weight: 800;
 }
 .add-dialog-actions .is-soft {
-  background: #f0f3ff;
+  background: #f0f4f8;
   color: #00265d;
 }
 .add-dialog-actions .is-soft:hover {

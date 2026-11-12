@@ -1,7 +1,7 @@
 /* Figma "Client / Contacto": hero, channels, form + corporate info, areas, map, FAQ. */
 .contact-page {
   padding-bottom: 32px;
-  background: #f9f9ff;
+  background: #f7f9fb;
 }
 .contact-crumb {
   display: flex;
@@ -73,7 +73,7 @@
   gap: 32px;
   padding: 32px;
   border-radius: 8px;
-  background: linear-gradient(90deg, #f0f3ff 75%, #dbeafe 100%);
+  background: linear-gradient(90deg, #f0f4f8 75%, #dbeafe 100%);
   box-shadow: 0 1px 2px #0000000d;
 }
 .contact-hero h1 {
@@ -158,7 +158,7 @@
   height: 48px;
   margin-bottom: 20px;
   border-radius: 4px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   color: #00265d;
 }
 .contact-channels i.is-green {
@@ -166,7 +166,7 @@
   color: var(--syscon-brand-primary);
 }
 .contact-channels i.is-indigo {
-  background: #dee8ff;
+  background: #dbe5f0;
 }
 .contact-channels h2 {
   margin: 0 0 4px;
@@ -183,7 +183,7 @@
   margin-bottom: 20px;
   padding: 4px 12px;
   border-radius: 4px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   font-family: inherit;
   font-variant-numeric: tabular-nums;
   font-size: 12px;
@@ -283,7 +283,7 @@
   padding: 10px 16px;
   border: 0;
   border-radius: 4px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   color: var(--syscon-text-primary);
   font-size: 13px;
   font-family: inherit;
@@ -332,7 +332,7 @@
 .contact-info {
   padding: 32px;
   border-radius: 8px;
-  background: #f0f3ff;
+  background: #f0f4f8;
 }
 .contact-info h2,
 .contact-hours h2 {
@@ -411,7 +411,7 @@
   gap: 8px;
   padding: 8px 12px;
   border-radius: 2px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   font-size: 12px;
   color: var(--syscon-text-primary);
 }
@@ -436,7 +436,7 @@
   align-items: center;
   padding: 12px;
   border-radius: 4px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   font-size: 12px;
   color: #434751;
 }
@@ -474,7 +474,7 @@
   height: 40px;
   margin-bottom: 8px;
   border-radius: 4px;
-  background: #dee8ff;
+  background: #dbe5f0;
   color: #00265d;
 }
 .contact-areas i.is-sky {
@@ -536,9 +536,9 @@
   height: 316px;
   border-radius: 4px;
   background:
-    linear-gradient(90deg, #e7eeff 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(0deg, #e7eeff 1px, transparent 1px) 0 0 / 32px 32px,
-    #f9f9ff;
+    linear-gradient(90deg, #e6edf5 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(0deg, #e6edf5 1px, transparent 1px) 0 0 / 32px 32px,
+    #f7f9fb;
 }
 .contact-map > div > span {
   position: absolute;
@@ -605,7 +605,7 @@
   justify-content: center;
   padding: 10px;
   border-radius: 4px;
-  background: #dee8ff;
+  background: #dbe5f0;
   color: #00265d;
   font-size: 13px;
   font-weight: 600;
@@ -716,7 +716,7 @@
   margin-top: 48px;
   padding: 32px;
   border-radius: 8px;
-  background: #e7eeff;
+  background: #e6edf5;
 }
 .contact-commitment h2 {
   margin: 0 0 8px;
