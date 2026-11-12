@@ -60,7 +60,7 @@ export function CatalogCard({ product }: { product: Product }) {
       <div className="catalog-card-meta">
         <span>{origin}</span>
       </div>
-      <Link className="catalog-card-title" to={url} state={returnState}>
+      <Link className="catalog-card-title" to={url} state={returnState} title={product.name}>
         {product.name}
       </Link>
       {highlights.length > 0 && (

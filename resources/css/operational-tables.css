@@ -69,7 +69,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px 16px;
     padding: 12px;
-    border: 1px solid #dbe4ee;
+    border: 1px solid var(--c-line);
     border-radius: 12px;
     background: #fff;
   }
@@ -90,7 +90,7 @@
     content: attr(data-label);
     font-size: 12px;
     font-weight: 600;
-    color: #526477;
+    color: var(--c-text);
   }
   .bo-main .responsive-table .data-table td > * {
     min-width: 0;

@@ -25,7 +25,7 @@ export function Brand({ clear = false }: { clear?: boolean }) {
     <Link
       to="/"
       className={`brand${clear ? ' is-clear' : ''}`}
-      aria-label="Grupo SYSCON Tecnología Informática, ir al inicio"
+      aria-label="Grupo Tecnología Informática SYSCON, ir al inicio"
       title="Ir al inicio"
     >
       {clear ? (
@@ -93,7 +93,7 @@ export function Header() {
     <header className="store-header">
       <div className="store-mainbar">
         <div className="container store-mainbar-row">
-          <Brand clear />
+          <Brand />
           <form className="store-search" role="search" onSubmit={search}>
             <img src={searchIcon} alt="" />
             <label className="visually-hidden" htmlFor="store-search-input">

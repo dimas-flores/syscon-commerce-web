@@ -1,6 +1,6 @@
 /* Product detail page and the shared quantity stepper. */
 .product-hero {
-  background: #f9fafc;
+  background: var(--c-bg-soft);
 }
 .product-hero > .container {
   padding: 24px 0 44px;
@@ -15,7 +15,7 @@
   line-height: 18px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #00265d;
+  color: var(--c-navy);
 }
 .product-detail-sub {
   margin: 0;
@@ -134,7 +134,7 @@
     700 30px / 38px Inter,
     sans-serif;
   letter-spacing: -0.05em;
-  color: #00265d;
+  color: var(--c-navy);
   margin: 0;
 }
 .product-detail-info .stock-badge {
@@ -191,7 +191,7 @@
   color: var(--store-brand-strong);
 }
 .qty button:disabled {
-  color: #b5bbca;
+  color: var(--c-line);
   cursor: not-allowed;
 }
 .qty output {
@@ -380,7 +380,7 @@
     display: block;
     margin-bottom: 6px;
     font-size: 12px;
-    color: #526477;
+    color: var(--c-text);
   }
 }
 
@@ -400,12 +400,12 @@
   font-size: 15px;
 }
 .flow-button.is-soft {
-  background: #e3edfb;
-  color: #0d3b82;
+  background: var(--c-line-soft);
+  color: var(--c-navy);
 }
 .flow-button.is-soft:hover:not(:disabled) {
-  background: #d3e3f8;
-  color: #00265d;
+  background: var(--c-line);
+  color: var(--c-navy);
 }
 .product-buy > a.flow-button {
   flex: 1 1 200px;

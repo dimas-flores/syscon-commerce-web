@@ -30,10 +30,10 @@ input:focus-visible {
   top: 0;
   z-index: 30;
   background: #fff;
-  box-shadow: 0 1px 8px #0000000f;
+  box-shadow: 0 1px 8px #0f1c330f;
 }
 .store-topbar {
-  background: #00265d;
+  background: var(--c-navy);
   color: #fff;
 }
 .store-topbar-row {
@@ -98,7 +98,7 @@ input:focus-visible {
   min-width: 0;
   padding-left: 12px;
   border-radius: 8px;
-  background: #f0f4f8;
+  background: var(--c-bg);
 }
 .store-search > img {
   width: 14px;
@@ -118,21 +118,21 @@ input:focus-visible {
   box-shadow: none;
 }
 .store-search:focus-within {
-  box-shadow: 0 0 0 2px #0d3b82;
+  box-shadow: 0 0 0 2px var(--c-navy);
 }
 .store-search button {
   margin: 4px;
   padding: 8px 24px;
   border: 0;
   border-radius: 4px;
-  background: #0d3b82;
+  background: var(--c-navy);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 .store-search button:hover {
-  background: #00265d;
+  background: var(--c-navy);
 }
 .store-actions {
   flex-shrink: 0;
@@ -148,7 +148,7 @@ input:focus-visible {
   border-radius: 4px;
 }
 .store-cart:hover {
-  background: #f0f4f8;
+  background: var(--c-bg);
 }
 .store-cart-icon {
   position: relative;
@@ -168,7 +168,7 @@ input:focus-visible {
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: #0d3b82;
+  background: var(--c-navy);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -184,12 +184,12 @@ input:focus-visible {
   font-weight: 600;
   line-height: 11px;
   letter-spacing: 0.04em;
-  color: #434751;
+  color: var(--c-text);
 }
 .store-cart-text strong {
   font-size: 13px;
   line-height: 16px;
-  color: #00265d;
+  color: var(--c-navy);
 }
 .store-account {
   display: flex;
@@ -208,7 +208,7 @@ input:focus-visible {
 }
 .store-account a:hover,
 .store-account button:hover {
-  color: #0d3b82;
+  color: var(--c-navy);
   text-decoration: underline;
 }
 .menu-toggle {
@@ -216,10 +216,10 @@ input:focus-visible {
   padding: 8px;
   border: 0;
   background: none;
-  color: #00265d;
+  color: var(--c-navy);
 }
 .store-navbar {
-  background: #f0f4f8;
+  background: var(--c-bg);
 }
 .store-navbar-row {
   display: flex;
@@ -236,24 +236,24 @@ input:focus-visible {
 .store-nav a {
   padding: 10px 16px;
   border-radius: 4px;
-  color: #434751;
+  color: var(--c-text);
   font-size: 13px;
   font-weight: 600;
   line-height: 16px;
   letter-spacing: 0.02em;
 }
 .store-nav a:hover {
-  color: #00265d;
-  background: #e6edf5;
+  color: var(--c-navy);
+  background: var(--c-line-soft);
 }
 .store-nav a.active {
-  background: #dbe5f0;
-  color: #00265d;
+  background: var(--c-line);
+  color: var(--c-navy);
 }
 .store-menu {
   border-top: 1px solid var(--syscon-border-default);
   background: #fff;
-  box-shadow: 0 16px 30px #0c131f1a;
+  box-shadow: 0 16px 30px #0f1c331a;
 }
 .store-menu[hidden] {
   display: none;
@@ -295,14 +295,14 @@ input:focus-visible {
 .store-menu a.active,
 .store-menu a:hover,
 .store-menu button:hover {
-  color: #0d3b82;
+  color: var(--c-navy);
 }
 
 /* Footer · company description, three link groups and contact data */
 .store-footer {
   margin-top: 64px;
-  background: #263143;
-  color: #ecf1ffbf;
+  background: var(--c-ink);
+  color: #e6f5fdbf;
 }
 .store-footer-grid {
   display: grid;
@@ -337,14 +337,14 @@ input:focus-visible {
   font-weight: 600;
   line-height: 14px;
   letter-spacing: 0.1em;
-  color: #2dbcfe;
+  color: var(--c-sky);
 }
 .store-footer-about p {
   max-width: 440px;
   margin: 12px 0 0;
   font-size: 12px;
   line-height: 20px;
-  color: #ecf1ffcc;
+  color: #e6f5fdcc;
 }
 .store-footer h2 {
   min-height: 38px;
@@ -405,7 +405,7 @@ input:focus-visible {
   padding: 16px 0;
   font-size: 12px;
   line-height: 18px;
-  color: #ecf1ff99;
+  color: #e6f5fd99;
 }
 
 /* Product card · Figma home "Productos destacados" (and the compact catalog variant) */
@@ -417,11 +417,11 @@ input:focus-visible {
   padding: 16px;
   border-radius: 8px;
   background: #fff;
-  box-shadow: 0 1px 1px #0000000d;
+  box-shadow: 0 1px 1px #0f1c330d;
   transition: box-shadow 0.2s;
 }
 .card-product:hover {
-  box-shadow: 0 10px 24px #00265d1a;
+  box-shadow: 0 10px 24px #12306b1a;
 }
 .card-product-media {
   position: relative;
@@ -430,7 +430,7 @@ input:focus-visible {
   display: grid;
   place-items: center;
   border-radius: 4px;
-  background: #f0f3ff99;
+  background: #f1f6fb99;
   overflow: hidden;
 }
 .card-product-media img {
@@ -461,7 +461,7 @@ input:focus-visible {
   line-height: 14px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #00658d;
+  color: var(--c-sky-text);
 }
 .card-product-title {
   font-size: 18px;
@@ -475,12 +475,12 @@ input:focus-visible {
   overflow-wrap: anywhere;
 }
 .card-product-title:hover {
-  color: #0d3b82;
+  color: var(--c-navy);
 }
 .card-product-meta {
   font-size: 12px;
   line-height: 18px;
-  color: #434751;
+  color: var(--c-text);
   overflow-wrap: anywhere;
 }
 .card-product-price {
@@ -489,7 +489,7 @@ input:focus-visible {
   font-size: 28px;
   line-height: 36px;
   letter-spacing: -0.015em;
-  color: #00265d;
+  color: var(--c-navy);
 }
 .card-product-actions {
   display: flex;
@@ -511,23 +511,23 @@ input:focus-visible {
   letter-spacing: 0.02em;
 }
 .card-product-view {
-  background: #e6edf5;
-  color: #00265d;
+  background: var(--c-line-soft);
+  color: var(--c-navy);
 }
 .card-product-view:hover {
-  background: #dbe5f0;
+  background: var(--c-line);
 }
 .card-product-add {
-  background: #0d3b82;
+  background: var(--c-navy);
   color: #fff;
-  box-shadow: 0 1px 1px #0000000d;
+  box-shadow: 0 1px 1px #0f1c330d;
 }
 .card-product-add img {
   width: 12px;
   height: 12px;
 }
 .card-product-add:hover:not(:disabled) {
-  background: #00265d;
+  background: var(--c-navy);
 }
 .card-product-add:disabled {
   opacity: 0.45;
@@ -546,7 +546,7 @@ input:focus-visible {
   align-self: flex-start;
   padding: 2px 6px;
   border-radius: 2px;
-  background: #e6edf5;
+  background: var(--c-line-soft);
   font-size: 12px;
 }
 .card-product.is-compact .card-product-title {

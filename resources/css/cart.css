@@ -31,7 +31,7 @@
 .cart-layout > .page-section.is-soft {
   position: sticky;
   top: 24px;
-  background: var(--store-surface-soft, #f5f7fb);
+  background: var(--store-surface-soft, var(--c-bg-soft));
 }
 .cart-layout .order-summary {
   position: static;
@@ -130,7 +130,7 @@
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: #f2f4f9;
+  background: var(--c-bg);
   overflow: hidden;
 }
 .cart-line-media img {

@@ -632,18 +632,18 @@ export function StoreBenefits() {
             height="44"
             rx="5"
             fill="none"
-            stroke="#3c4a5e"
+            stroke="#434751"
             strokeWidth="2.5"
           />
-          <circle cx="12" cy="12" r="4" fill="#00a6d2" />
-          <circle cx="17" cy="12" r="4" fill="none" stroke="#3c4a5e" strokeWidth="2" />
+          <circle cx="12" cy="12" r="4" fill="#00a8ee" />
+          <circle cx="17" cy="12" r="4" fill="none" stroke="#434751" strokeWidth="2" />
           <path
             d="M10 24h8M22 24h8M34 24h8M46 24h8M10 34h12M10 38h8"
-            stroke="#3c4a5e"
+            stroke="#434751"
             strokeWidth="2.5"
             strokeLinecap="round"
           />
-          <rect x="44" y="32" width="12" height="8" rx="2" fill="#00a6d2" />
+          <rect x="44" y="32" width="12" height="8" rx="2" fill="#00a8ee" />
         </svg>
         <h2>Paga con Mercado Pago</h2>
         <p>
@@ -664,17 +664,17 @@ export function StoreBenefits() {
             height="38"
             rx="3"
             fill="none"
-            stroke="#3c4a5e"
+            stroke="#434751"
             strokeWidth="2.5"
           />
           <path
             d="M4 8h56v6H4z"
             fill="none"
-            stroke="#3c4a5e"
+            stroke="#434751"
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          <rect x="28" y="2" width="8" height="18" fill="#00a6d2" />
+          <rect x="28" y="2" width="8" height="18" fill="#00a8ee" />
           <rect
             x="14"
             y="28"
@@ -682,12 +682,12 @@ export function StoreBenefits() {
             height="12"
             rx="2"
             fill="none"
-            stroke="#3c4a5e"
+            stroke="#434751"
             strokeWidth="2"
           />
           <path
             d="M18 34h4M25 32h8M25 36h6"
-            stroke="#3c4a5e"
+            stroke="#434751"
             strokeWidth="2"
             strokeLinecap="round"
           />

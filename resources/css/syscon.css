@@ -55,7 +55,7 @@ h3 {
 /* Text controls share one base and focus rule; checkbox/radio variants are scoped elsewhere. */
 input,
 select {
-  border: 1px solid #d9dee9;
+  border: 1px solid var(--c-line);
   background: #fff;
   color: var(--syscon-text-primary);
   border-radius: var(--syscon-radius-sm);
@@ -69,8 +69,8 @@ textarea {
 }
 input:focus,
 select:focus {
-  border-color: #0b3a82;
-  box-shadow: 0 0 0 3px #0b3a8220;
+  border-color: var(--c-navy);
+  box-shadow: 0 0 0 3px #1a448820;
 }
 textarea:focus {
   border-color: var(--syscon-brand-primary);
@@ -183,7 +183,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: Inter, sans-serif;
+  font-family: 'Nunito Sans', sans-serif;
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -236,7 +236,7 @@ input:focus-visible {
   margin: 0;
   font-size: 14px;
   line-height: 22px;
-  color: #dbe8f5;
+  color: var(--c-line);
 }
 .page-hero.is-large .page-hero-text {
   font-size: 15px;
@@ -252,7 +252,7 @@ input:focus-visible {
   background: var(--syscon-surface-default);
 }
 .page-section.is-soft {
-  background: #f9fafc;
+  background: var(--c-bg-soft);
 }
 .page-section > .container {
   padding: var(--syscon-space-8) 0;
