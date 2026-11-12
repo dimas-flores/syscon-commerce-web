@@ -15,6 +15,8 @@ import { relatedProducts, productSpecifications, productInquiryUrl } from '../li
 import { useData, Loading, Empty, ProductCard } from '../ui';
 import '../../css/storefront.css';
 import { ShoppingBackLink } from '../components/shared/ShoppingBackLink';
+import { useQuote } from '../lib/quote';
+import '../../css/quote.css';
 
 const perks = [
   { icon: <ReceiptIcon size={18} />, text: 'Boleta o factura electrónica con tu compra' },
@@ -37,9 +39,12 @@ export function ProductPage() {
   const [quantity, setQuantity] = useState(1);
   const buyRef = useRef<HTMLDivElement>(null);
   const [showQuickBuy, setShowQuickBuy] = useState(false);
+  const quote = useQuote();
+  const [quoted, setQuoted] = useState(false);
 
   useEffect(() => {
     setQuantity(1);
+    setQuoted(false);
   }, [id]);
 
   const related = useMemo(
@@ -92,6 +97,10 @@ export function ProductPage() {
   const addToCart = () => {
     confirmAdd(data, units);
     setQuantity(1);
+  };
+  const addToQuoteList = () => {
+    quote.add(data, remaining > 0 ? units : 1);
+    setQuoted(true);
   };
 
   return (
@@ -177,6 +186,23 @@ export function ProductPage() {
                   Tienes {inCart} {inCart === 1 ? 'unidad' : 'unidades'} en tu carrito.
                 </p>
               )}
+              <div className="product-quote">
+                <button type="button" onClick={addToQuoteList}>
+                  <ReceiptIcon size={16} /> Agregar a cotización
+                </button>
+                <p role="status">
+                  {quoted ? (
+                    <>
+                      Agregado a tu cotización.{' '}
+                      <Link to="/cotizacion">
+                        Ver cotización ({quote.units} {quote.units === 1 ? 'unidad' : 'unidades'})
+                      </Link>
+                    </>
+                  ) : (
+                    '¿Compras por volumen? Agrégalo y pide precio por cantidad a un asesor.'
+                  )}
+                </p>
+              </div>
               <Link className="product-info-link product-consult" to={inquiryUrl}>
                 <HeadsetIcon size={16} /> Consultar este producto
               </Link>
@@ -191,9 +217,9 @@ export function ProductPage() {
                     </li>
                   ))}
                 </ul>
-              <Link className="product-info-link" to="/informacion-de-compra">
-                Ver información de compra y garantía
-              </Link>
+                <Link className="product-info-link" to="/informacion-de-compra">
+                  Ver información de compra y garantía
+                </Link>
               </details>
             </div>
           </div>

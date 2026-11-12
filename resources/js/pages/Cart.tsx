@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { CartLineItem } from '../components/cart/CartLineItem';
 import { OrderSummary } from '../components/cart/OrderSummary';
 import { PageHero, PageSection } from '../components/layout/PageHero';
@@ -9,6 +9,7 @@ import { Empty } from '../ui';
 import { AccountLayout } from '../components/account/AccountLayout';
 import { useAccountPath } from '../hooks/useAccountPath';
 import { ShoppingBackLink } from '../components/shared/ShoppingBackLink';
+import { useQuote } from '../lib/quote';
 
 const hero = (
   <PageHero title="Carrito de compras" text="Revisa tus productos antes de continuar al pago." />
@@ -29,6 +30,12 @@ export function Cart({ account = false }: { account?: boolean }) {
   const { cart, setQuantity, clear, user } = useShop();
   const { issues, checking, error } = useCartReview();
   const [confirmClear, setConfirmClear] = useState(false);
+  const quote = useQuote();
+  const navigate = useNavigate();
+  const quoteCart = () => {
+    for (const line of cart) quote.add(line.product, line.quantity);
+    navigate('/cotizacion');
+  };
   const heading = account ? (
     <header className="portal-card portal-cart-heading">
       <h1>Mi carrito</h1>
@@ -132,6 +139,9 @@ export function Cart({ account = false }: { account?: boolean }) {
                 {user ? 'Continuar con la compra' : 'Iniciar sesión para continuar'}
               </Link>
             )}
+            <button type="button" className="link-button cart-quote" onClick={quoteCart}>
+              ¿Compras por volumen? Cotizar estos productos
+            </button>
           </OrderSummary>
         </PageSection>
       </div>

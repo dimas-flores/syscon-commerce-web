@@ -919,7 +919,7 @@ body:has(.store-header) :is(.cart-layout, .checkout-layout) .flow-button:not(.is
 :is(.cart-layout, .checkout-layout) .order-summary .info-rows > .is-total { margin-top: 8px; padding-top: 20px; border-top: 1px solid #d8e2ec; }
 :is(.cart-layout, .checkout-layout) .order-summary .info-rows > .is-total dt { font-weight: 600; color: #00265d; }
 :is(.cart-layout, .checkout-layout) .order-summary .info-rows > .is-total dd { font-size: 26px; line-height: 32px; letter-spacing: -.035em; }
-:is(.cart-layout, .checkout-layout) .order-summary-note { font-size: 12px; line-height: 18px; color: #66758a; }
+:is(.cart-layout, .checkout-layout) .order-summary-note { font-size: 12px; line-height: 18px; color: var(--syscon-text-secondary); }
 :is(.cart-layout, .checkout-layout) .order-summary .flow-button { border-radius: 8px; min-height: 48px; margin-top: 16px; }
 @media (min-width: 1101px) {
  .cart-layout > .page-section.is-soft, .checkout-layout > .page-section.is-soft { top: 180px; }
