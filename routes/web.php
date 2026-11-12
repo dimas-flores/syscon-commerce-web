@@ -33,6 +33,7 @@ Route::prefix('web-api')->middleware(SessionIdleTimeout::class)->group(function 
     Route::post('/password/forgot', [AuthGatewayController::class, 'forgotPassword'])->middleware('throttle:5,1');
     Route::post('/password/reset', [AuthGatewayController::class, 'resetPassword'])->middleware('throttle:10,1');
     Route::post('/complaints', [ComplaintGatewayController::class, 'store'])->middleware('throttle:5,1');
+    Route::post('/contact', [ComplaintGatewayController::class, 'contact'])->middleware('throttle:5,1');
     Route::get('/admin/complaints', [ComplaintGatewayController::class, 'index']);
     Route::post('/admin/complaints/{id}/respond', [ComplaintGatewayController::class, 'respond'])->whereUuid('id');
     Route::get('/delivery-options', [OrderGatewayController::class, 'deliveryOptions']);

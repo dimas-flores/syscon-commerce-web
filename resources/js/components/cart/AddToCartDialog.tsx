@@ -171,8 +171,7 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
             <ShieldIcon size={14} /> Consulta las condiciones de garantía del producto
           </li>
           <li>
-            <TruckIcon size={14} /> Modalidad de entrega, total y disponibilidad se confirman al
-            crear el pedido
+            <TruckIcon size={14} /> Retiro en tienda sin costo
           </li>
         </ul>
 

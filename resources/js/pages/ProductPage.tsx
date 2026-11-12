@@ -365,7 +365,6 @@ export function ProductPage() {
             { label: 'Código', value: publicProductCode(data) },
           ]}
         />
-        <p className="flow-note">El precio y la disponibilidad se confirman al crear el pedido.</p>
       </PageSection>
       {related.length > 0 && (
         <PageSection title={data.category ? `Más en ${data.category}` : 'Productos relacionados'}>

@@ -226,6 +226,14 @@ export const api = {
       method: 'POST',
       body: json({ reference }),
     }),
+  sendContact: (message: {
+    name: string;
+    email: string;
+    phone: string;
+    subject: string;
+    orderReference?: string;
+    message: string;
+  }) => request<{ id: string }>('/contact', { method: 'POST', body: json(message) }),
   submitComplaint: (sheet: ComplaintInput) =>
     request<Complaint>('/complaints', { method: 'POST', body: json(sheet) }),
   complaints: (status?: Complaint['status']) =>
