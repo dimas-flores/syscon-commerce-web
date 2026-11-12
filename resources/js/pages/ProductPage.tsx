@@ -1,3 +1,4 @@
+import { company } from '../components/layout/Header';
 import { publicBrand, publicProductCode } from '../lib/productPresentation';
 import { setPageMeta } from '../lib/pageMeta';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -313,6 +314,14 @@ export function ProductPage() {
                   <Link className="product-info-link product-consult" to={inquiryUrl}>
                     <HeadsetIcon size={16} /> Consultar este producto
                   </Link>
+                  <a
+                    className="product-info-link product-consult"
+                    href={`${company.whatsappHref}?text=${encodeURIComponent(`Hola, quisiera consultar por ${data.name} (código ${publicProductCode(data)}).`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <HeadsetIcon size={16} /> Consultar por WhatsApp
+                  </a>
                   <DeliveryPreview />
                   <ul className="product-perks">
                     {perks.map(({ icon, text }) => (

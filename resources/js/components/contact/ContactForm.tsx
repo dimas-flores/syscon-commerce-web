@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom';
 import { ArrowRightIcon, MailIcon } from '../icons';
 import { company } from '../layout/Header';
 import { isEmail } from '../../lib/validation';
-import { storefront } from '../../lib/storefront';
 import { api } from '../../services/api';
 
 const subjects = [
@@ -103,8 +102,8 @@ export function ContactForm() {
       <section id="formulario" className="contact-form" aria-labelledby="contact-form-title">
         <h2 id="contact-form-title">Recibimos tu consulta</h2>
         <p className="notice success" role="status">
-          Gracias, {form.name.split(' ')[0]}. Te responderemos a {form.email} o al {form.phone}.
-          Si es urgente, escríbenos por WhatsApp.
+          Gracias, {form.name.split(' ')[0]}. Te responderemos a {form.email} o al {form.phone}. Si
+          es urgente, escríbenos por WhatsApp.
         </p>
         <a className="flow-button" href={company.whatsappHref}>
           Escribir por WhatsApp
@@ -115,11 +114,6 @@ export function ContactForm() {
   return (
     <section id="formulario" className="contact-form" aria-labelledby="contact-form-title">
       <h2 id="contact-form-title">Envíanos tu consulta</h2>
-      {!storefront.contactsVerified && (
-        <p className="flow-note">
-          Confirma los datos de contacto antes de compartir información sensible.
-        </p>
-      )}
       <p className="contact-form-lead">
         Completa tus datos y te responderemos por correo o WhatsApp.
       </p>
@@ -164,16 +158,18 @@ export function ContactForm() {
               autoComplete="tel"
             />
           </label>
-          <label>
-            <span>
-              N° de Pedido o Factura <small>(Opcional)</small>
-            </span>
-            <input
-              value={form.order}
-              onChange={(event) => set('order')(event.target.value)}
-              placeholder="Ej. 15A4E7FF"
-            />
-          </label>
+          {(form.order || /pedido|factura/i.test(form.subject)) && (
+            <label>
+              <span>
+                N° de Pedido o Factura <small>(Opcional)</small>
+              </span>
+              <input
+                value={form.order}
+                onChange={(event) => set('order')(event.target.value)}
+                placeholder="Ej. 15A4E7FF"
+              />
+            </label>
+          )}
         </div>
         <label>
           <span>

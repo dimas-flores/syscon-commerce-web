@@ -29,11 +29,13 @@ export function OrderSummary({
   lines,
   totalLabel = 'Total',
   shipping,
+  note = 'Precio y disponibilidad se confirman al crear tu pedido.',
   children,
 }: {
   lines: CartLine[];
   totalLabel?: string;
   shipping?: number | null;
+  note?: string;
   children?: ReactNode;
 }) {
   const units = cartUnits(lines);
@@ -63,7 +65,7 @@ export function OrderSummary({
           },
         ]}
       />
-      <p className="order-summary-note">Precio y disponibilidad se confirman al crear tu pedido.</p>
+      <p className="order-summary-note">{note}</p>
       {children}
     </div>
   );

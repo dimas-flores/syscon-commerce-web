@@ -40,7 +40,7 @@ export const infoPages: Record<string, Info> = {
       {
         title: 'Pagos',
         paragraphs: [
-          'Registras tu pedido y coordinas el pago con un asesor. Si se habilita el pago en línea, se procesa con Mercado Pago y la tienda no recibe ni guarda los datos de tu tarjeta.',
+          'Puedes pagar en línea con Mercado Pago, sin compartir los datos de tu tarjeta con la tienda, o pedir que un asesor te contacte para coordinar el pago.',
         ],
       },
       {
