@@ -1,0 +1,9 @@
+3-148-233-186.sslip.io {
+    @mp path /payments/mercadopago/return /api/payments/webhooks/mercadopago
+    handle @mp {
+        reverse_proxy api:8000
+    }
+    handle {
+        reverse_proxy nginx:80
+    }
+}

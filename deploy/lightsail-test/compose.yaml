@@ -1,0 +1,58 @@
+services:
+  api:
+    build:
+      context: ../platform
+      dockerfile: deploy/lightsail-test/Dockerfile
+    env_file: ../platform/.env
+    volumes:
+      - api_data:/data
+    restart: unless-stopped
+
+  scheduler:
+    build:
+      context: ../platform
+      dockerfile: deploy/lightsail-test/Dockerfile
+    command: ["su-exec", "www-data", "php", "artisan", "schedule:work"]
+    env_file: ../platform/.env
+    depends_on:
+      - api
+    volumes:
+      - api_data:/data
+    restart: unless-stopped
+
+  app:
+    build: ../web
+    env_file: ../web/.env
+    depends_on:
+      - api
+    volumes:
+      - sessions:/var/www/html/storage/framework/sessions
+    restart: unless-stopped
+
+  assets:
+    build: ../web
+    command: ["sh", "-c", "cp -r /var/www/html/public/build/. /assets/"]
+    user: root
+    volumes:
+      - build_assets:/assets
+    restart: "no"
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      app:
+        condition: service_started
+      assets:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ../web/infra/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../web/public:/var/www/html/public
+      - build_assets:/var/www/html/public/build:ro
+    restart: unless-stopped
+
+volumes:
+  api_data:
+  sessions:
+  build_assets:
