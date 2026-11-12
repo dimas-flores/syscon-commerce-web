@@ -183,4 +183,25 @@ class AuthGatewayController extends GatewayController
         session(['syscon.access' => $result['body']['data']['accessToken'], 'syscon.refresh' => $result['body']['data']['refreshToken']]);
         return response()->json(['success' => true, 'message' => 'Contraseña actualizada.', 'data' => null]);
     }
+
+    /** Pide el enlace de restablecimiento; la respuesta no revela si el correo tiene cuenta. */
+    public function forgotPassword(Request $request): JsonResponse
+    {
+        $data = $request->validate(['email' => 'required|email|max:255']);
+        if ($error = $this->requireIdentityConfig()) return $error;
+        $this->api->request('POST', '/api/auth/password/forgot', ['email' => $data['email']]);
+        return response()->json(['success' => true, 'message' => 'Si el correo tiene una cuenta, te enviamos un enlace para restablecer la contraseña.', 'data' => null]);
+    }
+
+    /** Fija la contraseña nueva con el código recibido por correo. */
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'email' => 'required|email|max:255',
+            'token' => 'required|string|max:128',
+            'newPassword' => 'required|string|min:12|max:128|confirmed',
+        ]);
+        if ($error = $this->requireIdentityConfig()) return $error;
+        return $this->reply($this->api->request('POST', '/api/auth/password/reset', ['email' => $data['email'], 'token' => $data['token'], 'newPassword' => $data['newPassword']]));
+    }
 }

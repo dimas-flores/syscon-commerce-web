@@ -44,6 +44,9 @@ const InfoPage = lazy(() =>
 const Complaints = lazy(() =>
   import('./pages/Complaints').then((module) => ({ default: module.Complaints })),
 );
+const ResetPassword = lazy(() =>
+  import('./pages/ResetPassword').then((module) => ({ default: module.ResetPassword })),
+);
 const Recover = lazy(() =>
   import('./pages/Recover').then((module) => ({ default: module.Recover })),
 );
@@ -153,6 +156,7 @@ function App() {
                 <Route path="/ingresar" element={<Auth />} />
                 <Route path="/registro" element={<Auth register />} />
                 <Route path="/recuperar" element={<Recover />} />
+                <Route path="/restablecer" element={<ResetPassword />} />
                 {/* The customer portal has its own sidebar layout (Figma "Client / Mi cuenta"). */}
                 {[
                   { path: '/cuenta/soporte', title: 'Ayuda y contacto', page: <Contact /> },

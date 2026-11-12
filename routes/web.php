@@ -30,6 +30,8 @@ Route::prefix('web-api')->middleware(SessionIdleTimeout::class)->group(function 
     Route::get('/me', [AuthGatewayController::class, 'me']);
     Route::get('/profile', [AuthGatewayController::class, 'profile']);
     Route::post('/password', [AuthGatewayController::class, 'password'])->middleware('throttle:10,1');
+    Route::post('/password/forgot', [AuthGatewayController::class, 'forgotPassword'])->middleware('throttle:5,1');
+    Route::post('/password/reset', [AuthGatewayController::class, 'resetPassword'])->middleware('throttle:10,1');
     Route::post('/complaints', [ComplaintGatewayController::class, 'store'])->middleware('throttle:5,1');
     Route::get('/admin/complaints', [ComplaintGatewayController::class, 'index']);
     Route::post('/admin/complaints/{id}/respond', [ComplaintGatewayController::class, 'respond'])->whereUuid('id');

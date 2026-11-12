@@ -21,7 +21,7 @@ class SpaController extends Controller
     ];
 
     /** Every path the React router knows (public, account, checkout and back office). */
-    private const KNOWN = '#^/(?:(?:catalogo|carrito|checkout|nosotros|categorias|ofertas|contacto|informacion-de-compra|cotizacion|libro-de-reclamaciones|ficon|trabaja-con-nosotros|terminos-y-condiciones|privacidad|accesibilidad|ingresar|registro|recuperar|admin(?:/.*)?|cuenta(?:/.*)?|producto/[^/]+|pedido/[^/]+))?/?$#';
+    private const KNOWN = '#^/(?:(?:catalogo|carrito|checkout|nosotros|categorias|ofertas|contacto|informacion-de-compra|cotizacion|libro-de-reclamaciones|ficon|trabaja-con-nosotros|terminos-y-condiciones|privacidad|accesibilidad|ingresar|registro|recuperar|restablecer|admin(?:/.*)?|cuenta(?:/.*)?|producto/[^/]+|pedido/[^/]+))?/?$#';
 
     public function show(Request $request): Response|\Illuminate\Http\JsonResponse
     {
