@@ -24,6 +24,7 @@ import {
 import { groupProducts } from '../lib/catalog';
 import { api } from '../services/api';
 import { useData } from '../ui';
+import { company } from '../components/layout/Header';
 import '../../css/about.css';
 
 const count = new Intl.NumberFormat('es-PE');
@@ -140,6 +141,8 @@ const steps = [
 export function About() {
   const accountPath = useAccountPath();
   const { data } = useData(api.products);
+  const { data: delivery } = useData(api.deliveryOptions);
+  const pickup = delivery?.pickup;
   const products = data ?? [];
   const brands = groupProducts(products, 'brand');
   const stats = [
@@ -208,14 +211,14 @@ export function About() {
           </ul>
         </div>
         <figure>
-          <img src={team} alt="Imagen referencial: técnico trabajando en un servidor" />
+          <img src={team} alt="Técnico trabajando en un servidor" />
           <figcaption>
             <i>
               <ShieldIcon size={20} />
             </i>
             <span>
               <strong>Grupo Syscon S.A.C. · Juliaca</strong>
-              <code>Imagen referencial</code>
+              <code>Soporte técnico y redes</code>
             </span>
           </figcaption>
         </figure>
@@ -450,6 +453,34 @@ export function About() {
           </div>
         </section>
       </ContentDisclosure>
+
+      <section className="about-band is-soft" aria-labelledby="about-visit">
+        <div className="container">
+          <h2 id="about-visit">Dónde encontrarnos</h2>
+          <ul className="about-visit">
+            <li>
+              <strong>Ciudad</strong> {company.city}
+            </li>
+            <li>
+              <strong>Dirección</strong> {pickup?.address || company.address}
+            </li>
+            <li>
+              <strong>RUC</strong> {company.ruc}
+            </li>
+            {pickup?.hours && (
+              <li>
+                <strong>Horario</strong> {pickup.hours}
+              </li>
+            )}
+            <li>
+              <strong>Teléfono</strong> <a href={company.phoneHref}>{company.phone}</a>
+            </li>
+            <li>
+              <strong>Correo</strong> <a href={`mailto:${company.email}`}>{company.email}</a>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <section className="about-band">
         <div className="container">

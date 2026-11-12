@@ -100,7 +100,7 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
 
         <div className="add-dialog-product">
           <span className="add-dialog-media">
-            <ProductImage product={product} badge={false} />
+            <ProductImage product={product} />
           </span>
           <div>
             {details && <p className="add-dialog-cat">{details}</p>}
@@ -171,8 +171,8 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
             <ShieldIcon size={14} /> Consulta las condiciones de garantía del producto
           </li>
           <li>
-            <TruckIcon size={14} /> Retiro en tienda o envío a domicilio · el precio y la
-            disponibilidad se confirman al crear el pedido
+            <TruckIcon size={14} /> Modalidad de entrega, total y disponibilidad se confirman al
+            crear el pedido
           </li>
         </ul>
 

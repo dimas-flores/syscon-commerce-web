@@ -5,13 +5,10 @@ import b2bIcon from '../../../images/home/b2b-building.svg';
 import b2bMailIcon from '../../../images/home/b2b-mail.svg';
 import complaintsBookIcon from '../../../images/home/libro-reclamaciones.svg';
 import heroBagIcon from '../../../images/home/hero-bag.svg';
-import heroFireIcon from '../../../images/home/hero-fire.svg';
 import promoArrowIcon from '../../../images/home/arrow-right-dark.svg';
 import promoImage from '../../../images/home/promo-security.jpg';
-import heroCompanies from '../../../images/photos/hero-empresas.webp';
-import heroPayments from '../../../images/photos/hero-pagos.webp';
-import heroPrices from '../../../images/photos/hero-precios.webp';
 import heroTechnology from '../../../images/photos/hero-tecnologia.webp';
+import heroTechnologySmall from '../../../images/photos/hero-tecnologia-800.webp';
 import securityPhoto from '../../../images/photos/videovigilancia.webp';
 import trustBoltIcon from '../../../images/home/trust-bolt.svg';
 import trustLockIcon from '../../../images/home/trust-lock.svg';
@@ -21,7 +18,10 @@ import { catalogParams, normalize, type CatalogGroup } from '../../lib/catalog';
 import { categoryIcon } from '../../lib/categoryIcon';
 import type { Product } from '../../types';
 import { money } from '../../state';
-import { ProductCard } from '../../ui';
+import { ProductCard, useData } from '../../ui';
+import { api } from '../../services/api';
+import { deliveryCost } from '../../lib/delivery';
+import { onlineGateway } from '../../lib/sales';
 import { PromoCard } from './PromoCard';
 import { categoryPhoto } from '../../lib/categoryPhoto';
 import { ProductImage } from '../ProductImage';
@@ -66,12 +66,14 @@ export function TrustStrip() {
 }
 
 /** The bag icon is drawn for the light primary button; secondary buttons use light icons only. */
-type HeroAction = { to: string; label: string; icon?: string };
+type HeroAction = { to: string; label: string; icon?: string; accent?: boolean };
 
 const heroSlides: {
   tone: string;
   /** Real photo behind the text (Unsplash; see images/photos/CREDITOS.md). */
   photo: string;
+  /** 800 px version for phones. */
+  photoSmall: string;
   title: string;
   text: string;
   primary: HeroAction;
@@ -80,37 +82,15 @@ const heroSlides: {
   {
     tone: '',
     photo: heroTechnology,
-    title: 'Tecnología para tu trabajo y tu negocio',
-    text: 'Licencias digitales, hardware para estaciones de trabajo, componentes de alto rendimiento y seguridad informática empresarial.',
+    photoSmall: heroTechnologySmall,
+    title: 'Videovigilancia, redes y licencias en Juliaca y Puno',
+    text: 'Cámaras, cableado, equipos de red y software original para tu casa, tu negocio o tu empresa. Asesoría, instalación y soporte.',
     primary: { to: '/catalogo', label: 'Ver productos', icon: heroBagIcon },
-    secondary: { to: lowPriceCatalog, label: 'Explorar por precio', icon: heroFireIcon },
-  },
-  {
-    tone: 'is-offers',
-    photo: heroPrices,
-    title: 'Los precios más bajos del catálogo en hardware y software',
-    text: 'Laptops, almacenamiento, redes y licencias: consulta las condiciones de cada producto antes de comprar.',
-    primary: { to: lowPriceCatalog, label: 'Explorar por precio', icon: heroFireIcon },
-    secondary: { to: '/categorias', label: 'Explorar categorías' },
-  },
-  {
-    tone: 'is-business',
-    photo: heroCompanies,
-    title: 'Cotizaciones por volumen con factura electrónica',
-    text: 'Atención personalizada para compras corporativas, licitaciones e instituciones públicas y privadas.',
-    primary: {
+    secondary: {
       to: `/contacto?${new URLSearchParams({ proyecto: 'una compra corporativa por volumen' })}#formulario`,
       label: 'Solicitar cotización',
+      accent: true,
     },
-    secondary: { to: '/catalogo', label: 'Ver productos' },
-  },
-  {
-    tone: 'is-payment',
-    photo: heroPayments,
-    title: 'Consulta los medios de pago disponibles',
-    text: 'Elige una modalidad de entrega habilitada y sigue tu pedido desde Mis pedidos.',
-    primary: { to: '/catalogo', label: 'Comprar ahora', icon: heroBagIcon },
-    secondary: { to: '/cuenta/pedidos', label: 'Mis pedidos' },
   },
 ];
 
@@ -120,22 +100,34 @@ const HERO_INTERVAL = 6000;
 export function HomeHero({
   products = [],
   lowestProduct,
+  empty = false,
 }: {
   products?: Product[];
   lowestProduct?: Product | null;
+  /** The catalog has no products yet: only promise what exists (quotes and contact). */
+  empty?: boolean;
 }) {
+  const slides = empty
+    ? heroSlides
+        .filter((slide) => slide.tone === 'is-business')
+        .map((slide) => ({
+          ...slide,
+          secondary: { to: '/contacto', label: 'Contacto' } as HeroAction,
+        }))
+    : heroSlides;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const touchStart = useRef<number | null>(null);
-  const total = heroSlides.length;
+  const total = slides.length;
   const go = (next: number) => setIndex((next + total) % total);
 
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (paused || reduced) return;
+    if (paused || stopped || reduced) return;
     const timer = window.setTimeout(() => setIndex((value) => (value + 1) % total), HERO_INTERVAL);
     return () => window.clearTimeout(timer);
-  }, [index, paused, total]);
+  }, [index, paused, stopped, total]);
 
   return (
     <section
@@ -160,9 +152,8 @@ export function HomeHero({
         if (Math.abs(delta) > 50) go(index + (delta < 0 ? 1 : -1));
       }}
     >
-      <h1 className="visually-hidden">SYSCON: tecnología, redes y seguridad</h1>
       <div className="home-carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
-        {heroSlides.map((slide, i) => {
+        {slides.map((slide, i) => {
           const product =
             i === 1 ? (lowestProduct ?? products[0]) : products[i % Math.max(1, products.length)];
           return (
@@ -178,18 +169,20 @@ export function HomeHero({
               <img
                 className="home-hero-photo"
                 src={slide.photo}
+                srcSet={`${slide.photoSmall} 800w, ${slide.photo} 1600w`}
+                sizes="100vw"
                 alt=""
                 loading={i === 0 ? 'eager' : 'lazy'}
                 decoding="async"
               />
               <div className="home-hero-copy">
-                <h2>{slide.title}</h2>
+                {i === 0 ? <h1>{slide.title}</h1> : <h2>{slide.title}</h2>}
                 <p>{slide.text}</p>
                 <div className="home-hero-actions">
                   {[slide.primary, slide.secondary].map((action, n) => (
                     <Link
                       key={action.to}
-                      className={n === 0 ? 'home-hero-primary' : 'home-hero-secondary'}
+                      className={`${n === 0 ? 'home-hero-primary' : 'home-hero-secondary'}${action.accent ? ' accent-action' : ''}`}
                       to={action.to}
                     >
                       {action.icon && <img src={action.icon} alt="" />} {action.label}
@@ -217,33 +210,52 @@ export function HomeHero({
           );
         })}
       </div>
-      <button
-        type="button"
-        className="home-carousel-arrow is-prev"
-        aria-label="Diapositiva anterior"
-        onClick={() => go(index - 1)}
-      >
-        <ChevronLeftIcon size={22} />
-      </button>
-      <button
-        type="button"
-        className="home-carousel-arrow is-next"
-        aria-label="Diapositiva siguiente"
-        onClick={() => go(index + 1)}
-      >
-        <ChevronRightIcon size={22} />
-      </button>
-      <div className="home-carousel-dots">
-        {heroSlides.map((slide, i) => (
+      {total > 1 && (
+        <button
+          type="button"
+          className="home-carousel-pause"
+          aria-label={stopped ? 'Reanudar el carrusel' : 'Pausar el carrusel'}
+          aria-pressed={stopped}
+          onClick={() => setStopped((value) => !value)}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            {stopped ? <path d="M7 4v16l13-8z" /> : <path d="M6 4h4v16H6zM14 4h4v16h-4z" />}
+          </svg>
+        </button>
+      )}
+      {total > 1 && (
+        <>
           <button
-            key={slide.title}
             type="button"
-            aria-label={`Ir a la diapositiva ${i + 1}`}
-            aria-current={i === index}
-            onClick={() => go(i)}
-          />
-        ))}
-      </div>
+            className="home-carousel-arrow is-prev"
+            aria-label="Diapositiva anterior"
+            onClick={() => go(index - 1)}
+          >
+            <ChevronLeftIcon size={22} />
+          </button>
+          <button
+            type="button"
+            className="home-carousel-arrow is-next"
+            aria-label="Diapositiva siguiente"
+            onClick={() => go(index + 1)}
+          >
+            <ChevronRightIcon size={22} />
+          </button>
+        </>
+      )}
+      {total > 1 && (
+        <div className="home-carousel-dots">
+          {slides.map((slide, i) => (
+            <button
+              key={slide.title}
+              type="button"
+              aria-label={`Ir a la diapositiva ${i + 1}`}
+              aria-current={i === index}
+              onClick={() => go(i)}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -621,6 +633,26 @@ const MERCADO_PAGO_GUIDE = 'https://www.mercadopago.com.pe/c/pagar-online-con-me
 
 /** Closing strip of the home page: how to pay and how the order arrives. */
 export function StoreBenefits() {
+  // What is promised here is read from the same options the checkout uses, so the home never
+  // contradicts /informacion-de-compra or the product page.
+  const delivery = useData(api.deliveryOptions);
+  const methods = useData(api.paymentMethods);
+  const canShip =
+    Boolean(delivery.data?.delivery.enabled) && deliveryCost('DELIVERY', delivery.data) !== null;
+  const gateway = onlineGateway(methods.data?.gateways);
+  const manual = Boolean(methods.data?.manual);
+  const paymentTitle = gateway
+    ? manual
+      ? 'Pago en línea o con un asesor'
+      : 'Pago en línea'
+    : manual
+      ? 'Pago con un asesor'
+      : 'Medios de pago';
+  const paymentText = gateway
+    ? `Paga en línea con ${gateway.label}, sin compartir los datos de tu tarjeta con la tienda.${manual ? ' También puedes coordinar el pago con un asesor.' : ''}`
+    : manual
+      ? 'Registra tu pedido y coordina el pago con un asesor.'
+      : 'Consulta con SYSCON los medios de pago disponibles.';
   return (
     <section className="store-benefits" aria-label="Pagos y entregas">
       <div>
@@ -645,15 +677,14 @@ export function StoreBenefits() {
           />
           <rect x="44" y="32" width="12" height="8" rx="2" fill="#00a8ee" />
         </svg>
-        <h2>Paga con Mercado Pago</h2>
-        <p>
-          Paga de forma segura con tarjeta de crédito o débito y otros medios disponibles en Mercado
-          Pago, sin compartir los datos de tu tarjeta con la tienda.
-        </p>
-        <a href={MERCADO_PAGO_GUIDE} target="_blank" rel="noopener noreferrer">
-          Cómo pagar con Mercado Pago
-          <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
-        </a>
+        <h2>{paymentTitle}</h2>
+        <p>{paymentText}</p>
+        {gateway && (
+          <a href={MERCADO_PAGO_GUIDE} target="_blank" rel="noopener noreferrer">
+            Cómo funciona el pago en línea
+            <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
+          </a>
+        )}
       </div>
       <div>
         <svg viewBox="0 0 64 48" aria-hidden="true">
@@ -692,10 +723,12 @@ export function StoreBenefits() {
             strokeLinecap="round"
           />
         </svg>
-        <h2>Recojo en local y envío a provincias</h2>
+        <h2>{canShip ? 'Recojo en tienda y envío a domicilio' : 'Recojo en tienda'}</h2>
         <p>
-          Recoge tu pedido en nuestra tienda de {company.city.split(',')[0]} o pide que te lo
-          enviemos a cualquier provincia del Perú. El costo de envío lo ves antes de pagar.
+          Recoge tu pedido en nuestra tienda de {company.city.split(',')[0]}.{' '}
+          {canShip
+            ? 'El costo del envío lo ves antes de pagar.'
+            : 'Para envíos a otros destinos, consúltanos.'}
         </p>
       </div>
       <Link className="store-benefits-complaints" to="/libro-de-reclamaciones">

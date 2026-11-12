@@ -4,6 +4,7 @@ import { Empty } from '../ui';
 export function NotFound() {
   return (
     <div className="container page">
+      <h1 className="visually-hidden">Página no encontrada</h1>
       <Empty
         title="Página no encontrada"
         text="La dirección que buscas no existe."

@@ -29,12 +29,12 @@ export function DeliveryPreview({ showTitle = true }: { showTitle?: boolean }) {
             <div>
               <StoreIcon size={19} />
               <span>Retiro en tienda</span>
-              <strong>{pickup === null ? 'No disponible' : price(pickup)}</strong>
+              <strong>{pickup === null ? 'No disponible por ahora' : price(pickup)}</strong>
             </div>
             <div>
               <TruckIcon size={19} />
               <span>Envío a domicilio</span>
-              <strong>{delivery === null ? 'Consultar' : price(delivery)}</strong>
+              <strong>{delivery === null ? 'No disponible por ahora' : price(delivery)}</strong>
             </div>
           </div>
           <details className="delivery-location-details">

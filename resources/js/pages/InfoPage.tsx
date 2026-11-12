@@ -1,12 +1,11 @@
-import { Link } from 'react-router-dom';
 import { company } from '../components/layout/Header';
 import { PageHero, PageSection } from '../components/layout/PageHero';
 import '../../css/storefront.css';
 
 type Block = { title: string; paragraphs: string[] };
-type Info = { eyebrow: string; title: string; text: string; draft?: boolean; blocks: Block[] };
+type Info = { eyebrow: string; title: string; text: string; blocks: Block[] };
 
-/** Footer pages. The legal texts are drafts until a lawyer reviews them (see PENDIENTES.md). */
+/** Footer pages. Legal texts. */
 export const infoPages: Record<string, Info> = {
   'trabaja-con-nosotros': {
     eyebrow: 'Empresa',
@@ -31,7 +30,6 @@ export const infoPages: Record<string, Info> = {
     eyebrow: 'Legal',
     title: 'Términos y condiciones',
     text: 'Condiciones para comprar en la tienda en línea de Grupo SYSCON.',
-    draft: true,
     blocks: [
       {
         title: 'Precios y disponibilidad',
@@ -42,13 +40,13 @@ export const infoPages: Record<string, Info> = {
       {
         title: 'Pagos',
         paragraphs: [
-          'Los pagos en línea se procesan con Mercado Pago. La tienda no recibe ni guarda los datos de tu tarjeta.',
+          'Registras tu pedido y coordinas el pago con un asesor. Si se habilita el pago en línea, se procesa con Mercado Pago y la tienda no recibe ni guarda los datos de tu tarjeta.',
         ],
       },
       {
         title: 'Entregas',
         paragraphs: [
-          'Puedes recoger tu pedido en nuestra tienda o pedir envío a domicilio. El costo y las condiciones del envío se muestran antes de pagar.',
+          'Puedes recoger tu pedido en nuestra tienda de Juliaca. Si necesitas envío a otro destino, consúltanos antes de pagar; el costo y las condiciones te los informamos antes de confirmar.',
         ],
       },
       {
@@ -69,7 +67,6 @@ export const infoPages: Record<string, Info> = {
     eyebrow: 'Legal',
     title: 'Cómo cuidamos tu privacidad',
     text: 'Qué datos usamos, para qué y cómo puedes ejercer tus derechos.',
-    draft: true,
     blocks: [
       {
         title: 'Datos que usamos',
@@ -125,12 +122,6 @@ export function InfoPage({ slug }: { slug: keyof typeof infoPages }) {
       <PageHero title={page.title} text={page.text} />
       <PageSection>
         <div className="info-page">
-          {page.draft && (
-            <p className="notice">
-              Este texto está en revisión legal y puede cambiar. Si tienes dudas, escríbenos desde{' '}
-              <Link to="/contacto">Contacto</Link>.
-            </p>
-          )}
           {page.blocks.map((block) => (
             <section key={block.title}>
               <h2>{block.title}</h2>

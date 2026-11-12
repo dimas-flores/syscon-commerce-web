@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
+import { hasWhatsapp } from '../lib/storefront';
 import { Link } from 'react-router-dom';
 import bookIcon from '../../images/home/libro-reclamaciones.svg';
 import { company } from '../components/layout/Header';
@@ -116,9 +117,13 @@ function ComplaintIntro({ onStart }: { onStart: () => void }) {
         </li>
         <li>
           <span>WhatsApp</span>
-          <a href={company.whatsappHref} target="_blank" rel="noopener noreferrer">
-            {company.whatsappLabel}
-          </a>
+          {hasWhatsapp ? (
+            <a href={company.whatsappHref} target="_blank" rel="noopener noreferrer">
+              {company.whatsappLabel}
+            </a>
+          ) : (
+            <span>{company.email}</span>
+          )}
         </li>
         <li>
           <span>Correo</span>

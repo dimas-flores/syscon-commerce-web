@@ -1,4 +1,5 @@
 import { ContentDisclosure } from '../components/shared/ContentDisclosure';
+import { hasWhatsapp } from '../lib/storefront';
 import { Link } from 'react-router-dom';
 import { useAccountPath } from '../hooks/useAccountPath';
 import homeIcon from '../../images/catalog/home.svg';
@@ -23,7 +24,7 @@ import { ContactFaq } from '../components/contact/ContactFaq';
 import '../../css/contact.css';
 
 const whatsapp = { label: company.whatsappLabel, href: company.whatsappHref };
-const address = company.city;
+const address = company.address;
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
 /** Figma "Client / Contacto". The form opens the visitor's email client: the API has no inbox. */
@@ -65,7 +66,10 @@ export function Contact() {
             <li>
               <ChatIcon size={20} />
               <span>
-                <strong>Atención Corporativa</strong>Consultas y cotizaciones por WhatsApp
+                <strong>Atención Corporativa</strong>
+                {hasWhatsapp
+                  ? 'Consultas y cotizaciones por WhatsApp'
+                  : 'Consultas y cotizaciones por correo'}
               </span>
             </li>
           </ul>
@@ -78,10 +82,16 @@ export function Contact() {
             </i>
             <h2>WhatsApp</h2>
             <p>Escríbenos para consultar disponibilidad y solicitar una cotización.</p>
-            <code>{whatsapp.label}</code>
-            <a href={whatsapp.href} target="_blank" rel="noreferrer" className="is-green">
-              <ChatIcon size={16} /> Hablar por WhatsApp
-            </a>
+            {hasWhatsapp ? (
+              <>
+                <code>{whatsapp.label}</code>
+                <a href={whatsapp.href} target="_blank" rel="noreferrer" className="is-green">
+                  <ChatIcon size={16} /> Hablar por WhatsApp
+                </a>
+              </>
+            ) : (
+              <code>Cotiza por correo o llamada</code>
+            )}
           </li>
           <li>
             <i>
@@ -140,9 +150,13 @@ export function Contact() {
                     </i>
                     <span>
                       <strong>WhatsApp Comercial</strong>
-                      <a href={whatsapp.href} target="_blank" rel="noreferrer">
-                        {whatsapp.label}
-                      </a>
+                      {hasWhatsapp ? (
+                        <a href={whatsapp.href} target="_blank" rel="noreferrer">
+                          {whatsapp.label}
+                        </a>
+                      ) : (
+                        <span>{company.email}</span>
+                      )}
                       <small className="is-green">Cotizaciones y disponibilidad</small>
                     </span>
                   </li>
@@ -288,25 +302,27 @@ export function Contact() {
           </section>
         </ContentDisclosure>
 
-        <ContentDisclosure title="Contactar por WhatsApp">
-          <section className="contact-whatsapp" aria-labelledby="contact-whatsapp-title">
-            <div>
-              <span>
-                <ShieldIcon size={12} /> Consulta directa
-              </span>
-              <h2 id="contact-whatsapp-title">
-                ¿Necesitas una cotización o consultar disponibilidad?
-              </h2>
-              <p>
-                Escríbenos por WhatsApp para consultar disponibilidad, cotizaciones y opciones de
-                entrega. Un asesor te confirmará las condiciones de tu pedido.
-              </p>
-            </div>
-            <a href={whatsapp.href} target="_blank" rel="noreferrer">
-              <ChatIcon size={18} /> Chatear por WhatsApp ahora ({whatsapp.label})
-            </a>
-          </section>
-        </ContentDisclosure>
+        {hasWhatsapp && (
+          <ContentDisclosure title="Contactar por WhatsApp">
+            <section className="contact-whatsapp" aria-labelledby="contact-whatsapp-title">
+              <div>
+                <span>
+                  <ShieldIcon size={12} /> Consulta directa
+                </span>
+                <h2 id="contact-whatsapp-title">
+                  ¿Necesitas una cotización o consultar disponibilidad?
+                </h2>
+                <p>
+                  Escríbenos por WhatsApp para consultar disponibilidad, cotizaciones y opciones de
+                  entrega. Un asesor te confirmará las condiciones de tu pedido.
+                </p>
+              </div>
+              <a href={whatsapp.href} target="_blank" rel="noreferrer">
+                <ChatIcon size={18} /> Chatear por WhatsApp ahora ({whatsapp.label})
+              </a>
+            </section>
+          </ContentDisclosure>
+        )}
 
         <ContactFaq />
 

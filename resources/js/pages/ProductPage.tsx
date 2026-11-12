@@ -1,4 +1,5 @@
 import { publicBrand, publicProductCode } from '../lib/productPresentation';
+import { setPageMeta } from '../lib/pageMeta';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../services/api';
@@ -60,6 +61,11 @@ export function ProductPage() {
     setQuantity(1);
     setQuoted(false);
   }, [id]);
+
+  useEffect(() => {
+    if (data?.active) setPageMeta(data.name, { path: `/producto/${data.id}` });
+    else if (!loading) setPageMeta('Producto no encontrado', { noindex: true });
+  }, [data, loading]);
 
   const related = useMemo(
     () => (data && catalog.data ? relatedProducts(data, catalog.data) : []),
@@ -182,7 +188,7 @@ export function ProductPage() {
               </div>
               <p className="product-price-note">
                 {plan
-                  ? 'Precio mensual referencial. El servicio lo brinda Ficon, empresa aliada.'
+                  ? 'Precio mensual. El servicio lo brinda Ficon, empresa aliada.'
                   : 'Precio por unidad. La entrega se elige en el checkout.'}
               </p>
               {lengths.length > 0 && (
@@ -246,7 +252,11 @@ export function ProductPage() {
                       <button type="button" className="flow-button" onClick={buyNow}>
                         Comprar ahora
                       </button>
-                      <button type="button" className="flow-button is-soft" onClick={addToCart}>
+                      <button
+                        type="button"
+                        className="flow-button is-soft accent-action"
+                        onClick={addToCart}
+                      >
                         <CartIcon /> Agregar al carrito
                       </button>
                     </div>

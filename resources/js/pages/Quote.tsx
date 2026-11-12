@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { hasWhatsapp } from '../lib/storefront';
 import { Link } from 'react-router-dom';
 import { PageHero, PageSection } from '../components/layout/PageHero';
 import { QuantityStepper } from '../components/shared/QuantityStepper';
@@ -118,14 +119,16 @@ export function Quote() {
                     placeholder="Plazo, lugar de entrega o si necesitas factura."
                   />
                 </label>
-                <a
-                  className="flow-button"
-                  href={whatsappQuoteUrl(company.whatsappHref, message)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <ChatIcon size={16} /> Enviar por WhatsApp
-                </a>
+                {hasWhatsapp && (
+                  <a
+                    className="flow-button"
+                    href={whatsappQuoteUrl(company.whatsappHref, message)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <ChatIcon size={16} /> Enviar por WhatsApp
+                  </a>
+                )}
                 <a
                   className="button button-secondary quote-email"
                   href={emailQuoteUrl(company.salesEmail, message)}
@@ -133,9 +136,9 @@ export function Quote() {
                   <MailIcon size={16} /> Enviar por correo
                 </a>
                 <p className="flow-note">
-                  Se abrirá WhatsApp o tu correo con el mensaje listo. Revísalo antes de enviarlo.
-                  Los precios mostrados son los publicados; el asesor confirma el precio por volumen
-                  y la disponibilidad.
+                  {hasWhatsapp ? 'Se abrirá WhatsApp o tu correo' : 'Se abrirá tu correo'} con el
+                  mensaje listo. Revísalo antes de enviarlo. Los precios mostrados son los
+                  publicados; el asesor confirma el precio por volumen y la disponibilidad.
                 </p>
               </div>
             </PageSection>

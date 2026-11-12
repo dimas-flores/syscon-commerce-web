@@ -88,6 +88,7 @@ export function Home() {
         <HomeHero
           products={summary?.heroProducts.length ? summary.heroProducts : summary?.featured}
           lowestProduct={summary?.lowestProduct}
+          empty={data?.length === 0}
         />
         {summary && summary.categories.length > 0 && (
           <CategoryCarousel categories={summary.categories} />
@@ -127,12 +128,12 @@ export function Home() {
               noun={rail.noun}
             />
           ))}
-          <FiconBanner />
+          {data?.some((product) => product.brand === 'Ficon') && <FiconBanner />}
         </>
       ) : (
         <Empty
-          title="Pronto habrá productos"
-          text="El catálogo estará disponible cuando se publiquen productos desde administración."
+          title="Aún no hay productos publicados"
+          text="Estamos preparando el catálogo. Mientras tanto puedes pedir una cotización o escribirnos desde Contacto."
         />
       )}
       <StoreBenefits />

@@ -65,7 +65,7 @@ strong {
 }
 .eyebrow {
   font:
-    800 12px Inter,
+    800 12px 'Nunito Sans',
     sans-serif;
   letter-spacing: 0.16em;
 }
@@ -104,7 +104,7 @@ span.image-fallback img {
   text-overflow: ellipsis;
   white-space: nowrap;
   font:
-    700 12px Inter,
+    700 12px 'Nunito Sans',
     sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -252,12 +252,16 @@ footer .brand.is-clear .brand-lockup-bottom b { color: #7fd4f7 !important; }
 html body .ficon-banner-tag { color: #0f1c33 !important; }
 
 /* Skill UI/UX Pro Max sobre la marca azul: acento naranja para la compra, Rubik + Nunito Sans y checklist */
-body, button, input, select, textarea { font-family: 'Nunito Sans', Inter, sans-serif; }
+body, button, input, select, textarea { font-family: 'Nunito Sans', 'Nunito Sans', sans-serif; }
 h1, h2, h3, [class*='title'] { font-family: Rubik, 'Nunito Sans', sans-serif; }
-:root { --c-accent: #ea580c; --c-accent-dark: #c2410c; }
-html body .catalog-card-add, html body main .home .business-security-primary, html body .home-catalog-cta a {
-  background: var(--c-accent) !important; color: #0f1c33 !important; }
-html body .catalog-card-add:hover, html body .home-catalog-cta a:hover, html body main .home .business-security-primary:hover { background: var(--c-accent-dark) !important; color: #fff !important; }
+:root { --c-accent: #be185d; --c-accent-dark: #9d174d; }
+/* Acento (10 %): magenta solo en «Agregar al carrito» y «Solicitar cotización». Blanco sobre #be185d = 6,04:1. */
+html body .catalog-card-add:not(:disabled), html body .accent-action:not(:disabled) {
+  background: var(--c-accent) !important; color: #fff !important; border-color: var(--c-accent) !important; }
+html body .catalog-card-add:hover:not(:disabled), html body .accent-action:hover:not(:disabled) { background: var(--c-accent-dark) !important; color: #fff !important; border-color: var(--c-accent-dark) !important; }
+/* El resto de acciones principales usan el azul de marca. */
+html body .home-catalog-cta a, html body main .home .business-security-primary { background: var(--c-navy) !important; color: #fff !important; }
+html body .home-catalog-cta a:hover, html body main .home .business-security-primary:hover { background: var(--c-navy-dark) !important; color: #fff !important; }
 button, a, [role='button'] { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; } }
 h1, h2, h3 { text-wrap: balance; }
@@ -272,19 +276,19 @@ html body .home-hero-secondary { background: transparent !important; border: 0 !
   /* 1. Entrada del hero: título, texto y botones entran en cascada */
   @keyframes hero-copy-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
   @keyframes hero-card-in { from { opacity: 0; transform: translateX(28px) scale(.97); } to { opacity: 1; transform: none; } }
-  .home-carousel .home-hero-copy h2 { animation: hero-copy-in .6s cubic-bezier(.22,1,.36,1) both; }
+  .home-carousel .home-hero-copy h1, .home-carousel .home-hero-copy h2 { animation: hero-copy-in .6s cubic-bezier(.22,1,.36,1) both; }
   .home-carousel .home-hero-copy p { animation: hero-copy-in .6s .12s cubic-bezier(.22,1,.36,1) both; }
   .home-carousel .home-hero-actions { animation: hero-copy-in .6s .24s cubic-bezier(.22,1,.36,1) both; }
   .home-carousel .home-hero-feature { animation: hero-card-in .7s .2s cubic-bezier(.22,1,.36,1) both; }
 
   /* 2. Botones de compra: suben al pasar el cursor y se hunden al pulsar */
   .catalog-card-add, .home-catalog-cta a, .business-security-primary { transition: transform .18s ease-out, background-color .18s ease-out, box-shadow .18s ease-out; }
-  .catalog-card-add:hover, .home-catalog-cta a:hover, .business-security-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 18px #ea580c40; }
+  @media (hover: hover) and (pointer: fine) { .catalog-card-add:hover, .home-catalog-cta a:hover, .business-security-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 18px #be185d40; } }
   .catalog-card-add:active, .home-catalog-cta a:active, .business-security-primary:active { transform: scale(.94); box-shadow: none; }
 
   /* 3. Tarjetas de producto y de categoría: levante de 5 px con sombra */
   .catalog-card, .home-category-rail a { transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease-out; }
-  .catalog-card:hover, .home-category-rail a:hover { transform: translateY(-5px); box-shadow: 0 16px 32px #0f1c3326; }
+  @media (hover: hover) and (pointer: fine) { .catalog-card:hover, .home-category-rail a:hover { transform: translateY(-5px); box-shadow: 0 16px 32px #0f1c3326; } }
 
   /* 4. Vista rápida y visor de fotos: entran con escala y salen con desvanecido */
   .product-quick-view, .photo-viewer {
@@ -295,9 +299,199 @@ html body .home-hero-secondary { background: transparent !important; border: 0 !
   @starting-style { .product-quick-view[open], .photo-viewer[open] { opacity: 0; transform: translateY(18px) scale(.94); } }
 }
 @media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
   html body .catalog-card:hover, html body .home-category-rail a:hover { box-shadow: 0 16px 32px #0f1c3326 !important; }
+  }
 }
 
 /* Break-UI: «Agotado» legible, línea de marca/categoría reservada siempre */
 html body .catalog-card-add:disabled { opacity: 1 !important; background: #e5eef7 !important; color: #475569 !important; border: 1px solid #c9d6e4 !important; box-shadow: none !important; transform: none !important; }
 html body .catalog-card-meta { min-height: 22px; }
+
+/* Detalle de producto: la compra directa lleva el acento; búsquedas relacionadas como etiquetas; enlace del hero alineado en móvil */
+html body .product-buy-actions .flow-button:first-child { background: var(--c-navy) !important; color: #fff !important; }
+html body .product-buy-actions .flow-button:first-child:hover { background: var(--c-navy-dark) !important; color: #fff !important; }
+html body .catalog-related li + li::before { content: none; }
+html body .catalog-related ul { gap: 8px; }
+html body .catalog-related a { display: inline-block; padding: 2px 12px; background: #fff; border: 1px solid var(--c-line); border-radius: 999px; }
+html body .catalog-related a:hover { border-color: var(--c-navy); color: var(--c-navy); }
+@media (max-width: 640px) { html body .home-hero-secondary { padding-inline: 0 !important; } }
+
+/* Mobile-native (skill de Emil Kowalski): quitar lo que delata "sitio web" en el teléfono */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, [role='button'], summary, label[for] { touch-action: manipulation; }
+button, [role='button'], .catalog-card-add, .flow-button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (pointer: coarse) { input, textarea, select { font-size: 16px !important; } }
+.home-carousel { touch-action: pan-y; }
+body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+
+/* Tarjeta de producto «Ficha» (prototipo elegido): chip de stock, foto 4:3, precio + retiro, dos acciones. */
+html body .catalog-card { gap: 10px; padding: 14px; border-radius: 14px; }
+html body .catalog-card-media { height: auto; aspect-ratio: 4 / 3; border-radius: 10px; }
+html body .catalog-card-media img { object-fit: cover; padding: 0; mix-blend-mode: normal; }
+html body .catalog-card-meta { align-items: center; padding-top: 0; }
+.catalog-card-chip { padding: 2px 8px; border-radius: 999px; background: var(--c-sky-soft); color: var(--c-sky-text); font-weight: 700; white-space: nowrap; }
+.catalog-card-chip.is-low { background: #fff4e5; color: #92400e; }
+.catalog-card-chip.is-out { background: #fdeaea; color: #b42318; }
+.catalog-card-pickup { margin: -6px 0 0; font-size: 11px; color: var(--c-text); }
+html body .catalog-card-title { font-size: 16px; line-height: 1.3; min-height: 2.6em; color: var(--c-ink); }
+html body .catalog-card-foot { border-top: 0; padding-top: 0; gap: 10px; }
+html body .catalog-card-view { background: #fff; color: var(--c-navy); border: 1px solid var(--c-navy); }
+html body .catalog-card-view { flex: 1; display: inline-flex; align-items: center; justify-content: center; padding: 11px 10px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+html body .catalog-card-add { padding: 11px 10px; border-radius: 8px; }
+
+/* Ficha: ajuste de espacios. Las reglas antiguas de .catalog-page/.home tenían más peso y dejaban huecos. */
+html body :is(.catalog-page, .home, .product-view) .catalog-card { padding: 14px; gap: 10px; border: 1px solid var(--c-line); border-radius: 14px; background: #fff; }
+html body :is(.catalog-page, .home, .product-view) .catalog-card-media { height: auto; aspect-ratio: 4 / 3; margin: 0; border-radius: 10px; }
+html body :is(.catalog-page, .home, .product-view) .catalog-card-meta,
+html body :is(.catalog-page, .home, .product-view) .catalog-card-foot { margin: 0; }
+html body :is(.catalog-page, .home, .product-view) .catalog-card-title { margin: 0; min-height: 0; }
+html body :is(.catalog-page, .home, .product-view) .catalog-card-highlights { margin: 0; }
+html body :is(.catalog-page, .home, .product-view) .catalog-card-price { font-size: 22px; line-height: 1.2; }
+html body :is(.catalog-page, .home, .product-view) .catalog-card-add,
+html body :is(.catalog-page, .home, .product-view) .catalog-card-view { min-height: 42px; }
+@media (max-width: 640px) {
+  html body :is(.catalog-page, .home, .product-view) .catalog-card { padding: 10px; }
+  html body :is(.catalog-page, .home, .product-view) .catalog-card-media { height: auto; }
+}
+html body :is(.catalog-page, .home, .product-view) .catalog-card-foot { margin-top: auto; }
+@media (max-width: 640px) {
+  html body .catalog-card-actions { flex-direction: column; }
+  html body .catalog-card-meta { flex-wrap: wrap; gap: 4px; }
+  html body .catalog-card-pickup { margin-top: 0; }
+}
+/* Búsquedas relacionadas: una sola fila deslizable en el teléfono (antes ocupaba 8 líneas). */
+@media (max-width: 640px) {
+  html body .catalog-related { display: block; }
+  html body .catalog-related ul { flex-wrap: nowrap; overflow-x: auto; margin-top: 8px; padding-bottom: 4px; scrollbar-width: none; }
+  html body .catalog-related li { flex: none; }
+  html body .catalog-related a { white-space: nowrap; }
+}
+
+/* Ancho de página: en pantallas de 1100–1250 px el contenedor quedaba en 1024 px con márgenes enormes
+   y tarjetas de 224 px. Ahora usa todo el ancho disponible hasta 1200 px. */
+html body .container { max-width: none; width: min(1200px, calc(100% - 2 * var(--syscon-page-gutter))); }
+
+/* Filtros: el panel acompaña al bajar y no es más alto que la pantalla (solo escritorio). */
+@media (min-width: 1001px) {
+  html body .catalog-body > .catalog-side { position: sticky; top: 16px; align-self: start; max-height: calc(100dvh - 32px); overflow-y: auto; scrollbar-width: thin; }
+}
+
+/* Auditoría: texto mínimo 12px y objetivos táctiles de 44px en teléfono. */
+html body .catalog-card-pickup { font-size: 12px; }
+@media (max-width: 640px), (pointer: coarse) {
+  html body .catalog-related a { display: inline-flex; align-items: center; min-height: 44px; }
+  html body .catalog-crumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  html body .catalog-filter-toggle { min-height: 44px; }
+  html body .catalog-page select { min-height: 44px; }
+  html body .catalog-quick-trigger { position: absolute; }
+  html body .catalog-quick-trigger::after { content: ''; position: absolute; inset: -6px; }
+  html body .catalog-card-title { display: -webkit-box; padding-block: 3px; }
+}
+
+/* ---- Revisión de la versión de prueba ---- */
+/* Saltar al contenido: invisible hasta recibir el foco con el teclado. */
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 1000; padding: 12px 18px; border-radius: 8px; background: var(--c-navy); color: #fff; font-weight: 700; text-decoration: none; transform: translateY(-200%); }
+.skip-link:focus { transform: none; outline: 3px solid var(--c-sky); outline-offset: 2px; }
+main:focus { outline: none; }
+/* Compra en la página de producto: nunca más ancha que la pantalla (desbordaba a 320 px). */
+html body .product-buy-actions { min-width: min(240px, 100%); }
+/* Flechas del slider: círculos de 44 px separados del borde (antes quedaban cortadas contra la pantalla). */
+@media (min-width: 701px) {
+  html body .home-carousel .home-carousel-arrow { width: 44px; height: 44px; border-radius: 50%; top: 40%; }
+  html body .home-carousel .home-carousel-arrow.is-prev { left: 16px; }
+  html body .home-carousel .home-carousel-arrow.is-next { right: 16px; }
+  html body .home-carousel .home-carousel-arrow:hover { width: 44px; background: var(--c-sky-soft); }
+}
+/* Puntos del slider: la zona de toque llega a 44 px aunque el punto se vea pequeño. */
+.home-carousel-dots button { position: relative; }
+.home-carousel-dots button::after { content: ''; position: absolute; inset: -8px -4px; }
+/* Hero en teléfono: más compacto, texto sobre un velo más oscuro y botones sólidos de 44 px. */
+@media (max-width: 700px) {
+  html body .home-carousel .home-hero::before { background: #0f1c33e6 !important; }
+  html body .home-hero-copy p { color: #fff; font-size: 15px; line-height: 1.5; }
+  html body .home-hero-copy h2 { text-shadow: none; }
+  html body .home-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  html body .home-hero-primary, html body .home-hero-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+  html body .home-hero-primary { background: #fff; color: var(--c-navy); border: 2px solid #fff; }
+  html body .home-hero-secondary { background: var(--c-navy); color: #fff; border: 2px solid #fff; }
+}
+/* Botones: mínimo 44 px de alto/ancho en pantallas táctiles. */
+@media (max-width: 700px), (pointer: coarse) {
+  html body button, html body a.flow-button, html body a.button { min-height: 44px; }
+  html body .menu-toggle { min-width: 44px; min-height: 44px; width: 44px; height: 44px; }
+  html body .catalog-pager button, html body .catalog-pager-step { min-width: 44px; min-height: 44px; }
+  html body .product-quantity button, html body .qty button, html body [class*='quantity'] button { min-width: 44px; }
+  html body .home-carousel-dots button, html body .catalog-quick-trigger { min-height: 0; }
+}
+@media (max-width: 700px), (pointer: coarse) {
+  html body .categories-page button:not(.catalog-quick-trigger) { min-height: 44px !important; }
+}
+@media (max-width: 700px) {
+  html body .home-carousel .home-hero .home-hero-primary { background: #fff !important; color: var(--c-navy) !important; border: 2px solid #fff !important; min-height: 48px; }
+  html body .home-carousel .home-hero .home-hero-secondary { background: var(--c-navy) !important; color: #fff !important; border: 2px solid #fff !important; min-height: 48px; padding: 0 18px; border-radius: 8px; text-decoration: none; }
+  html body .home-carousel .home-hero .home-hero-secondary:hover { background: var(--c-navy-dark) !important; }
+}
+@media (max-width: 700px) {
+  html body .home-carousel .home-hero .home-hero-secondary, html body .home-carousel .home-hero .home-hero-primary { font-size: 15px; padding: 0 14px; gap: 6px; white-space: nowrap; }
+  html body .home-carousel-dots { gap: 10px; }
+}
+/* Barra de compra fija del producto: en 320 px los botones se salían de la barra. */
+@media (max-width: 400px) {
+  html body .product-quick-buy { flex-wrap: wrap; row-gap: 8px; }
+  html body .product-quick-buy > span { flex: 1 1 100%; }
+  html body .product-quick-buy .flow-button { flex: 1 1 0; min-width: 0; padding-inline: 8px; }
+}
+
+/* Tipografía: cuerpo de 16 px en teléfono y textos auxiliares nunca por debajo de 13 px. */
+html body { font-size: 16px; }
+@media (max-width: 700px) {
+  html body .reference-badge, html body .promo-card-category, html body .catalog-card-meta, html body .catalog-card-pickup, html body .catalog-card-chip { font-size: 13px; }
+}
+/* Enlaces del pie: objetivo de toque cómodo (antes 20-22 px de alto). */
+html body .store-footer nav a, html body .store-footer-legal a, html body .store-footer-contact a { display: inline-flex; align-items: center; min-height: 32px; padding-block: 4px; }
+@media (max-width: 700px), (pointer: coarse) {
+  html body .store-footer nav a, html body .store-footer-legal a, html body .store-footer-contact a { min-height: 44px; }
+}
+html body .home-carousel-pause { min-width: 44px; display: inline-grid; place-items: center; padding: 0; }
+html body .home-carousel .home-carousel-pause { background: var(--c-navy); color: #fff; border: 2px solid #fff; }
+@media (max-width: 700px) {
+  html body .home-carousel .home-hero .home-hero-primary, html body .home-carousel .home-hero .home-hero-secondary { font-size: 14px; padding: 0 12px; flex: 1 1 auto; }
+}
+
+/* El h1 del inicio es el titular visible de la primera diapositiva y se ve igual que los h2 de las demás. */
+html body .home-hero-copy h1 { margin: 18px 0; max-width: 620px; font-family: Rubik, 'Nunito Sans', sans-serif; font-size: 36.72px; font-weight: 700; line-height: 1.17; letter-spacing: -0.035em; color: #fff; text-wrap: balance; }
+@media (max-width: 700px) { html body .home-hero-copy h1 { margin: 12px 0; font-size: 27px; line-height: 1.15; } }
+
+
+/* ---- Paleta: azul de marca, cian decorativo, neutros por capas ---- */
+html body { background: #f8fbfe; color: var(--c-ink); }
+html body .store-footer { background: var(--c-dark); color: #fff; }
+html body .store-footer a, html body .store-footer p, html body .store-footer li, html body .store-footer h2, html body .store-footer h3, html body .store-footer span { color: #fff; }
+html body .store-footer a:hover { color: var(--c-sky-mid); }
+html body .store-footer-bottom { background: var(--c-dark); border-top: 1px solid #ffffff26; color: #fff; }
+html body .store-footer-bottom a, html body .store-footer-bottom p, html body .store-footer-bottom span { color: #fff; }
+/* Secciones alternas del inicio: franja completa #f1f6fb (el cian no se usa como fondo ni como texto). */
+html body .home > section.home-product-rail:nth-of-type(odd) { background: #f1f6fb; box-shadow: 0 0 0 100vmax #f1f6fb; clip-path: inset(0 -100vmax); padding-block: 32px; }
+/* «Ver productos» de las tarjetas de categoría: borde azul de 2 px y texto azul, no el celeste apagado. */
+html body .home-category-rail-cta { background: #fff; color: var(--c-navy); border: 2px solid var(--c-navy); font-weight: 700; }
+html body .home-category-rail a:hover .home-category-rail-cta { background: var(--c-navy); color: #fff; }
+html body .section-link, html body .categories-more { color: var(--c-sky-text); }
+html body .home-carousel-arrow { color: var(--c-navy); }
+html body .catalog-card-actions a, html body .catalog-card-actions button { white-space: nowrap; }
+
+/* Nosotros: datos de la tienda */
+.about-visit { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.about-visit li { background: #fff; border: 1px solid var(--c-line); border-radius: 12px; padding: 16px; color: var(--c-text); overflow-wrap: anywhere; }
+.about-visit strong { display: block; font-size: 13px; color: var(--c-navy); margin-bottom: 4px; }
+.about-visit a { color: var(--c-sky-text); }
+html body .store-header .category-menu-toggle.active, html body .store-header .category-menu-toggle[aria-expanded='true'] { color: var(--c-navy); background: var(--c-sky-soft); }
+
+/* Compra sin cuenta */
+.guest-form { display: grid; gap: 16px; max-width: 520px; }
+.guest-form label { display: grid; gap: 6px; font-weight: 600; color: var(--c-ink); }
+.guest-form input:not([type='checkbox']) { height: 44px; padding: 0 12px; border: 1px solid #8a97a8; border-radius: 8px; font: inherit; background: #fff; }
+.guest-form .guest-terms { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--c-text); }
+.guest-form .guest-terms input { width: 20px; height: 20px; margin-top: 2px; }
+.guest-form .guest-alt { margin: 0; color: var(--c-text); }
+.guest-form .guest-alt a, .guest-form .guest-terms a { color: var(--c-sky-text); }

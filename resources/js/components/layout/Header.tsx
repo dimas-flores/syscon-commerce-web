@@ -102,11 +102,11 @@ export function Header() {
             <input
               id="store-search-input"
               type="search"
-              placeholder="Buscar productos, marcas o categorías..."
+              placeholder="Buscar productos o marcas…"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
-            <button type="submit">Buscar</button>
+            <button type="submit" aria-label="Buscar productos">Buscar</button>
           </form>
           <div className="store-actions">
             <nav className="store-account" aria-label="Cuenta">

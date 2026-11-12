@@ -3,8 +3,8 @@ import { categoryIcon } from '../lib/categoryIcon';
 import type { Product } from '../types';
 
 /**
- * Photos in the platform's products/referencial folder show the kind of product, not the exact
- * item (stock photos until the real ones arrive), so the store labels them.
+ * Photos in the platform's products/referencial folder are stock photos: they only get the
+ * full-frame crop (no visible label).
  */
 export const isReferencePhoto = (url?: string | null) =>
   Boolean(url && /\/images\/products\/referencial\//.test(url));
@@ -13,12 +13,9 @@ export const isReferencePhoto = (url?: string | null) =>
 export function ProductImage({
   product,
   loading = 'lazy',
-  badge = true,
 }: {
   product: Product;
   loading?: 'lazy' | 'eager';
-  /** Small thumbnails (cart lines, dialogs) hide the "Imagen referencial" label. */
-  badge?: boolean;
 }) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const source = product.imageUrl;
@@ -32,7 +29,6 @@ export function ProductImage({
         className={reference ? 'is-reference-photo' : undefined}
         onError={() => setFailedSource(source)}
       />
-      {reference && badge && <span className="reference-badge">Imagen referencial</span>}
     </>
   ) : (
     <span className="image-fallback">

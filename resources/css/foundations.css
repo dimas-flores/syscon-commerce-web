@@ -1,9 +1,9 @@
 :root {
   /* Paleta 60-30-10 tomada del logo: 60 % neutros claros, 30 % azul #1a4488, 10 % celeste #00a8ee */
   --c-white:#ffffff; --c-bg:#f1f6fb; --c-bg-soft:#f8fbfe; --c-line:#d9e5f1; --c-line-soft:#e5eef7;
-  --c-ink:#0f1c33; --c-text:#434751;
+  --c-ink:#111827; --c-text:#59616c; --c-dark:#0f1c33;
   --c-navy:#1a4488; --c-navy-dark:#12306b;
-  --c-sky:#00a8ee; --c-sky-text:#0a6fb0; --c-sky-soft:#e6f5fd; --c-sky-mid:#c9e9fa;
+  --c-sky:#00a8ee; --c-sky-text:#0369a1; --c-sky-soft:#e6f5fd; --c-sky-mid:#c9e9fa;
 }
 /* SYSCON foundations: loaded once before shared components and page styles. */
 :root {
@@ -53,7 +53,7 @@
   --syscon-surface-brand: #1a4488;
   --syscon-surface-brand-gradient: linear-gradient(160deg, #1a4488 0%, #2f4f9c 55%, #1a4488 100%);
   --store-banner: linear-gradient(90deg, #1a4488 0%, #1a4488 60%, #3a62b0 100%);
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
 @media (max-width: 700px) {

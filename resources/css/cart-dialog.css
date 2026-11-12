@@ -99,7 +99,7 @@
   color: var(--syscon-text-primary);
 }
 .add-dialog-product code {
-  font: 500 12px 'JetBrains Mono', monospace;
+  font: 500 12px var(--font-mono);
   color: var(--syscon-text-secondary);
 }
 .add-dialog-stock {

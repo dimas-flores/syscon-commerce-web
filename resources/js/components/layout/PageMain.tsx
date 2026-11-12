@@ -44,7 +44,7 @@ export function PageMain({
   }, [pathname, resetKey]);
 
   return (
-    <main className={className} ref={region}>
+    <main id="contenido" tabIndex={-1} className={className} ref={region}>
       {children}
     </main>
   );

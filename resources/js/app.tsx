@@ -5,7 +5,10 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { StateProvider, useShop } from './state';
 import { AddToCartProvider } from './components/cart/AddToCartDialog';
 import { Layout, Loading, RequireAuth } from './ui';
+import { GuestCheckout } from './components/checkout/GuestCheckout';
 import { AccountLayout } from './components/account/AccountLayout';
+import { SkipLink } from './components/layout/SkipLink';
+import { RouteMeta } from './components/layout/RouteMeta';
 import '../css/app.css';
 
 const Home = lazy(() => import('./pages/Home').then((module) => ({ default: module.Home })));
@@ -75,20 +78,13 @@ function StoreRoutes() {
           <Route path="/" element={<Home />} />
           <Route path="/catalogo" element={<Catalog />} />
           <Route path="/producto/:id" element={<ProductPage />} />
-          <Route
-            path="/carrito"
-            element={
-              <RequireAuth>
-                <Cart />
-              </RequireAuth>
-            }
-          />
+          <Route path="/carrito" element={<Cart />} />
           <Route
             path="/checkout"
             element={
-              <RequireAuth>
+              <GuestCheckout>
                 <Checkout />
-              </RequireAuth>
+              </GuestCheckout>
             }
           />
           <Route
@@ -137,6 +133,8 @@ function App() {
   return (
     <StateProvider>
       <BrowserRouter>
+        <SkipLink />
+        <RouteMeta />
         <IdleSession />
         <AddToCartProvider>
           <Suspense fallback={<Loading />}>

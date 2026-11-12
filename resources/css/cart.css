@@ -152,7 +152,7 @@
   min-width: 0;
 }
 .cart-line-name {
-  font: 700 15px/1.4 Inter, sans-serif;
+  font: 700 15px/1.4 'Nunito Sans', sans-serif;
   color: var(--store-ink);
   overflow-wrap: anywhere;
 }

@@ -20,6 +20,7 @@ export function CatalogCard({ product }: { product: Product }) {
   const location = useLocation();
   const returnState = { from: location.pathname + location.search };
   const out = product.stock < 1;
+  const low = !out && product.stock <= 5;
   const origin = publicBrand(product) || product.category;
   const highlights = productHighlights(product);
   const length = cableLength(product);
@@ -59,6 +60,9 @@ export function CatalogCard({ product }: { product: Product }) {
       {quickView && <ProductQuickView product={product} onClose={() => setQuickView(false)} />}
       <div className="catalog-card-meta">
         <span>{origin}</span>
+        <span className={`catalog-card-chip${out ? ' is-out' : low ? ' is-low' : ''}`}>
+          {isServicePlan(product) ? 'Según cobertura' : out ? 'Agotado' : low ? `Últimas ${product.stock}` : 'En stock'}
+        </span>
       </div>
       <Link className="catalog-card-title" to={url} state={returnState} title={product.name}>
         {product.name}
@@ -73,14 +77,11 @@ export function CatalogCard({ product }: { product: Product }) {
         </ul>
       )}
       <div className="catalog-card-foot">
-        <p className={`catalog-card-stock${out ? ' is-out' : ''}`}>
-          <i aria-hidden="true" />{' '}
-          {isServicePlan(product) ? 'Según cobertura' : out ? 'Agotado' : 'Disponible'}
-        </p>
         <strong className="catalog-card-price">
           {money(Number(product.price))}
           {planPriceSuffix(product) && <small>{planPriceSuffix(product)}</small>}
         </strong>
+        {!isServicePlan(product) && <p className="catalog-card-pickup">Retiro gratis en tienda</p>}
         <div className="catalog-card-actions">
           <Link className="catalog-card-view" to={url}>
             Ver detalle
