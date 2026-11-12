@@ -461,7 +461,6 @@ export function CategoryCarousel({ categories: all }: { categories: CatalogGroup
 /** A sideways carousel of promotional product cards with a heading and a "see all" link. */
 export function ProductRail({
   id,
-  eyebrow,
   title,
   products,
   link,
@@ -469,7 +468,6 @@ export function ProductRail({
   noun,
 }: {
   id: string;
-  eyebrow: string;
   title: string;
   products: Product[];
   link: string;
@@ -482,7 +480,6 @@ export function ProductRail({
     <section className="home-block home-product-rail" aria-labelledby={id}>
       <div className="section-head">
         <div className="section-title">
-          <p className="section-eyebrow">{eyebrow}</p>
           <h2 id={id}>{title}</h2>
         </div>
         <Link className="section-link" to={link}>
@@ -527,7 +524,6 @@ export function CameraCarousel({ products, category }: { products: Product[]; ca
   return (
     <ProductRail
       id="home-cameras"
-      eyebrow="Videovigilancia"
       title="Cámaras de seguridad para tu hogar y negocio"
       products={products}
       link={`/catalogo?${catalogParams.category}=${encodeURIComponent(category)}`}
@@ -575,7 +571,6 @@ export function BusinessSecurity({ cameraCategory }: { cameraCategory: string })
     <section className="business-security" aria-labelledby="home-business-security">
       <div className="business-security-intro">
         <div>
-          <span className="business-security-tag">Soluciones para empresas</span>
           <h2 id="home-business-security">Videovigilancia para empresas con muchas cámaras</h2>
           <p>
             Una empresa de transportes, un almacén o una cadena de tiendas necesita ver todo lo que

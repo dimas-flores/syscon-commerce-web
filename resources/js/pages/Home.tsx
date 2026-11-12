@@ -25,7 +25,6 @@ const inCategories = (products: Product[], pattern: RegExp) =>
 const homeRails = [
   {
     id: 'home-network',
-    eyebrow: 'Redes',
     title: 'Switches, routers y Wi-Fi para tu red',
     pattern: /switch|router|access|conect/,
     linkLabel: 'Ver productos de redes',
@@ -33,7 +32,6 @@ const homeRails = [
   },
   {
     id: 'home-cabling',
-    eyebrow: 'Cableado',
     title: 'Cables y accesorios para tu instalación',
     pattern: /cable|accesorio|rack/,
     linkLabel: 'Ver cables y accesorios',
@@ -41,7 +39,6 @@ const homeRails = [
   },
   {
     id: 'home-software',
-    eyebrow: 'Software',
     title: 'Licencias originales y antivirus',
     pattern: /licenc|software|antivirus/,
     linkLabel: 'Ver licencias y antivirus',
@@ -49,7 +46,6 @@ const homeRails = [
   },
   {
     id: 'home-computing',
-    eyebrow: 'Computación',
     title: 'Computación y accesorios para tu equipo',
     pattern: /comput|laptop|memoria|almacen|disco|periferic|energ|ups/,
     linkLabel: 'Ver computación',
@@ -118,7 +114,6 @@ export function Home() {
             <ProductRail
               key={rail.id}
               id={rail.id}
-              eyebrow={rail.eyebrow}
               title={rail.title}
               products={rail.products}
               // A family spans several categories: one category opens the filtered catalog.
