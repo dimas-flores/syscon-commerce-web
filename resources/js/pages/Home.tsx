@@ -21,7 +21,8 @@ const inCategories = (products: Product[], pattern: RegExp) =>
     .filter((product) => pattern.test(normalize(product.category ?? '')))
     .sort((a, b) => Number(b.stock > 0) - Number(a.stock > 0) || Number(a.price) - Number(b.price));
 
-/** Product carousels shown before the Ficon banner; categories match by name. */
+/** Product carousels shown before the Ficon banner; categories match by name. The rest of the catalog
+ * is one click away in the category row, so the home shows only what sells it: cameras, network and licences. */
 const homeRails = [
   {
     id: 'home-network',
@@ -31,25 +32,11 @@ const homeRails = [
     noun: 'productos de redes',
   },
   {
-    id: 'home-cabling',
-    title: 'Cables y accesorios para tu instalación',
-    pattern: /cable|accesorio|rack/,
-    linkLabel: 'Ver cables y accesorios',
-    noun: 'cables y accesorios',
-  },
-  {
     id: 'home-software',
     title: 'Licencias originales y antivirus',
     pattern: /licenc|software|antivirus/,
     linkLabel: 'Ver licencias y antivirus',
     noun: 'licencias',
-  },
-  {
-    id: 'home-computing',
-    title: 'Computación y accesorios para tu equipo',
-    pattern: /comput|laptop|memoria|almacen|disco|periferic|energ|ups/,
-    linkLabel: 'Ver computación',
-    noun: 'productos de computación',
   },
 ];
 

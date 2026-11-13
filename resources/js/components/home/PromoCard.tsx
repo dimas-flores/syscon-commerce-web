@@ -27,7 +27,6 @@ export function PromoCard({ product }: { product: Product }) {
         {!available && <span className="promo-card-badge">Agotado</span>}
       </span>
       <span className="promo-card-body">
-        {product.category && <span className="promo-card-category">{product.category}</span>}
         <span className="promo-card-title">{product.name}</span>
         <span className="promo-card-price" aria-hidden="true">
           <small>S/</small> {Number(soles).toLocaleString('es-PE')}
@@ -36,10 +35,8 @@ export function PromoCard({ product }: { product: Product }) {
             <span className="promo-card-suffix">{planPriceSuffix(product)}</span>
           )}
         </span>
-        {available && !plan && (
-          <span className="promo-card-perk">
-            {digital ? 'Licencia original' : 'Retiro gratis en tienda'}
-          </span>
+        {available && !plan && digital && (
+          <span className="promo-card-perk">Licencia original</span>
         )}
       </span>
     </Link>

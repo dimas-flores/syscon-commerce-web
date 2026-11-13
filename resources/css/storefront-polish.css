@@ -2796,3 +2796,19 @@ html body main .home .business-security-sectors li {
 }
 
 .checkout-trust { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--c-text); text-align: center; }
+
+/* Home: menos repetición. Las tarjetas muestran foto, nombre y precio; la categoría, «En stock» y «Retiro gratis»
+   ya se dicen arriba y en el catálogo. «Últimas N» y «Agotado» sí se conservan porque cambian la decisión. */
+.home .catalog-card-meta > span:first-child,
+.home .catalog-card-chip:not(.is-out):not(.is-low),
+.home .catalog-card-pickup {
+  display: none;
+}
+.home .catalog-card-meta { min-height: 0; }
+/* Más aire entre bloques para que cada uno se lea como una sola idea. */
+.home .home-block,
+.home .business-security,
+.home .ficon-banner { margin-block: 40px; }
+
+/* Las tarjetas de categoría ya son un enlace completo: el botón «Ver productos» repetido seis veces sobra. */
+html body .home-category-rail-cta { display: none; }
