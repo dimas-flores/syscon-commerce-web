@@ -240,7 +240,7 @@ main .home .business-security-sectors p { color: var(--c-text); }
 .store-header .category-menu-toggle:hover, .store-header .category-menu-toggle.active { background: var(--c-sky-soft); }
 
 /* Hero más ligero y botones de acento menos saturados */
-.home-carousel .home-hero::before { background: #0f1c33b8 !important; }
+.home-carousel .home-hero::before { background: #0f1c33cc !important; }
 html body .home-catalog-cta a { background: var(--c-navy) !important; color: #fff !important; }
 html body .home-hero-primary { background: #fff !important; color: var(--c-navy) !important; }
 html body main .home .business-security-secondary { color: var(--c-navy) !important; background: #fff !important; border: 1px solid var(--c-navy) !important; }

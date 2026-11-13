@@ -2784,3 +2784,13 @@ img.is-reference-photo {
     align-items: center;
   }
 }
+
+/* Bloque de empresas: los cuatro rubros van sobre la tarjeta grande, separados por una línea y no en tarjetas anidadas. */
+html body main .home .business-security-sectors li {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
