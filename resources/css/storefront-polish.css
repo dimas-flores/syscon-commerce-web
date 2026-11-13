@@ -2901,3 +2901,34 @@ html body main .home .business-security-sectors li { background: transparent; bo
 html body main .home .business-security-sectors strong { color: #fff; }
 html body main .home .business-security-sectors p { color: #c3d3ee; }
 html body main .home .business-security-sectors li > span { background: rgba(255,255,255,.14); color: #fff; }
+
+/* Hero equilibrado (ui-ux-pro-max · visual-hierarchy, primary-action, auto-rotation-controls):
+   titular en 2 líneas para que las categorías se vean sin bajar, un solo botón principal,
+   tarjeta de producto discreta y los controles del carrusel agrupados abajo a la izquierda. */
+@media (min-width: 701px) {
+  html body .home-carousel .home-hero { min-height: 430px; padding: 44px 64px 96px; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; }
+  html body .home-carousel .home-hero h1,
+  html body .home-carousel .home-hero h2 { font-size: clamp(32px, 3.5vw, 48px); max-width: 26ch; line-height: 1.08; margin-bottom: 16px; }
+  html body .home-carousel .home-hero-copy > p { font-size: 17px; max-width: 52ch; }
+  html body .home-carousel .home-hero .home-hero-primary { min-height: 52px; font-size: 16px; }
+}
+/* Acción secundaria: enlace de texto, nunca una caja que compita con el botón principal. */
+html body .home-carousel .home-hero .home-hero-secondary,
+html body .home-carousel .home-hero .home-hero-secondary.accent-action:not(:disabled) {
+  background: transparent !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  font-weight: 700;
+}
+/* Tarjeta de producto del hero: más pequeña y con foto baja, acompaña sin competir con el titular. */
+html body .home-carousel .home-hero-feature { max-width: 300px; justify-self: end; }
+html body .home-carousel .home-hero .home-feature-media { max-height: 150px; overflow: hidden; }
+html body .home-carousel .home-hero .home-hero-product { box-shadow: 0 10px 28px -14px rgba(15, 28, 51, 0.6); }
+/* Controles: pausa y puntos juntos, alineados con el texto del hero. */
+@media (min-width: 701px) {
+  html body .home-carousel .home-carousel-pause { left: 64px; bottom: 28px; }
+  html body .home-carousel .home-carousel-dots { left: 140px; right: auto; bottom: 42px; transform: none; }
+}
