@@ -2941,3 +2941,53 @@ html body .home-carousel .home-hero .home-hero-product { box-shadow: 0 10px 28px
   /* «Retiro gratis en tienda» ya se dice arriba y en la ficha: repetirlo en cada tarjeta alarga la lista. */
   html body .catalog-card-pickup { display: none; }
 }
+
+/* ── unslop · pulido del home ──────────────────────────────────────────────────────────────────
+   Dirección: confiable, técnico, cercano. Mundo: instalación de campo. Momentos: el hero y el bloque azul
+   de empresas; todo lo demás queda callado. Firma: el punto «en vivo» junto a «En stock». */
+
+/* Espaciado: «Ver todo el catálogo» deja de flotar en una franja vacía; queda pegado a su carrusel. */
+html body main .home .home-catalog-cta { margin: 16px 0 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+html body .home .home-catalog-cta::before, html body .home .home-catalog-cta::after { display: none; }
+
+/* Color: un solo fondo de página; los carruseles ya no alternan celestes pálidos casi iguales. */
+html body main .home > section.home-product-rail:nth-of-type(odd) { background: transparent; box-shadow: none; clip-path: none; }
+/* Ficon: sin líneas de luz decorativas; la cifra se sostiene sola. */
+html body .ficon-fibre-line { display: none; }
+/* Sombras neutras al pasar el mouse (quedaba una sombra magenta de la paleta anterior). */
+@media (hover: hover) and (pointer: fine) {
+  html body .catalog-card-add:hover, html body .home-catalog-cta a:hover, html body .business-security-primary:hover {
+    transform: none; box-shadow: 0 2px 0 rgba(15, 28, 51, 0.18), 0 8px 18px -10px rgba(15, 28, 51, 0.5);
+  }
+}
+
+/* Íconos: las categorías sin foto usan la misma caja que las fotografiadas, sin círculo celeste. */
+html body .home-category-rail-icon {
+  width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 10px;
+  background: #eef2f7; border: 1px solid rgba(17, 24, 39, 0.06);
+}
+html body .home-category-rail-icon img { width: 40px; height: 40px; opacity: 0.85; }
+
+/* Tipografía: titulares a 600 (la jerarquía la dan el tamaño y el color, no el peso). */
+html body .home-carousel .home-hero h1, html body .home-carousel .home-hero h2,
+html body main .home .home-product-rail h2, html body main .home .home-product-rail-head h2,
+html body main .home .business-security h2, html body .ficon-banner h2 { font-weight: 600; }
+/* Etiquetas en minúscula normal, sin espaciado ancho. */
+html body .ficon-banner-tag, html body .image-fallback small { text-transform: none; letter-spacing: 0; }
+html body .image-fallback small { font-size: 12px; }
+html body .promo-card-price, html body .catalog-card-price, html body .home-feature-details b { font-variant-numeric: tabular-nums; }
+
+/* Detalles · firma: un punto verde «en vivo» delante de «En stock», como el piloto de una cámara grabando. */
+html body .catalog-card-chip:not(.is-out):not(.is-low)::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%;
+  background: #16a34a; vertical-align: 1px;
+}
+
+/* Movimiento: al pasar el mouse cambia el borde y la sombra; las tarjetas ya no saltan ni las fotos se agrandan. */
+@media (hover: hover) and (pointer: fine) {
+  html body .catalog-card:hover, html body .home-category-rail a:hover, html body .promo-card:hover {
+    transform: none; box-shadow: 0 8px 20px -12px rgba(15, 28, 51, 0.35); border-color: rgba(26, 68, 136, 0.35);
+  }
+  html body .home-category-rail a:hover .home-category-rail-photo img { transform: none; }
+}
+html body .promo-card:focus-visible { transform: none; }

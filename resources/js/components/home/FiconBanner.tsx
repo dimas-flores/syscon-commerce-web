@@ -66,7 +66,7 @@ export function FiconBanner() {
       <div className="ficon-banner-copy">
         <FiconWordmark />
         <h2 id="home-ficon">Internet de fibra óptica para tu casa y tu empresa</h2>
-        <span className="ficon-banner-tag">ALIADO</span>
+        <span className="ficon-banner-tag">Aliado</span>
         <p>Con Ficon, nuestra empresa aliada: planes desde 200 Mbps y conexión empresarial.</p>
         <Link className="ficon-banner-cta" to="/ficon">
           Ver planes de Ficon
