@@ -1,7 +1,16 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
 /** Keeps supporting information available without extending the primary task. */
-export function ContentDisclosure({ title, children }: { title: string; children: ReactNode }) {
+export function ContentDisclosure({
+  title,
+  children,
+  defaultOpen = false,
+}: {
+  title: string;
+  children: ReactNode;
+  /** Opens the section on load: the main content of a page should not hide behind a click. */
+  defaultOpen?: boolean;
+}) {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const reveal = () => {
@@ -22,7 +31,11 @@ export function ContentDisclosure({ title, children }: { title: string; children
   }, []);
   return (
     <div className="container content-disclosure-wrap">
-      <details className="content-disclosure" ref={ref}>
+      <details
+        className={`content-disclosure${defaultOpen ? ' is-static' : ''}`}
+        ref={ref}
+        open={defaultOpen || undefined}
+      >
         <summary>{title}</summary>
         {children}
       </details>

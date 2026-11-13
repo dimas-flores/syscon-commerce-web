@@ -291,7 +291,7 @@ export function About() {
         </ul>
       </section>
 
-      <ContentDisclosure title="Conoce a SYSCON">
+      <ContentDisclosure title="Conoce a SYSCON" defaultOpen>
         <section id="historia" className="about-band is-soft">
           <div className="container">
             <div className="about-center">
@@ -313,7 +313,7 @@ export function About() {
         </section>
       </ContentDisclosure>
 
-      <ContentDisclosure title="Misión y visión">
+      <ContentDisclosure title="Misión y visión" defaultOpen>
         <section className="about-band">
           <div className="container about-purpose">
             <article>
@@ -347,7 +347,7 @@ export function About() {
         </section>
       </ContentDisclosure>
 
-      <ContentDisclosure title="Nuestros valores">
+      <ContentDisclosure title="Nuestros valores" defaultOpen>
         <section className="about-band is-soft">
           <div className="container">
             <div className="about-center">
@@ -370,7 +370,7 @@ export function About() {
         </section>
       </ContentDisclosure>
 
-      <ContentDisclosure title="Por qué elegir SYSCON">
+      <ContentDisclosure title="Por qué elegir SYSCON" defaultOpen>
         <section className="about-band">
           <div className="container">
             <div className="about-center">
@@ -394,7 +394,7 @@ export function About() {
         </section>
       </ContentDisclosure>
 
-      <ContentDisclosure title="Cómo comprar">
+      <ContentDisclosure title="Cómo comprar" defaultOpen>
         <section className="about-band is-soft">
           <div className="container">
             <div className="about-center">
