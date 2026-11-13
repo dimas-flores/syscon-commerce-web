@@ -105,7 +105,7 @@ export function OrderPage() {
     setPayError('');
     try {
       const attempt = await api.createPayment(id, provider);
-      if (!attempt.paymentUrl) throw new Error('La pasarela no devolvió la página de pago.');
+      if (!attempt.paymentUrl) throw new Error('No pudimos abrir la página de pago. Intenta de nuevo en unos minutos.');
       window.location.assign(attempt.paymentUrl);
     } catch (e) {
       setPayError((e as Error).message);
@@ -261,7 +261,7 @@ export function OrderPage() {
                       {gateway
                         ? methods.data?.manual
                           ? 'Paga en línea ahora o pide que un asesor te contacte para coordinar el pago.'
-                          : 'Paga en línea con la pasarela disponible. El estado se actualizará cuando se confirme el pago.'
+                          : 'Paga en línea. El estado de tu pedido se actualizará apenas se confirme el pago.'
                         : 'Coordina el pago con un asesor. Conserva el identificador de tu solicitud.'}
                       {data.expiresAt &&
                         ` Reservamos tus productos hasta el ${formatDateTime(data.expiresAt)}; si el pago no se confirma antes, el pedido vence.`}
