@@ -2825,7 +2825,7 @@ html body .home-category-rail-cta { display: none; }
 
 /* Paleta «azul + naranja»: el azul del logo es la marca; el naranja se reserva para la acción principal de cada pantalla
    (comprar, cotizar, pagar). Texto oscuro sobre naranja = 7,1:1; el blanco no pasaría. */
-:root { --c-cta: #ff7a1a; --c-cta-dark: #e8650a; --c-cta-ink: #1a1208; }
+:root { --c-cta: #ff5a1f; --c-cta-dark: #e64a10; --c-cta-ink: #1a1208; }
 html body :is(.catalog-card-add, .home-carousel .home-hero .home-hero-primary, .business-security-primary):not(:disabled),
 html body main .flow-button:not(.is-secondary):not(.is-soft):not(:disabled),
 html body .button-primary.accent-action:not(:disabled) {
@@ -2841,3 +2841,8 @@ html body .button-primary.accent-action:hover:not(:disabled) {
   border-color: var(--c-cta-dark) !important;
 }
 html body .home-carousel .home-hero .home-hero-primary img { filter: none; }
+html body :is(.catalog-card-add, .home-carousel .home-hero .home-hero-primary, .business-security-primary):not(:disabled),
+html body main .flow-button:not(.is-secondary):not(.is-soft):not(:disabled) {
+  box-shadow: 0 6px 16px -6px rgba(255, 90, 31, 0.65);
+  font-weight: 800;
+}
