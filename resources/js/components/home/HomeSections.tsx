@@ -84,7 +84,7 @@ const heroSlides: {
     photo: heroTechnology,
     photoSmall: heroTechnologySmall,
     title: 'Videovigilancia, redes y licencias en Juliaca y Puno',
-    text: 'Cámaras, cableado, equipos de red y software original para tu casa, tu negocio o tu empresa. Asesoría, instalación y soporte.',
+    text: 'Cámaras, cableado, equipos de red y software original para tu casa, tu negocio o tu empresa. Retiro en tienda en Juliaca, sin costo y con cita previa.',
     primary: { to: '/catalogo', label: 'Ver productos', icon: heroBagIcon },
     secondary: {
       to: `/contacto?${new URLSearchParams({ proyecto: 'una compra corporativa por volumen' })}#formulario`,
