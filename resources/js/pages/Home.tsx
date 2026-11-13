@@ -47,18 +47,15 @@ export function Home() {
       data && {
         categories: groupProducts(data, 'category'),
         featured: pickFeatured(data, 4),
-        heroProducts: ['Routers', 'Cámaras IP', 'Periféricos', 'Almacenamiento']
-          .map((category) =>
-            data.find((product) => product.category === category && product.stock > 0),
-          )
-          .filter((product): product is (typeof data)[number] => Boolean(product)),
-        lowestProduct: data
-          .filter((product) => product.stock > 0)
-          .reduce<(typeof data)[number] | null>(
-            (lowest, product) =>
-              lowest === null || Number(product.price) < Number(lowest.price) ? product : lowest,
-            null,
+        // One product per slide: two cameras (security and business slides) and one network device.
+        heroProducts: [
+          ...data
+            .filter((product) => product.category === 'Cámaras IP' && product.stock > 0)
+            .slice(0, 2),
+          data.find(
+            (product) => /^(redes|routers)$/i.test(product.category ?? '') && product.stock > 0,
           ),
+        ].filter((product): product is (typeof data)[number] => Boolean(product)),
         // Security cameras, in stock first and then from the lowest price.
         cameras: inCategories(data, /camara/),
         rails: homeRails
@@ -74,7 +71,6 @@ export function Home() {
       <div className="home-top">
         <HomeHero
           products={summary?.heroProducts.length ? summary.heroProducts : summary?.featured}
-          lowestProduct={summary?.lowestProduct}
           empty={data?.length === 0}
         />
         {summary && summary.categories.length > 0 && (
