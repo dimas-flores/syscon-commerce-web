@@ -336,6 +336,12 @@ export function Checkout() {
                             ? 'Continuar a Mercado Pago'
                             : 'Continuar al pago de prueba'}
             </button>
+            <p className="flow-note checkout-trust">
+              {provider === 'MERCADOPAGO'
+                ? 'Pago seguro con Mercado Pago: la tienda no recibe ni guarda los datos de tu tarjeta. '
+                : ''}
+              Recibirás el seguimiento de tu pedido y tu comprobante electrónico por correo.
+            </p>
           </OrderSummary>
         </PageSection>
       </div>
