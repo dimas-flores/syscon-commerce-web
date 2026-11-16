@@ -30,7 +30,7 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
   if (loadingUser)
     return (
       <div className="container page">
-        <Loading />
+        <Loading page />
       </div>
     );
   if (user) return children;
@@ -102,7 +102,7 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
                 }
               />
             </label>
-            <p className="guest-terms">
+            <p className="guest-terms-note">
               Al continuar, aceptas los{' '}
               <Link to="/terminos-y-condiciones" target="_blank">
                 Términos y condiciones

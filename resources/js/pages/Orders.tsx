@@ -37,7 +37,7 @@ export function Orders() {
           )}
         </div>
         {loading ? (
-          <Loading />
+          <Loading page />
         ) : error ? (
           <ErrorBox message={error} retry={reload} />
         ) : data?.length ? (

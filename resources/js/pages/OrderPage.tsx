@@ -105,7 +105,8 @@ export function OrderPage() {
     setPayError('');
     try {
       const attempt = await api.createPayment(id, provider);
-      if (!attempt.paymentUrl) throw new Error('No pudimos abrir la página de pago. Intenta de nuevo en unos minutos.');
+      if (!attempt.paymentUrl)
+        throw new Error('No pudimos abrir la página de pago. Intenta de nuevo en unos minutos.');
       window.location.assign(attempt.paymentUrl);
     } catch (e) {
       setPayError((e as Error).message);
@@ -153,7 +154,7 @@ export function OrderPage() {
       </div>
       {loading ? (
         <PageSection>
-          <Loading />
+          <Loading page />
         </PageSection>
       ) : error ? (
         <PageSection>
@@ -285,7 +286,11 @@ export function OrderPage() {
                       disabled={busy}
                       onClick={requestPayment}
                     >
-                      {busy ? 'Procesando…' : gateway ? 'Prefiero que un asesor me contacte' : 'Pagar con un asesor'}
+                      {busy
+                        ? 'Procesando…'
+                        : gateway
+                          ? 'Prefiero que un asesor me contacte'
+                          : 'Pagar con un asesor'}
                     </button>
                   )}
                 </>

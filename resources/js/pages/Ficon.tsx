@@ -37,7 +37,7 @@ export function Ficon() {
       </PageHero>
       <PageSection title="Planes disponibles">
         {loading ? (
-          <Loading />
+          <Loading page cards />
         ) : error ? (
           <ErrorBox message={error} retry={reload} />
         ) : plans.length ? (
@@ -59,8 +59,8 @@ export function Ficon() {
         )}
         {plans.length > 0 && (
           <p className="flow-note">
-            Precios mensuales. El servicio lo brinda Ficon; la cobertura y la fecha de
-            instalación se confirman antes de contratar.
+            Precios mensuales. El servicio lo brinda Ficon; la cobertura y la fecha de instalación
+            se confirman antes de contratar.
           </p>
         )}
       </PageSection>

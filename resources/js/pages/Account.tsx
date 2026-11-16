@@ -125,7 +125,7 @@ export function Account() {
         )}
 
         {orders.loading ? (
-          <Loading />
+          <Loading page />
         ) : orders.error ? (
           <ErrorBox message={orders.error} retry={orders.reload} />
         ) : !orders.data?.length ? (

@@ -25,7 +25,7 @@ class CatalogGatewayController extends GatewayController
     public function saveProduct(Request $request): JsonResponse
     {
         if ($error = $this->requirePermission('catalog:write')) return $error;
-        $data = $request->validate(['sku' => 'required|string|max:100', 'name' => 'required|string|max:255', 'price' => 'required|numeric|min:0', 'stock' => 'required|integer|min:0', 'imageUrl' => 'nullable|url|max:2048', 'category' => 'nullable|string|max:100', 'brand' => 'nullable|string|max:100', 'active' => 'required|boolean']);
+        $data = $request->validate(['sku' => 'required|string|max:100', 'name' => 'required|string|max:255', 'price' => 'required|numeric|min:0|max:9999999.99|decimal:0,2', 'stock' => 'required|integer|min:0', 'imageUrl' => 'nullable|url|max:2048', 'category' => 'nullable|string|max:100', 'brand' => 'nullable|string|max:100', 'active' => 'required|boolean']);
         $data += $request->validate(['description' => 'nullable|string|max:5000', 'specifications' => 'nullable|string|max:5000']);
         $result = $this->api->authenticated('POST', '/api/catalog/products', $data);
         // Upserts can also create categories and brands.

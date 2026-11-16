@@ -52,13 +52,16 @@ export function Categories() {
       <section className="categories-hero">
         <div className="container">
           <h1>Categorías</h1>
-          <p>Elige una categoría para ver sus productos. Para buscar por nombre o marca, usa el buscador de arriba.</p>
+          <p>
+            Elige una categoría para ver sus productos. Para buscar por nombre o marca, usa el
+            buscador de arriba.
+          </p>
         </div>
       </section>
 
       {loading ? (
         <div className="container">
-          <Loading />
+          <Loading page cards />
         </div>
       ) : error ? (
         <div className="container">

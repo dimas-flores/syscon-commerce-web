@@ -51,6 +51,10 @@ const heroSlides: {
   photoSmall: string;
   title: string;
   text: string;
+  /** Text for when online payment is off, so the hero never promises what checkout lacks. */
+  offlineText?: string;
+  /** The slide is about paying online: hidden when online payment is off. */
+  onlinePaymentOnly?: boolean;
   primary: HeroAction;
   secondary: HeroAction;
 }[] = [
@@ -60,6 +64,8 @@ const heroSlides: {
     photoSmall: securityPhotoSmall,
     title: 'Cámaras y redes en Juliaca, con retiro gratis en tienda',
     text: 'Cámaras de seguridad, cableado, equipos de red y software original para tu casa, tu negocio o tu empresa. Paga en línea y recoge con cita previa.',
+    offlineText:
+      'Cámaras de seguridad, cableado, equipos de red y software original para tu casa, tu negocio o tu empresa. Recoge con cita previa en Juliaca.',
     primary: {
       to: `/catalogo?${new URLSearchParams({ categoria: 'Cámaras IP' })}`,
       label: 'Ver cámaras y precios',
@@ -87,6 +93,7 @@ const heroSlides: {
   },
   {
     tone: 'is-payment',
+    onlinePaymentOnly: true,
     photo: heroPayments,
     photoSmall: heroPaymentsSmall,
     title: 'Paga en línea y retira en tienda',
@@ -95,6 +102,32 @@ const heroSlides: {
     secondary: { to: '/informacion-de-compra', label: 'Cómo comprar' },
   },
 ];
+
+/**
+ * Whether online payment is on, shared by the hero and the trust strip (one request for both).
+ * `undefined` while it loads: the promise stays as in production until the store says otherwise,
+ * so a normal visit never sees the slides or the strip change.
+ */
+let paymentMethodsRequest: ReturnType<typeof api.paymentMethods> | null = null;
+function useOnlinePayment() {
+  const [state, setState] = useState<{ online: boolean; manual: boolean } | undefined>();
+  useEffect(() => {
+    let active = true;
+    paymentMethodsRequest ??= api.paymentMethods();
+    paymentMethodsRequest
+      .then((methods) => {
+        if (active)
+          setState({ online: Boolean(onlineGateway(methods.gateways)), manual: methods.manual });
+      })
+      .catch(() => {
+        paymentMethodsRequest = null;
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  return state;
+}
 
 /** Time each slide stays visible while the carousel plays on its own. */
 const HERO_INTERVAL = 6000;
@@ -107,19 +140,28 @@ export function HomeHero({
   /** The catalog has no products yet: only promise what exists (quotes and contact). */
   empty?: boolean;
 }) {
-  const slides = empty
+  const payment = useOnlinePayment();
+  const offline = payment !== undefined && !payment.online;
+  const available = offline
     ? heroSlides
+        .filter((slide) => !slide.onlinePaymentOnly)
+        .map((slide) => ({ ...slide, text: slide.offlineText ?? slide.text }))
+    : heroSlides;
+  const slides = empty
+    ? available
         .filter((slide) => slide.tone === 'is-business')
         .map((slide) => ({
           ...slide,
           secondary: { to: '/contacto', label: 'Contacto' } as HeroAction,
         }))
-    : heroSlides;
-  const [index, setIndex] = useState(0);
+    : available;
+  const [rawIndex, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stopped, setStopped] = useState(false);
   const touchStart = useRef<number | null>(null);
   const total = slides.length;
+  // The payment slide can drop out after load: never point past the last slide.
+  const index = rawIndex < total ? rawIndex : 0;
   const go = (next: number) => setIndex((next + total) % total);
 
   useEffect(() => {
@@ -764,9 +806,21 @@ const trustItems = [
 ];
 
 export function TrustStrip() {
+  const payment = useOnlinePayment();
+  // Same rule as StoreBenefits: Mercado Pago is promised only while checkout offers it.
+  const items =
+    payment && !payment.online
+      ? trustItems.flatMap((item) =>
+          item.title !== 'Pago seguro con Mercado Pago'
+            ? [item]
+            : payment.manual
+              ? [{ ...item, title: 'Pago con un asesor', text: 'Coordinas el pago con la tienda' }]
+              : [],
+        )
+      : trustItems;
   return (
     <ul className="home-trust" aria-label="Por qué comprar en SYSCON">
-      {trustItems.map((item) => (
+      {items.map((item) => (
         <li key={item.title}>
           <span className="home-trust-icon" aria-hidden="true">
             {item.icon}

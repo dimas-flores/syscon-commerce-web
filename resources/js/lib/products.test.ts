@@ -50,4 +50,10 @@ describe('product form rules', () => {
     expect(validateProduct({ ...product, price: 9_999_999.99 }).price).toBeUndefined();
     expect(validateProduct({ ...product, price: 10_000_000 }).price).toMatch(/9,999,999.99/);
   });
+  it('accepts at most two decimals in the price', () => {
+    const product = { ...emptyProduct, sku: 'A', name: 'Cámara', stock: 1 };
+    expect(validateProduct({ ...product, price: 19.9 }).price).toBeUndefined();
+    expect(validateProduct({ ...product, price: 0.29 }).price).toBeUndefined();
+    expect(validateProduct({ ...product, price: 1.234 }).price).toMatch(/2 decimales/);
+  });
 });

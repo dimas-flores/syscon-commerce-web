@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { ArrowRightIcon, MailIcon } from '../icons';
 import { company } from '../layout/Header';
 import { isEmail } from '../../lib/validation';
-import { api } from '../../services/api';
+import { api, ApiError } from '../../services/api';
 
 const subjects = [
   'Ventas y cotizaciones',
@@ -87,8 +87,13 @@ export function ContactForm() {
       });
       setSent(true);
       return;
-    } catch {
-      setError('No pudimos enviar tu consulta. Reintenta, o escríbenos por WhatsApp o correo.');
+    } catch (caught) {
+      // A 422 says what to fix (in Spanish); retrying the same data would only fail again.
+      setError(
+        caught instanceof ApiError && caught.status === 422
+          ? caught.message
+          : 'No pudimos enviar tu consulta. Reintenta, o escríbenos por WhatsApp o correo.',
+      );
     } finally {
       setSending(false);
     }
@@ -159,6 +164,8 @@ export function ContactForm() {
             </span>
             <input
               required
+              minLength={3}
+              maxLength={255}
               value={form.name}
               onChange={(event) => set('name')(event.target.value)}
               placeholder="Nombre y apellido"
@@ -170,6 +177,8 @@ export function ContactForm() {
             <input
               type="tel"
               inputMode="tel"
+              minLength={6}
+              maxLength={30}
               value={form.phone}
               onChange={(event) => set('phone')(event.target.value)}
               placeholder="9XX XXX XXX"
@@ -180,6 +189,7 @@ export function ContactForm() {
             <span>Correo</span>
             <input
               type="email"
+              maxLength={255}
               value={form.email}
               onChange={(event) => set('email')(event.target.value)}
               placeholder="tucorreo@ejemplo.com"
@@ -208,6 +218,8 @@ export function ContactForm() {
           </span>
           <textarea
             required
+            minLength={10}
+            maxLength={3000}
             rows={4}
             value={form.message}
             onChange={(event) => set('message')(event.target.value)}
