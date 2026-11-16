@@ -133,6 +133,7 @@ export function ProductForm({
             id="product-price"
             type="number"
             min="0"
+            max="9999999.99"
             step="0.01"
             inputMode="decimal"
             value={Number.isNaN(form.price) ? '' : form.price}
