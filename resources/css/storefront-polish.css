@@ -2825,7 +2825,7 @@ html body .home-category-rail-cta { display: none; }
 
 /* Paleta «azul + naranja»: el azul del logo es la marca; el naranja se reserva para la acción principal de cada pantalla
    (comprar, cotizar, pagar). Texto oscuro sobre naranja = 7,1:1; el blanco no pasaría. */
-:root { --c-cta: #d6188f; --c-cta-dark: #b0127a; --c-cta-ink: #ffffff; }
+:root { --c-cta: #00a8ee; --c-cta-dark: #0093d3; --c-cta-ink: #0f1c33; }
 html body :is(.catalog-card-add, .home-carousel .home-hero .home-hero-primary, .business-security-primary):not(:disabled),
 html body main .flow-button:not(.is-secondary):not(.is-soft):not(:disabled),
 html body .button-primary.accent-action:not(:disabled) {
@@ -2872,8 +2872,6 @@ html body main .flow-button:not(.is-secondary):not(.is-soft):not(:disabled) {
 }
 /* Carruseles de producto: mismo margen a ambos lados para que no se recorten los bordes de las tarjetas. */
 html body .home-product-rail ul { margin-inline: -4px; padding-inline: 4px; }
-/* El morado sobre el azul oscuro del hero contrasta 2,1:1: un borde claro delimita el botón (control ≥3:1). */
-html body .home-carousel .home-hero .home-hero-primary:not(:disabled) { border: 2px solid rgba(255, 255, 255, 0.92) !important; }
 
 /* Estilo «bloques de color» (ui-ux-pro-max · Vibrant & Block-based, llevado a la paleta del logo):
    un bloque azul de ancho del contenedor como pico del home, titulares de 32 px y más aire entre bloques. */
@@ -2892,7 +2890,7 @@ html body main .home .business-security {
 html body main .home .business-security h2 { color: #fff; font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; font-family: Rubik, 'Nunito Sans', sans-serif; }
 html body main .home .business-security-intro p { color: #d6e2f7; font-size: 17px; }
 html body main .home .business-security-steps li { color: #fff; }
-html body main .home .business-security-primary { background: var(--c-cta) !important; color: var(--c-cta-ink) !important; border: 2px solid rgba(255,255,255,.92) !important; }
+html body main .home .business-security-primary { background: var(--c-cta) !important; color: var(--c-cta-ink) !important; border: 2px solid var(--c-cta) !important; }
 html body main .home .business-security-primary:hover { background: var(--c-cta-dark) !important; }
 html body main .home .business-security-secondary { color: #fff; border: 2px solid rgba(255,255,255,.7); }
 html body main .home .business-security-secondary:hover { background: rgba(255,255,255,.12); }
@@ -2991,3 +2989,7 @@ html body .catalog-card-chip:not(.is-out):not(.is-low)::before {
   html body .home-category-rail a:hover .home-category-rail-photo img { transform: none; }
 }
 html body .promo-card:focus-visible { transform: none; }
+
+/* Acción en el celeste del logo: sobre el azul oscuro ya contrasta 4,7:1, el borde blanco que pedía el magenta sobra. */
+html body .home-carousel .home-hero .home-hero-primary:not(:disabled),
+html body main .home .business-security-primary { border-color: var(--c-cta) !important; }
