@@ -3031,3 +3031,12 @@ html body .store-footer .store-payment-brand { display: flex; align-items: cente
 /* La alternativa por correo es un enlace, no un segundo botón principal. */
 html body .contact-form .contact-submit .link-button { display: inline; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--c-navy); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 html body .contact-form .contact-submit .link-button:hover { color: var(--c-navy-dark); background: none; }
+
+/* Responsive: texto legible y enlaces fáciles de tocar en celular (mínimo 12px y 44px de alto). */
+html body .contact-info small { font-size: 12px; line-height: 16px; }
+@media (max-width: 700px) {
+  html body .home-brands a,
+  html body .section-link,
+  html body .store-footer-about-link { display: inline-flex; align-items: center; min-height: 44px; }
+  html body .home-brands ul { gap: 0 24px; }
+}
