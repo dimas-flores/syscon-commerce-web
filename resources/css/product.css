@@ -131,7 +131,7 @@
 
 .product-detail-price {
   font:
-    700 30px / 38px 'Nunito Sans',
+    700 30px / 38px 'Nunito Sans', 'Nunito Sans Fallback',
     sans-serif;
   letter-spacing: -0.05em;
   color: var(--c-navy);

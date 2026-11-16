@@ -214,11 +214,6 @@ export function ContactForm() {
             placeholder="Ej. Necesito 4 cámaras para mi tienda en Juliaca"
           />
         </label>
-        {error && (
-          <p className="notice error" role="alert">
-            {error}
-          </p>
-        )}
         <div className="contact-submit">
           <button type="submit" disabled={sending}>
             {sending ? 'Enviando…' : 'Enviar y recibir respuesta'} <ArrowRightIcon size={16} />
@@ -231,6 +226,12 @@ export function ContactForm() {
             .
           </span>
         </div>
+        {/* Below the button: a message must not push the button the visitor is tapping. */}
+        {error && (
+          <p className="notice error" role="alert">
+            {error}
+          </p>
+        )}
       </form>
     </section>
   );

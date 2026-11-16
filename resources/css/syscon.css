@@ -183,7 +183,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: 'Nunito Sans', 'Nunito Sans Fallback', sans-serif;
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -193,7 +193,7 @@ input:focus-visible {
 }
 .bo-topbar .brand {
   font:
-    700 18px/1 'Nunito Sans',
+    700 18px/1 'Nunito Sans', 'Nunito Sans Fallback',
     sans-serif;
   letter-spacing: 0;
   color: var(--syscon-brand-primary);

@@ -17,7 +17,7 @@
   clip-path: inset(0 1%);
 }
 :root {
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: 'Nunito Sans', 'Nunito Sans Fallback', sans-serif;
   color: var(--syscon-text-primary);
   background: var(--c-bg-soft);
 }
@@ -54,7 +54,7 @@ h1,
 h2,
 h3,
 strong {
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: 'Nunito Sans', 'Nunito Sans Fallback', sans-serif;
 }
 .container {
   width: min(1200px, calc(100% - 2 * var(--syscon-page-gutter)));
@@ -65,7 +65,7 @@ strong {
 }
 .eyebrow {
   font:
-    800 12px 'Nunito Sans',
+    800 12px 'Nunito Sans', 'Nunito Sans Fallback',
     sans-serif;
   letter-spacing: 0.16em;
 }
@@ -104,7 +104,7 @@ span.image-fallback img {
   text-overflow: ellipsis;
   white-space: nowrap;
   font:
-    700 12px 'Nunito Sans',
+    700 12px 'Nunito Sans', 'Nunito Sans Fallback',
     sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -252,8 +252,8 @@ footer .brand.is-clear .brand-lockup-bottom b { color: #7fd4f7 !important; }
 html body .ficon-banner-tag { color: #0f1c33 !important; }
 
 /* Skill UI/UX Pro Max sobre la marca azul: acento naranja para la compra, Rubik + Nunito Sans y checklist */
-body, button, input, select, textarea { font-family: 'Nunito Sans', 'Nunito Sans', sans-serif; }
-h1, h2, h3, [class*='title'] { font-family: Rubik, 'Nunito Sans', sans-serif; }
+body, button, input, select, textarea { font-family: 'Nunito Sans', 'Nunito Sans Fallback', sans-serif; }
+h1, h2, h3, [class*='title'] { font-family: Rubik, 'Rubik Fallback', 'Nunito Sans', 'Nunito Sans Fallback', sans-serif; }
 :root { --c-accent: #1a4488; --c-accent-dark: #12306b; }
 /* Un solo color para la acción principal: el azul de marca (blanco sobre #1a4488 = 9,4:1). */
 html body .catalog-card-add:not(:disabled), html body .accent-action:not(:disabled) {
@@ -460,7 +460,7 @@ html body .home-carousel .home-carousel-pause { background: var(--c-navy); color
 }
 
 /* El h1 del inicio es el titular visible de la primera diapositiva y se ve igual que los h2 de las demás. */
-html body .home-hero-copy h1 { margin: 18px 0; max-width: 620px; font-family: Rubik, 'Nunito Sans', sans-serif; font-size: 36.72px; font-weight: 700; line-height: 1.17; letter-spacing: -0.035em; color: #fff; text-wrap: balance; }
+html body .home-hero-copy h1 { margin: 18px 0; max-width: 620px; font-family: Rubik, 'Rubik Fallback', 'Nunito Sans', 'Nunito Sans Fallback', sans-serif; font-size: 36.72px; font-weight: 700; line-height: 1.17; letter-spacing: -0.035em; color: #fff; text-wrap: balance; }
 @media (max-width: 700px) { html body .home-hero-copy h1 { margin: 12px 0; font-size: 27px; line-height: 1.15; } }
 
 

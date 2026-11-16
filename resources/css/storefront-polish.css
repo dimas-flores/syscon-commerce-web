@@ -115,7 +115,7 @@
   left: 4px;
   right: 4px;
   color: var(--c-text);
-  font: 400 12px/1.2 'Nunito Sans', sans-serif;
+  font: 400 12px/1.2 'Nunito Sans', 'Nunito Sans Fallback', sans-serif;
   text-align: center;
 }
 .product-detail-media .product-reference-photo {
@@ -1998,11 +1998,11 @@ html {
   animation: ficon-light 3.2s linear infinite;
 }
 .ficon-fibre-speed {
-  font: 800 54px 'Nunito Sans', Arial, sans-serif;
+  font: 800 54px 'Nunito Sans', 'Nunito Sans Fallback', Arial, sans-serif;
   fill: #fff;
 }
 .ficon-fibre-note {
-  font: 600 18px 'Nunito Sans', Arial, sans-serif;
+  font: 600 18px 'Nunito Sans', 'Nunito Sans Fallback', Arial, sans-serif;
   fill: var(--c-sky-mid);
 }
 @keyframes ficon-light {
@@ -2853,7 +2853,7 @@ html body main .flow-button:not(.is-secondary):not(.is-soft):not(:disabled) {
   html body .home-carousel .home-hero { min-height: 500px; padding-block: 56px 96px; }
   html body .home-carousel .home-hero h1,
   html body .home-carousel .home-hero h2 {
-    font-family: Rubik, 'Nunito Sans', sans-serif;
+    font-family: Rubik, 'Rubik Fallback', 'Nunito Sans', 'Nunito Sans Fallback', sans-serif;
     font-size: clamp(40px, 4.6vw, 62px);
     font-weight: 800;
     line-height: 1.04;
@@ -2877,7 +2877,7 @@ html body .home-product-rail ul { margin-inline: -4px; padding-inline: 4px; }
    un bloque azul de ancho del contenedor como pico del home, titulares de 32 px y más aire entre bloques. */
 @media (min-width: 701px) {
   html body main .home .home-product-rail h2,
-  html body main .home .home-product-rail-head h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -0.03em; font-family: Rubik, 'Nunito Sans', sans-serif; font-weight: 800; }
+  html body main .home .home-product-rail-head h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -0.03em; font-family: Rubik, 'Rubik Fallback', 'Nunito Sans', 'Nunito Sans Fallback', sans-serif; font-weight: 800; }
   html body .home .home-block, html body .home .business-security, html body .home .ficon-banner { margin-block: 56px; }
 }
 html body main .home .business-security {
@@ -2887,7 +2887,7 @@ html body main .home .business-security {
   box-shadow: none;
   border-radius: 16px;
 }
-html body main .home .business-security h2 { color: #fff; font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; font-family: Rubik, 'Nunito Sans', sans-serif; }
+html body main .home .business-security h2 { color: #fff; font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; font-family: Rubik, 'Rubik Fallback', 'Nunito Sans', 'Nunito Sans Fallback', sans-serif; }
 html body main .home .business-security-intro p { color: #d6e2f7; font-size: 17px; }
 html body main .home .business-security-steps li { color: #fff; }
 html body main .home .business-security-primary { background: var(--c-cta) !important; color: var(--c-cta-ink) !important; border: 2px solid var(--c-cta) !important; }
@@ -3005,9 +3005,9 @@ html body main .home .business-security-primary { border-color: var(--c-cta) !im
 
 /* page-cro · prueba social: marcas reales del catálogo, en texto gris (sin logos sin permiso). */
 .home-brands { display: flex; align-items: center; gap: 24px 40px; flex-wrap: wrap; margin: 24px 0 0; padding: 4px 0; }
-.home-brands h2 { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--c-text); font-family: 'Nunito Sans', sans-serif; letter-spacing: 0; }
+.home-brands h2 { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--c-text); font-family: 'Nunito Sans', 'Nunito Sans Fallback', sans-serif; letter-spacing: 0; }
 .home-brands ul { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; padding: 0; list-style: none; }
-.home-brands a { font-family: Rubik, 'Nunito Sans', sans-serif; font-size: 20px; font-weight: 600; color: #8a94a6; text-decoration: none; transition: color 0.15s ease-out; }
+.home-brands a { font-family: Rubik, 'Rubik Fallback', 'Nunito Sans', 'Nunito Sans Fallback', sans-serif; font-size: 20px; font-weight: 600; color: #8a94a6; text-decoration: none; transition: color 0.15s ease-out; }
 .home-brands a:hover { color: var(--c-navy); }
 @media (max-width: 520px) { .home-brands a { font-size: 17px; } }
 
@@ -3080,3 +3080,18 @@ html body .whatsapp-button:hover { background: #128c4a; }
 html body .loading-skeleton :is(b, s, u) { background: #eef2f7; animation: skeleton-pulse 1.2s ease-in-out infinite alternate; }
 @keyframes skeleton-pulse { from { opacity: 1; } to { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { html body .loading-skeleton :is(b, s, u) { animation: none; } }
+
+/* fix-layout-shift: Arial ajustada a las medidas de Nunito Sans y Rubik (medidas en el navegador),
+   para que el texto ocupe lo mismo antes y después de que llegue la fuente de Google. */
+@font-face { font-family: 'Nunito Sans Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); font-weight: 100 500; size-adjust: 99.86%; ascent-override: 101.14%; descent-override: 35.05%; line-gap-override: 0%; }
+@font-face { font-family: 'Nunito Sans Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); font-weight: 600 900; size-adjust: 97.4%; ascent-override: 103.69%; descent-override: 35.93%; line-gap-override: 0%; }
+@font-face { font-family: 'Rubik Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); font-weight: 100 500; size-adjust: 106.64%; ascent-override: 88.14%; descent-override: 23.44%; line-gap-override: 0%; }
+@font-face { font-family: 'Rubik Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); font-weight: 600 900; size-adjust: 103.91%; ascent-override: 90.46%; descent-override: 24.06%; line-gap-override: 0%; }
+
+/* fix-layout-shift: mientras carga una página, el estado de carga ocupa toda la pantalla,
+   así el pie no asoma abajo para luego ser empujado cuando llega el contenido. */
+html body .loading[role='status'] { min-height: 100dvh; }
+/* Reserva de la fila de categorías mientras cargan los datos (alturas medidas: 272 / 288 / 270 px). */
+html body .home-category-rail-placeholder { height: 272px; }
+@media (min-width: 701px) and (max-width: 1023px) { html body .home-category-rail-placeholder { height: 288px; } }
+@media (min-width: 1024px) { html body .home-category-rail-placeholder { height: 270px; } }
