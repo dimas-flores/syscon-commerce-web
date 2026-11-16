@@ -87,7 +87,9 @@ export function CatalogCard({ product }: { product: Product }) {
         </ul>
       )}
       <div className="catalog-card-foot">
-        <strong className="catalog-card-price">
+        <strong
+          className={`catalog-card-price${money(Number(product.price)).length > 11 ? ' is-long' : ''}`}
+        >
           {money(Number(product.price))}
           {planPriceSuffix(product) && <small>{planPriceSuffix(product)}</small>}
         </strong>
