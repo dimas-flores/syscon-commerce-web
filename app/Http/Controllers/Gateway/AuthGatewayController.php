@@ -17,7 +17,8 @@ class AuthGatewayController extends GatewayController
             'password' => 'required|string|min:12|max:128',
             'firstName' => 'required|string|max:80',
             'lastName' => 'required|string|max:80',
-            'phone' => ['required', 'regex:/^9\d{8}$/'],
+            // Opcional al crear la cuenta: el checkout pide el celular de quien recibe o retira.
+            'phone' => ['nullable', 'regex:/^9\d{8}$/'],
             'contactConsent' => 'boolean',
             // The form says "Al continuar, acepto los Términos…", so the request must carry that acceptance.
             'termsAccepted' => 'accepted',

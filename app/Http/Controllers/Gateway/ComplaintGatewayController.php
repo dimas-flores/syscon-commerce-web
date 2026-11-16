@@ -38,8 +38,9 @@ class ComplaintGatewayController extends GatewayController
     {
         $data = $request->validate([
             'name' => 'required|string|min:3|max:255',
-            'email' => 'required|email|max:255',
-            'phone' => 'required|string|min:6|max:30',
+            // Con un medio para responder basta: WhatsApp o correo.
+            'email' => 'nullable|required_without:phone|email|max:255',
+            'phone' => 'nullable|required_without:email|string|min:6|max:30',
             'subject' => 'required|string|max:120',
             'orderReference' => 'nullable|string|max:100',
             'message' => 'required|string|min:10|max:3000',

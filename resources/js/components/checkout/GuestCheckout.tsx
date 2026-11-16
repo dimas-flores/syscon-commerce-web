@@ -20,7 +20,8 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
     firstName: '',
     lastName: '',
     phone: '',
-    termsAccepted: false,
+    // Same as sign-up: the text above the button says that continuing accepts the terms.
+    termsAccepted: true,
   });
   const methods = useData(api.paymentMethods);
   const [error, setError] = useState('');
@@ -101,18 +102,17 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
                 }
               />
             </label>
-            <label className="guest-terms">
-              <input
-                required
-                type="checkbox"
-                checked={form.termsAccepted}
-                onChange={(event) => set('termsAccepted', event.target.checked)}
-              />
-              <span>
-                Acepto los <Link to="/terminos-y-condiciones">Términos y condiciones</Link> y la{' '}
-                <Link to="/privacidad">Política de privacidad</Link>.
-              </span>
-            </label>
+            <p className="guest-terms">
+              Al continuar, aceptas los{' '}
+              <Link to="/terminos-y-condiciones" target="_blank">
+                Términos y condiciones
+              </Link>{' '}
+              y la{' '}
+              <Link to="/privacidad" target="_blank">
+                Política de privacidad
+              </Link>
+              .
+            </p>
             {error && (
               <p className="notice" role="alert">
                 {error}

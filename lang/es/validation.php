@@ -43,7 +43,11 @@ return [
     'uuid' => 'El campo :attribute no es válido.',
 
     'custom' => [
-        'phone' => ['regex' => 'Escribe tu celular de 9 dígitos, empezando en 9 (por ejemplo, 987654321).'],
+        'phone' => [
+            'regex' => 'Escribe tu celular de 9 dígitos, empezando en 9 (por ejemplo, 987654321).',
+            'required_without' => 'Déjanos tu celular o tu correo para poder responderte.',
+        ],
+        'email' => ['required_without' => 'Déjanos tu celular o tu correo para poder responderte.'],
         'password' => ['min' => 'La contraseña debe tener al menos 12 caracteres.'],
         'newPassword' => [
             'min' => 'La contraseña nueva debe tener al menos 12 caracteres.',
