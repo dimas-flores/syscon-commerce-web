@@ -3151,7 +3151,7 @@ html body .loading-lines s:nth-child(3) { width: 55%; }
 html body main#contenido { min-height: 0; }
 html body main#contenido.store-main { min-height: 100dvh; }
 /* El punto verde «en vivo» es solo para productos en stock, no para planes «Según cobertura». */
-html body .catalog-card-chip:not(.is-in)::before { content: none; }
+html body .catalog-card-meta .catalog-card-chip:not(.is-in)::before { content: none; }
 /* Miga de pan: la categoría también se acorta con «…» si no cabe; el producto conserva al menos un trozo. */
 html body .breadcrumb > a:last-of-type { flex-shrink: 1; min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html body .breadcrumb .breadcrumb-current { min-width: 4ch; }
