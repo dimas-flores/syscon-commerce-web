@@ -102,6 +102,8 @@ export function Header() {
             <input
               id="store-search-input"
               type="search"
+              enterKeyHint="search"
+              autoCapitalize="none"
               placeholder="Buscar productos o marcas…"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
