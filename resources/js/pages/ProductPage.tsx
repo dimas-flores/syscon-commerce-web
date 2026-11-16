@@ -159,7 +159,10 @@ export function ProductPage() {
                 </Link>
               </>
             )}{' '}
-            <span aria-hidden="true">/</span> <span aria-current="page">{data.name}</span>
+            <span aria-hidden="true">/</span>{' '}
+            <span aria-current="page" className="breadcrumb-current" title={data.name}>
+              {data.name}
+            </span>
           </nav>
           <div className="product-detail">
             <header className="product-detail-heading">

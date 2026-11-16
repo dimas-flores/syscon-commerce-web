@@ -3109,3 +3109,22 @@ html body .whatsapp-button { right: max(16px, calc(env(safe-area-inset-right, 0p
   html body :is(.home-category-rail a, .promo-card, .catalog-card, .card-product):hover { transform: none; }
   html body :is(.home-category-rail a, .category-tiles a, .catalog-card, .card-product):hover img { transform: none; }
 }
+
+/* break-ui: la UI aguanta datos reales extremos. */
+/* 1. Ventana "Agregar": el texto no ensancha la ventana; un código largo se parte donde haga falta. */
+html body .add-dialog-product { grid-template-columns: 96px minmax(0, 1fr); }
+@media (max-width: 700px) { html body .add-dialog-product { grid-template-columns: 72px minmax(0, 1fr); } }
+html body .add-dialog-product :is(h3, code, p, span) { min-width: 0; overflow-wrap: anywhere; }
+/* 2. Precio: se achica con la tarjeta en vez de salirse; nunca se recorta. */
+html body .catalog-card { container-type: inline-size; }
+html body :is(.catalog-page, .home, .product-view) .catalog-card-price { font-size: clamp(15px, 11.5cqi, 22px); overflow-wrap: anywhere; }
+/* 3. Marca en una línea con "…" (el nombre completo va en title); la etiqueta de stock no se encoge. */
+html body .catalog-card-meta { flex-wrap: nowrap; gap: 6px; min-width: 0; }
+html body .catalog-card-origin { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .catalog-card-chip { flex-shrink: 0; }
+/* 4. Nombres sin espacios (licencias, modelos) se parten en vez de cortarse en seco. */
+html body .catalog-card-title { overflow-wrap: anywhere; }
+/* Miga de pan de la ficha: el nombre completo ya está en el título; aquí basta una línea. */
+html body .breadcrumb { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 0 4px; min-width: 0; }
+html body .breadcrumb > * { flex-shrink: 0; }
+html body .breadcrumb .breadcrumb-current { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
