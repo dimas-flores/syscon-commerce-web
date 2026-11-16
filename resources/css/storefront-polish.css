@@ -3016,3 +3016,12 @@ html body main .home .business-security-primary { border-color: var(--c-cta) !im
 .whatsapp-button:hover { background: #0e7a40; color: #fff; }
 .whatsapp-button:focus-visible { outline: 3px solid var(--c-navy); outline-offset: 3px; }
 @media (max-width: 520px) { .whatsapp-button { right: 16px; bottom: 16px; padding: 0 14px; } .whatsapp-button span { display: none; } .whatsapp-button { width: 52px; justify-content: center; padding: 0; } }
+
+/* Pie: ritmo de 36px entre enlaces, íconos de contacto centrados con su texto y el sello de pago como texto, no como botón. */
+html body .store-footer nav { gap: 4px; }
+html body .store-footer h2 { margin-bottom: 12px; }
+html body .store-footer-contact { gap: 4px; }
+html body .store-footer-contact li { align-items: center; gap: 10px; }
+html body .store-footer-contact img { margin-top: 0; }
+html body .store-footer-payments { margin-top: 28px; }
+html body .store-footer .store-payment-brand { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; font-size: 13px; line-height: 20px; color: #dbe7f5; }
