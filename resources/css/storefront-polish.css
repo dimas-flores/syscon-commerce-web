@@ -2993,3 +2993,26 @@ html body .promo-card:focus-visible { transform: none; }
 /* Acción en el celeste del logo: sobre el azul oscuro ya contrasta 4,7:1, el borde blanco que pedía el magenta sobra. */
 html body .home-carousel .home-hero .home-hero-primary:not(:disabled),
 html body main .home .business-security-primary { border-color: var(--c-cta) !important; }
+
+/* page-cro · confianza: lo que la tienda cumple, justo debajo del hero. */
+.home-trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 32px 0 0; padding: 20px 24px; list-style: none; background: #fff; border: 1px solid rgba(17, 24, 39, 0.08); border-radius: 12px; }
+.home-trust li { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.home-trust-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--c-sky-soft); color: var(--c-navy); }
+.home-trust strong { display: block; font-size: 14px; line-height: 20px; color: var(--c-ink); font-weight: 700; }
+.home-trust small { display: block; font-size: 13px; line-height: 18px; color: var(--c-text); }
+@media (max-width: 900px) { .home-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .home-trust { grid-template-columns: 1fr; padding: 16px; gap: 12px; } }
+
+/* page-cro · prueba social: marcas reales del catálogo, en texto gris (sin logos sin permiso). */
+.home-brands { display: flex; align-items: center; gap: 24px 40px; flex-wrap: wrap; margin: 24px 0 0; padding: 4px 0; }
+.home-brands h2 { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--c-text); font-family: 'Nunito Sans', sans-serif; letter-spacing: 0; }
+.home-brands ul { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; padding: 0; list-style: none; }
+.home-brands a { font-family: Rubik, 'Nunito Sans', sans-serif; font-size: 20px; font-weight: 600; color: #8a94a6; text-decoration: none; transition: color 0.15s ease-out; }
+.home-brands a:hover { color: var(--c-navy); }
+@media (max-width: 520px) { .home-brands a { font-size: 17px; } }
+
+/* page-cro · fricción: WhatsApp siempre a mano, abajo a la derecha. */
+.whatsapp-button { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: #128c4a; color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 2px 0 rgba(15, 28, 51, 0.15), 0 10px 24px -10px rgba(15, 28, 51, 0.55); transition: background-color 0.15s ease-out; }
+.whatsapp-button:hover { background: #0e7a40; color: #fff; }
+.whatsapp-button:focus-visible { outline: 3px solid var(--c-navy); outline-offset: 3px; }
+@media (max-width: 520px) { .whatsapp-button { right: 16px; bottom: 16px; padding: 0 14px; } .whatsapp-button span { display: none; } .whatsapp-button { width: 52px; justify-content: center; padding: 0; } }

@@ -7,17 +7,12 @@ import complaintsBookIcon from '../../../images/home/libro-reclamaciones.svg';
 import heroBagIcon from '../../../images/home/hero-bag.svg';
 import promoArrowIcon from '../../../images/home/arrow-right-dark.svg';
 import promoImage from '../../../images/home/promo-security.jpg';
-import heroTechnology from '../../../images/photos/hero-tecnologia.webp';
-import heroTechnologySmall from '../../../images/photos/hero-tecnologia-800.webp';
 import heroCompanies from '../../../images/photos/hero-empresas.webp';
 import heroCompaniesSmall from '../../../images/photos/hero-empresas-800.webp';
 import heroPayments from '../../../images/photos/hero-pagos.webp';
 import heroPaymentsSmall from '../../../images/photos/hero-pagos-800.webp';
+import securityPhotoSmall from '../../../images/photos/videovigilancia-800.webp';
 import securityPhoto from '../../../images/photos/videovigilancia.webp';
-import trustBoltIcon from '../../../images/home/trust-bolt.svg';
-import trustLockIcon from '../../../images/home/trust-lock.svg';
-import trustShieldIcon from '../../../images/home/trust-shield.svg';
-import trustSupportIcon from '../../../images/home/trust-support.svg';
 import { catalogParams, normalize, type CatalogGroup } from '../../lib/catalog';
 import { categoryIcon } from '../../lib/categoryIcon';
 import type { Product } from '../../types';
@@ -34,6 +29,9 @@ import {
   BuildingIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  LockIcon,
+  ReceiptIcon,
+  ShieldIcon,
   StoreIcon,
   TruckIcon,
 } from '../icons';
@@ -41,33 +39,6 @@ import { company } from '../layout/Header';
 import '../../../css/storefront.css';
 
 const lowPriceCatalog = `/catalogo?${catalogParams.onlyAvailable}=1&${catalogParams.sort}=precio-asc`;
-
-const trust = [
-  { icon: trustLockIcon, title: 'Compra segura', text: 'Medios de pago informados al comprar' },
-  { icon: trustBoltIcon, title: 'Entrega coordinada', text: 'Consulta las opciones al comprar' },
-  { icon: trustSupportIcon, title: 'Soporte técnico', text: 'Atención especializada IT' },
-  {
-    icon: trustShieldIcon,
-    title: 'Garantía por producto',
-    text: 'Consulta las condiciones por producto',
-  },
-];
-
-export function TrustStrip() {
-  return (
-    <ul className="trust-strip">
-      {trust.map((item) => (
-        <li key={item.title}>
-          <img src={item.icon} alt="" />
-          <span>
-            <strong>{item.title}</strong>
-            {item.text}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 /** The bag icon is drawn for the light primary button; secondary buttons use light icons only. */
 type HeroAction = { to: string; label: string; icon?: string; accent?: boolean };
@@ -85,11 +56,15 @@ const heroSlides: {
 }[] = [
   {
     tone: '',
-    photo: heroTechnology,
-    photoSmall: heroTechnologySmall,
-    title: 'Videovigilancia, redes y licencias en Juliaca y Puno',
-    text: 'Cámaras, cableado, equipos de red y software original para tu casa, tu negocio o tu empresa. Retiro en tienda en Juliaca, sin costo y con cita previa.',
-    primary: { to: '/catalogo', label: 'Ver productos', icon: heroBagIcon },
+    photo: securityPhoto,
+    photoSmall: securityPhotoSmall,
+    title: 'Cámaras y redes en Juliaca, con retiro gratis en tienda',
+    text: 'Cámaras de seguridad, cableado, equipos de red y software original para tu casa, tu negocio o tu empresa. Paga en línea y recoge con cita previa.',
+    primary: {
+      to: `/catalogo?${new URLSearchParams({ categoria: 'Cámaras IP' })}`,
+      label: 'Ver cámaras y precios',
+      icon: heroBagIcon,
+    },
     secondary: {
       to: `/contacto?${new URLSearchParams({ proyecto: 'una compra corporativa por volumen' })}#formulario`,
       label: 'Solicitar cotización',
@@ -760,6 +735,65 @@ export function StoreBenefits() {
       <Link className="store-benefits-complaints" to="/libro-de-reclamaciones">
         <img src={complaintsBookIcon} alt="Libro de Reclamaciones" width={120} height={72} />
       </Link>
+    </section>
+  );
+}
+
+/** Lo que la tienda cumple hoy, dicho junto al hero para quien todavía no la conoce. */
+const trustItems = [
+  {
+    icon: <StoreIcon size={22} />,
+    title: 'Retiro gratis en Juliaca',
+    text: 'Con cita previa en la tienda',
+  },
+  {
+    icon: <ReceiptIcon size={22} />,
+    title: 'Boleta o factura electrónica',
+    text: 'Emitida a tu nombre o RUC',
+  },
+  {
+    icon: <LockIcon size={22} />,
+    title: 'Pago seguro con Mercado Pago',
+    text: 'Tu tarjeta no pasa por la tienda',
+  },
+  {
+    icon: <ShieldIcon size={22} />,
+    title: 'Productos y licencias originales',
+    text: 'De las marcas que vendemos',
+  },
+];
+
+export function TrustStrip() {
+  return (
+    <ul className="home-trust" aria-label="Por qué comprar en SYSCON">
+      {trustItems.map((item) => (
+        <li key={item.title}>
+          <span className="home-trust-icon" aria-hidden="true">
+            {item.icon}
+          </span>
+          <span>
+            <strong>{item.title}</strong>
+            <small>{item.text}</small>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Marcas reales del catálogo, en texto: no se usan logos sin permiso de cada marca. */
+export function BrandStrip({ brands }: { brands: string[] }) {
+  if (brands.length < 3) return null;
+  return (
+    <section className="home-brands" aria-labelledby="home-brands">
+      <h2 id="home-brands">Marcas que vendemos</h2>
+      <ul>
+        {brands.map((brand) => (
+          <li key={brand}>
+            <Link to={`/catalogo?${new URLSearchParams({ marca: brand })}`}>{brand}</Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
