@@ -3119,7 +3119,7 @@ html body .add-dialog-product :is(h3, code, p, span) { min-width: 0; overflow-wr
 html body .catalog-card { container-type: inline-size; }
 html body :is(.catalog-page, .home, .product-view) .catalog-card-price { font-size: clamp(15px, 11.5cqi, 22px); overflow-wrap: anywhere; }
 /* 3. Marca en una línea con "…" (el nombre completo va en title); la etiqueta de stock no se encoge. */
-html body .catalog-card-meta { flex-wrap: nowrap; gap: 6px; min-width: 0; }
+html body .catalog-card-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 6px; min-width: 0; }
 html body .catalog-card-origin { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html body .catalog-card-chip { flex-shrink: 0; }
 /* 4. Nombres sin espacios (licencias, modelos) se parten en vez de cortarse en seco. */
