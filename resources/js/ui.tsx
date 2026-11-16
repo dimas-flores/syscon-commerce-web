@@ -59,11 +59,17 @@ export function ErrorBox({ message, retry }: { message: string; retry?: () => vo
 export function Loading() {
   return (
     <div className="loading" role="status">
-      <span>Cargando…</span>
+      <span className="visually-hidden">Cargando…</span>
+      {/* Product-card shapes (photo, name, price) so the page keeps its layout while it loads. */}
       <div className="loading-skeleton" aria-hidden="true">
-        <i />
-        <i />
-        <i />
+        {[0, 1, 2, 3].map((card) => (
+          <i key={card}>
+            <b />
+            <s />
+            <s />
+            <u />
+          </i>
+        ))}
       </div>
     </div>
   );
