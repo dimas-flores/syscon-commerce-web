@@ -3054,3 +3054,29 @@ html body .loading-skeleton u { width: 45%; height: 20px; margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { html body .loading-skeleton :is(b, s, u) { animation: none; } }
 @media (max-width: 900px) { html body .loading-skeleton { grid-template-columns: repeat(3, minmax(0, 1fr)); } html body .loading-skeleton i:nth-child(4) { display: none; } }
 @media (max-width: 700px) { html body .loading-skeleton { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } html body .loading-skeleton i:not(:first-child) { display: flex; } }
+
+/* emil-design-eng: curvas propias, respuesta al pulsar en todos los botones, cajón de filtros que entra y esqueleto sin repintado. */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  /* Pulsar: 0.97 se siente; 0.94 se ve como un salto. */
+  html body :is(.catalog-card-add, .home-catalog-cta a, .business-security-primary, .flow-button, .whatsapp-button, .catalog-filter-toggle, .side-apply, .add-dialog button, .home-hero-primary, .auth-submit, .contact-submit button[type='submit'], .card-product-view) {
+    transition: transform 160ms var(--ease-out), background-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+  }
+  html body :is(.catalog-card-add, .home-catalog-cta a, .business-security-primary, .flow-button, .whatsapp-button, .catalog-filter-toggle, .side-apply, .add-dialog button, .home-hero-primary, .auth-submit, .contact-submit button[type='submit'], .card-product-view):active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  /* El carrusel se desplaza en pantalla: ease-in-out con fuerza, un poco más corto. */
+  html body .home-carousel-track { transition: transform 450ms var(--ease-in-out); }
+  /* Cajón de filtros en celular: sube desde abajo en vez de aparecer de golpe. */
+  @media (max-width: 900px) {
+    html body .catalog-side.is-open { transition: transform 320ms var(--ease-drawer); transform: translateY(0); }
+    @starting-style { html body .catalog-side.is-open { transform: translateY(100%); } }
+  }
+}
+/* WhatsApp: el cambio de color al pasar el mouse solo con mouse real. */
+html body .whatsapp-button:hover { background: #128c4a; }
+@media (hover: hover) and (pointer: fine) { html body .whatsapp-button:hover { background: #0e7a40; } }
+/* Esqueleto: latido de opacidad (compositor) en lugar de mover el fondo (repinta cada cuadro). */
+html body .loading-skeleton :is(b, s, u) { background: #eef2f7; animation: skeleton-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes skeleton-pulse { from { opacity: 1; } to { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { html body .loading-skeleton :is(b, s, u) { animation: none; } }

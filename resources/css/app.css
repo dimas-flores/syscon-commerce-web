@@ -292,11 +292,11 @@ html body .home-hero-secondary { background: transparent !important; border: 0 !
 
   /* 4. Vista rápida y visor de fotos: entran con escala y salen con desvanecido */
   .product-quick-view, .photo-viewer {
-    opacity: 0; transform: translateY(18px) scale(.94);
+    opacity: 0; transform: translateY(12px) scale(.97);
     transition: opacity .28s ease-out, transform .28s cubic-bezier(.22,1,.36,1), overlay .28s allow-discrete, display .28s allow-discrete;
   }
   .product-quick-view[open], .photo-viewer[open] { opacity: 1; transform: none; }
-  @starting-style { .product-quick-view[open], .photo-viewer[open] { opacity: 0; transform: translateY(18px) scale(.94); } }
+  @starting-style { .product-quick-view[open], .photo-viewer[open] { opacity: 0; transform: translateY(12px) scale(.97); } }
 }
 @media (prefers-reduced-motion: no-preference) {
   @media (hover: hover) and (pointer: fine) {
