@@ -309,6 +309,18 @@ export function Catalog() {
               <Empty
                 title="Sin resultados"
                 text="No hay productos que coincidan con la búsqueda y los filtros elegidos."
+                action={
+                  <Link
+                    className="flow-button"
+                    to={`/contacto?${new URLSearchParams(
+                      filters.query
+                        ? { busqueda: filters.query }
+                        : { proyecto: 'un producto que no encuentro' },
+                    )}#formulario`}
+                  >
+                    <ChatIcon size={16} /> Hablar con un asesor para buscar este producto
+                  </Link>
+                }
               />
             )}
             <div className="catalog-help">

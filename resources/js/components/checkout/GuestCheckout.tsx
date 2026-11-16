@@ -55,7 +55,7 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
     <>
       <PageHero
         title="Finaliza tu compra"
-        text="Déjanos tus datos de contacto para registrar tu pedido. No necesitas crear una cuenta."
+        text="Déjanos tus datos de contacto para registrar tu pedido. No necesitas crear una contraseña."
       />
       <div className="container checkout-layout">
         <PageSection title="Tus datos de contacto">
@@ -102,6 +102,11 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
                 }
               />
             </label>
+            <p className="guest-account-note">
+              Con tu correo te abrimos una cuenta simple, sin contraseña, para que sigas el pedido
+              en «Mis compras». Para entrar después desde otro equipo, usa «Olvidé mi contraseña»
+              con el mismo correo.
+            </p>
             <p className="guest-terms-note">
               Al continuar, aceptas los{' '}
               <Link to="/terminos-y-condiciones" target="_blank">

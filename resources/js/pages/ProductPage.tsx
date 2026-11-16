@@ -79,6 +79,8 @@ export function ProductPage() {
   );
   const metersLabel = (meters: number) =>
     `${meters.toLocaleString('es-PE')} ${meters === 1 ? 'metro' : 'metros'}`;
+  // Cable sold by length: each unit is one presentation (e.g. 305 m), not one metre.
+  const currentMeters = lengths.find(({ product }) => product.id === data?.id)?.meters;
 
   useEffect(() => {
     const target = buyRef.current;
@@ -193,17 +195,14 @@ export function ProductPage() {
               <p className="product-price-note">
                 {plan
                   ? 'Precio mensual. El servicio lo brinda Ficon, empresa aliada.'
-                  : 'Precio por unidad. La entrega se elige al finalizar la compra.'}
+                  : currentMeters
+                    ? `Precio por presentación de ${metersLabel(currentMeters)}. La entrega se elige al finalizar la compra.`
+                    : 'Precio por unidad. La entrega se elige al finalizar la compra.'}
               </p>
               {lengths.length > 0 && (
                 <fieldset className="product-lengths">
                   <legend>
-                    ¿Cuántos metros necesitas?{' '}
-                    <strong>
-                      {metersLabel(
-                        lengths.find(({ product }) => product.id === data.id)?.meters ?? 0,
-                      )}
-                    </strong>
+                    Presentación del cable: <strong>{metersLabel(currentMeters ?? 0)}</strong>
                   </legend>
                   <div className="product-lengths-options">
                     {lengths.map(({ product, meters }) => (
@@ -247,11 +246,20 @@ export function ProductPage() {
                 ) : remaining > 0 ? (
                   <>
                     <QuantityStepper
-                      label="Cantidad"
+                      label={
+                        currentMeters
+                          ? `Cantidad (cada una de ${currentMeters.toLocaleString('es-PE')} m)`
+                          : 'Cantidad'
+                      }
                       value={units}
                       max={remaining}
                       onChange={setQuantity}
                     />
+                    {currentMeters && (
+                      <p className="product-length-unit">
+                        Cada unidad es una presentación de {metersLabel(currentMeters)}.
+                      </p>
+                    )}
                     <div className="product-buy-actions">
                       <button type="button" className="flow-button" onClick={buyNow}>
                         Comprar ahora

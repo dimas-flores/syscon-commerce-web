@@ -51,11 +51,18 @@ export function Checkout() {
     (provider === 'MANUAL'
       ? methods.data?.manual === true
       : methods.data?.gateways.includes(provider) === true);
+  // Online payment comes first, as the home promises; the visitor can still pick the other one.
+  const choseProvider = useRef(false);
   useEffect(() => {
-    if (!methodsReady || providerAvailable) return;
-    if (methods.data?.manual) setProvider('MANUAL');
-    else if (gateway) setProvider(gateway.provider);
-  }, [methodsReady, providerAvailable, methods.data, gateway?.provider]);
+    if (!methodsReady) return;
+    if (!choseProvider.current && gateway && provider !== gateway.provider) {
+      setProvider(gateway.provider);
+      return;
+    }
+    if (providerAvailable) return;
+    if (gateway) setProvider(gateway.provider);
+    else if (methods.data?.manual) setProvider('MANUAL');
+  }, [methodsReady, providerAvailable, methods.data, gateway?.provider, provider]);
   const [forms, setForms] = useState(() => initialForms(user));
   const [type, setType] = useState<BillingForm['type']>('03');
   const [delivery, setDelivery] = useState<DeliveryForm>(() =>
@@ -249,31 +256,39 @@ export function Checkout() {
               </button>
             </p>
           ) : null}
-          {methodsReady && methods.data?.manual && (
-            <label className="payment-option">
-              <input
-                type="radio"
-                name="payment"
-                checked={provider === 'MANUAL'}
-                onChange={() => setProvider('MANUAL')}
-              />
-              <span>
-                <strong>Transferencia o pago con asesor</strong>
-                Crea el pedido y coordina el pago con SYSCON. El personal verificará el abono.
-              </span>
-            </label>
-          )}
           {methodsReady && gateway && (
             <label className="payment-option">
               <input
                 type="radio"
                 name="payment"
                 checked={provider === gateway.provider}
-                onChange={() => setProvider(gateway.provider)}
+                onChange={() => {
+                  choseProvider.current = true;
+                  setProvider(gateway.provider);
+                }}
               />
               <span>
-                <strong>{gateway.label}</strong>Después de registrar el pedido te llevaremos a la
-                página de pago.
+                <strong>{gateway.label}</strong>
+                Pagas ahora, con tarjeta u otros medios de {gateway.name}: al registrar el pedido te
+                llevamos a su página de pago. Tus datos de tarjeta no pasan por la tienda.
+              </span>
+            </label>
+          )}
+          {methodsReady && methods.data?.manual && (
+            <label className="payment-option">
+              <input
+                type="radio"
+                name="payment"
+                checked={provider === 'MANUAL'}
+                onChange={() => {
+                  choseProvider.current = true;
+                  setProvider('MANUAL');
+                }}
+              />
+              <span>
+                <strong>Transferencia o pago con un asesor</strong>
+                Registras el pedido sin pagar ahora y coordinas la transferencia con SYSCON.
+                Preparamos tu pedido cuando el personal verifica el abono.
               </span>
             </label>
           )}

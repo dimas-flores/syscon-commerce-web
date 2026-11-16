@@ -3159,3 +3159,11 @@ html body .breadcrumb .breadcrumb-current { min-width: 4ch; }
 html body .home-brands a { color: var(--c-text); }
 html body .whatsapp-button { background: #0e7a40; }
 @media (hover: hover) and (pointer: fine) { html body .whatsapp-button:hover { background: #0b6535; } }
+
+/* Observaciones de prueba (2026-12-03): RUC, invitado, envío a coordinar, cable por presentación y errores de contacto. */
+html body .field-hint { display: block; margin-top: 4px; font-size: 13px; color: var(--c-text); }
+html body .guest-form .guest-account-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--c-text); }
+html body .delivery-consult { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--c-sky-text); }
+html body .product-length-unit { flex-basis: 100%; margin: 4px 0 0; font-size: 13px; color: var(--c-text); }
+html body .contact-form .field-error { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: #b42318; }
+html body .contact-form [aria-invalid='true'] { border-color: #b42318; }

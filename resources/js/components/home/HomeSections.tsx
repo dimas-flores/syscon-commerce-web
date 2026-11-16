@@ -626,11 +626,11 @@ export function BusinessSecurity({ cameraCategory }: { cameraCategory: string })
     <section className="business-security" aria-labelledby="home-business-security">
       <div className="business-security-intro">
         <div>
-          <h2 id="home-business-security">Videovigilancia para empresas con muchas cámaras</h2>
+          <h2 id="home-business-security">Videovigilancia para hogares, negocios y empresas</h2>
           <p>
-            Una empresa de transportes, un almacén o una cadena de tiendas necesita ver todo lo que
-            pasa en sus buses, locales y patios. Te ayudamos a armar el sistema completo y a
-            monitorearlo desde un solo lugar.
+            Desde una casa, una bodega o un negocio pequeño hasta una empresa de transportes o una
+            cadena de tiendas: te ayudamos a armar el sistema completo y a verlo desde un solo
+            lugar.
           </p>
           <ul className="business-security-steps">
             {securitySteps.map((step) => (
