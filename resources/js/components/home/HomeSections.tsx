@@ -157,8 +157,7 @@ export function HomeHero({
           ...slide,
           secondary: { to: '/contacto', label: 'Contacto' } as HeroAction,
         }))
-    : // A fixed hero: one message, two actions, one photo (no rotating slides).
-      available.filter((slide) => !slide.emptyOnly).slice(0, 1);
+    : available.filter((slide) => !slide.emptyOnly);
   const [rawIndex, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stopped, setStopped] = useState(false);
