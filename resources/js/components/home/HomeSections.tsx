@@ -62,10 +62,8 @@ const heroSlides: {
     tone: '',
     photo: securityPhoto,
     photoSmall: securityPhotoSmall,
-    title: 'Cámaras y redes en Juliaca, con retiro gratis en tienda',
-    text: 'Cámaras de seguridad, cableado, equipos de red y software original para tu casa, tu negocio o tu empresa. Paga en línea y recoge con cita previa.',
-    offlineText:
-      'Cámaras de seguridad, cableado, equipos de red y software original para tu casa, tu negocio o tu empresa. Recoge con cita previa en Juliaca.',
+    title: 'Cámaras de seguridad y redes en Juliaca',
+    text: 'Compra equipos o pide asesoría para tu instalación. Retiro gratis en tienda con cita previa.',
     primary: {
       to: `/catalogo?${new URLSearchParams({ categoria: 'Cámaras IP' })}`,
       label: 'Ver cámaras y precios',

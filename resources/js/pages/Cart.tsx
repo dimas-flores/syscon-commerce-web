@@ -10,6 +10,7 @@ import { useAccountPath } from '../hooks/useAccountPath';
 import { ShoppingBackLink } from '../components/shared/ShoppingBackLink';
 import { reservationNote } from '../lib/cart';
 import { useQuote } from '../lib/quote';
+import { onlineGateway } from '../lib/sales';
 import { api } from '../services/api';
 import { Empty, useData } from '../ui';
 
@@ -35,6 +36,9 @@ export function Cart({ account = false }: { account?: boolean }) {
   const quote = useQuote();
   const methods = useData(api.paymentMethods);
   const hours = methods.data?.reservationHours;
+  // Said before checkout, so nobody has to go in to find out how they will pay.
+  const gateway = onlineGateway(methods.data?.gateways);
+  const payWith = [gateway?.name, methods.data?.manual ? 'transferencia' : null].filter(Boolean);
   const navigate = useNavigate();
   const quoteCart = () => {
     for (const line of cart) quote.add(line.product, line.quantity);
@@ -145,6 +149,9 @@ export function Cart({ account = false }: { account?: boolean }) {
               >
                 Continuar con mi compra
               </Link>
+            )}
+            {payWith.length > 0 && (
+              <p className="flow-note cart-pay-with">Pagas con {payWith.join(' o ')}.</p>
             )}
             <button type="button" className="link-button cart-quote" onClick={quoteCart}>
               ¿Compras por volumen? Cotizar estos productos

@@ -52,3 +52,9 @@ export const storefront = readStorefront();
 
 /** True only when a real, confirmed WhatsApp number is configured. */
 export const hasWhatsapp = Boolean(storefront.company.whatsappHref);
+
+/** Phone and WhatsApp are often the same line: then it is shown once, not as two contacts. */
+export const sharesPhoneAndWhatsapp =
+  hasWhatsapp &&
+  storefront.company.phoneHref.replace(/\D/g, '') ===
+    storefront.company.whatsappHref.replace(/\D/g, '');

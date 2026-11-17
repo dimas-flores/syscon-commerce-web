@@ -1,5 +1,5 @@
 import { ContentDisclosure } from '../components/shared/ContentDisclosure';
-import { hasWhatsapp } from '../lib/storefront';
+import { hasWhatsapp, sharesPhoneAndWhatsapp } from '../lib/storefront';
 import { Link } from 'react-router-dom';
 import { useAccountPath } from '../hooks/useAccountPath';
 import homeIcon from '../../images/catalog/home.svg';
@@ -140,10 +140,16 @@ export function Contact() {
                       <PhoneIcon size={16} />
                     </i>
                     <span>
-                      <strong>Teléfono Central</strong>
+                      <strong>{sharesPhoneAndWhatsapp ? 'Teléfono y WhatsApp' : 'Teléfono Central'}</strong>
                       <a href={company.phoneHref}>{company.phone}</a>
+                      {sharesPhoneAndWhatsapp && (
+                        <a href={whatsapp.href} target="_blank" rel="noreferrer">
+                          Escribir por WhatsApp
+                        </a>
+                      )}
                     </span>
                   </li>
+                  {!sharesPhoneAndWhatsapp && (
                   <li>
                     <i>
                       <ChatIcon size={16} />
@@ -160,6 +166,7 @@ export function Contact() {
                       <small className="is-green">Cotizaciones y disponibilidad</small>
                     </span>
                   </li>
+                  )}
                   <li>
                     <i>
                       <MailIcon size={16} />

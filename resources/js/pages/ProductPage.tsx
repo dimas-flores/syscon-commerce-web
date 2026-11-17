@@ -28,7 +28,7 @@ import '../../css/quote.css';
 
 const perks = [
   { icon: <ReceiptIcon size={18} />, text: 'Boleta o factura electrónica con tu compra' },
-  { icon: <ShieldIcon size={18} />, text: 'Consulta las condiciones de garantía por producto' },
+  { icon: <ShieldIcon size={18} />, text: 'Precio con IGV incluido' },
 ];
 
 /** What a Ficon internet plan includes, instead of the delivery details of a product. */
@@ -91,6 +91,16 @@ export function ProductPage() {
     observer.observe(target);
     return () => observer.disconnect();
   }, [data?.id]);
+  // The quick-buy bar steps aside at the footer so it never covers the legal links
+  // (Libro de Reclamaciones) or the contact details.
+  const [footerInView, setFooterInView] = useState(false);
+  useEffect(() => {
+    const footer = document.querySelector('footer');
+    if (!footer || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting));
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [data?.id]);
 
   if (loading)
     return (
@@ -98,17 +108,27 @@ export function ProductPage() {
         <Loading page />
       </div>
     );
+  // A broken or old link is a missing product, not a connection error: no server jargon, no retry.
+  const notFound = !data || !data.active || /not be found|no encontrad|no existe/i.test(error);
   if (error || !data || !data.active)
     return (
       <div className="container page">
         <Empty
-          title="No pudimos mostrar este producto"
-          text={error || 'El producto no existe o ya no está publicado.'}
+          title={
+            notFound ? 'Este producto ya no está disponible' : 'No pudimos mostrar este producto'
+          }
+          text={
+            notFound
+              ? 'Puede que el enlace esté incompleto o que el producto ya no se publique. Busca uno parecido en el catálogo.'
+              : 'Hubo un problema de conexión. Revisa tu internet y vuelve a intentarlo.'
+          }
           action={
             <div className="empty-actions">
-              <button type="button" className="button button-secondary" onClick={reload}>
-                Reintentar
-              </button>
+              {!notFound && (
+                <button type="button" className="button button-secondary" onClick={reload}>
+                  Reintentar
+                </button>
+              )}
               <Link className="button button-primary" to="/catalogo">
                 Ir al catálogo
               </Link>
@@ -196,8 +216,8 @@ export function ProductPage() {
                 {plan
                   ? 'Precio mensual. El servicio lo brinda Ficon, empresa aliada.'
                   : currentMeters
-                    ? `Precio por presentación de ${metersLabel(currentMeters)}. La entrega se elige al finalizar la compra.`
-                    : 'Precio por unidad. La entrega se elige al finalizar la compra.'}
+                    ? `Precio por presentación de ${metersLabel(currentMeters)}, IGV incluido. La entrega se elige al finalizar la compra.`
+                    : 'Precio por unidad, IGV incluido. La entrega se elige al finalizar la compra.'}
               </p>
               {lengths.length > 0 && (
                 <fieldset className="product-lengths">
@@ -304,35 +324,39 @@ export function ProductPage() {
                 </ul>
               ) : (
                 <>
-                  <div className="product-quote">
-                    <button type="button" onClick={addToQuoteList}>
-                      <ReceiptIcon size={16} /> Agregar a cotización
-                    </button>
-                    <p role="status">
-                      {quoted ? (
-                        <>
-                          Agregado a tu cotización.{' '}
-                          <Link to="/cotizacion">
-                            Ver cotización ({quote.units}{' '}
-                            {quote.units === 1 ? 'unidad' : 'unidades'})
-                          </Link>
-                        </>
-                      ) : (
-                        '¿Compras por volumen? Agrégalo y pide precio por cantidad a un asesor.'
-                      )}
-                    </p>
-                  </div>
-                  <Link className="product-info-link product-consult" to={inquiryUrl}>
-                    <HeadsetIcon size={16} /> Consultar este producto
-                  </Link>
-                  <a
-                    className="product-info-link product-consult"
-                    href={`${company.whatsappHref}?text=${encodeURIComponent(`Hola, quisiera consultar por ${data.name} (código ${publicProductCode(data)}).`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <HeadsetIcon size={16} /> Consultar por WhatsApp
-                  </a>
+                  {/* One main action (buy); volume quotes and questions are grouped as secondary. */}
+                  <details className="product-more">
+                    <summary>¿Compras por volumen o tienes una duda?</summary>
+                    <div className="product-quote">
+                      <button type="button" onClick={addToQuoteList}>
+                        <ReceiptIcon size={16} /> Agregar a cotización
+                      </button>
+                      <p role="status">
+                        {quoted ? (
+                          <>
+                            Agregado a tu cotización.{' '}
+                            <Link to="/cotizacion">
+                              Ver cotización ({quote.units}{' '}
+                              {quote.units === 1 ? 'unidad' : 'unidades'})
+                            </Link>
+                          </>
+                        ) : (
+                          '¿Compras por volumen? Agrégalo y pide precio por cantidad a un asesor.'
+                        )}
+                      </p>
+                    </div>
+                    <Link className="product-info-link product-consult" to={inquiryUrl}>
+                      <HeadsetIcon size={16} /> Consultar este producto
+                    </Link>
+                    <a
+                      className="product-info-link product-consult"
+                      href={`${company.whatsappHref}?text=${encodeURIComponent(`Hola, quisiera consultar por ${data.name} (código ${publicProductCode(data)}).`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <HeadsetIcon size={16} /> Consultar por WhatsApp
+                    </a>
+                  </details>
                   <DeliveryPreview />
                   <ul className="product-perks">
                     {perks.map(({ icon, text }) => (
@@ -375,7 +399,7 @@ export function ProductPage() {
         {!description && !specifications.length && (
           <p className="product-information-empty">
             Las características técnicas todavía no están publicadas.{' '}
-            <Link to={inquiryUrl}>Consulta con nuestro equipo antes de comprar.</Link>
+            <Link to={inquiryUrl}>Si necesitas un dato técnico, pregúntanos.</Link>
           </p>
         )}
         <InfoRows
@@ -396,7 +420,7 @@ export function ProductPage() {
           </div>
         </PageSection>
       )}
-      {showQuickBuy && !plan && remaining > 0 && (
+      {showQuickBuy && !footerInView && !plan && remaining > 0 && (
         <aside className="product-quick-buy" aria-label="Compra rápida">
           <span>
             <small>Precio por unidad</small>
