@@ -4,7 +4,7 @@
  * De Apple quedan cuatro cosas, elegidas por el dueño de la tienda:
  *   1. letra del sistema (SF en Apple, Segoe en Windows, Roboto en Android);
  *   2. botones en píldora que se encogen un poco al presionarlos;
- *   3. header y barra de compra del celular translúcidos (vidrio esmerilado);
+ *   3. barra de compra del celular casi sólida con vidrio esmerilado (el header queda sólido);
  *   4. tarjetas limpias: esquinas de 18px, línea fina y sin sombra.
  * Quitar este archivo (y su import en app.tsx) devuelve el diseño anterior completo.
  */
@@ -38,16 +38,12 @@ html body:not(:has(.bo-shell)) :is(button, .button, [class*='button'], a.is-prim
   transition: transform 80ms ease-out;
 }
 
-/* ---------- 3. Header y barra de compra translúcidos ---------- */
-html body:not(:has(.bo-shell)) .store-header {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-}
-html body:not(:has(.bo-shell)) .store-header :is(.store-mainbar, .store-navbar) { background: transparent; }
+/* ---------- 3. Barra de compra con vidrio; header sólido ---------- */
+/* The header stays solid white: the logo is a JPG on white, and dark photos scrolling behind a
+   translucent header turned it muddy grey with a white box around the logo. */
 html body:not(:has(.bo-shell)) .store-header .store-search { border-radius: 9999px; overflow: hidden; }
 html body:not(:has(.bo-shell)) .product-quick-buy {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
@@ -66,5 +62,5 @@ html body:not(:has(.bo-shell)) .store-main .catalog-card-media { border-radius: 
   html body:not(:has(.bo-shell)) :is(button, .button, [class*='button'], a):active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  html body:not(:has(.bo-shell)) :is(.store-header, .product-quick-buy) { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html body:not(:has(.bo-shell)) .product-quick-buy { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
