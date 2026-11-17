@@ -95,7 +95,6 @@ export function CatalogCard({ product }: { product: Product }) {
           {money(Number(product.price))}
           {planPriceSuffix(product) && <small>{planPriceSuffix(product)}</small>}
         </strong>
-        {!isServicePlan(product) && <p className="catalog-card-pickup">Retiro gratis en tienda</p>}
         <div className="catalog-card-actions">
           <Link className="catalog-card-view" to={url}>
             Ver detalle

@@ -33,7 +33,7 @@ function FibreAnimation() {
         hasta 1 Gbps
       </text>
       <text x="320" y="206" textAnchor="middle" className="ficon-fibre-note">
-        Internet de fibra óptica
+        para tu casa o empresa
       </text>
     </svg>
   );
@@ -73,7 +73,7 @@ export function FiconBanner() {
         </Link>
       </div>
       <div className="ficon-banner-media">
-        <span className="ficon-banner-caption">Ficon · Fibra óptica</span>
+        <span className="ficon-banner-caption">Ficon</span>
         {FICON_VIDEO ? (
           <>
             <video ref={video} src={FICON_VIDEO} autoPlay muted loop playsInline />

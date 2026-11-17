@@ -182,7 +182,7 @@ export function Catalog() {
               </span>
             )}
           </h1>
-          <p>Encuentra tecnología para tu trabajo y tu negocio.</p>
+          <p>Precios con IGV incluido y retiro gratis en nuestra tienda de Juliaca.</p>
         </div>
       </div>
       {chips.length > 0 && (
@@ -309,12 +309,12 @@ export function Catalog() {
               </div>
             ) : (
               <Empty
-                title="Sin resultados"
-                text={
+                title={
                   filters.query
-                    ? `No encontramos productos para «${filters.query}».`
-                    : 'No hay productos con los filtros elegidos.'
+                    ? `No encontramos «${filters.query}»`
+                    : 'Ningún producto con estos filtros'
                 }
+                text="Prueba con otra palabra, o pídeselo a un asesor y lo buscamos por ti."
                 action={
                   <Link
                     className="flow-button"
@@ -329,69 +329,72 @@ export function Catalog() {
                 }
               />
             )}
-            <div className="catalog-help">
-              <span className="catalog-help-icon">
-                <SearchIcon size={22} />
-              </span>
-              <div>
-                <h2>¿No encuentras el modelo o licenciamiento exacto?</h2>
-                <p>
-                  Consulta con nuestro equipo comercial por productos bajo pedido especial,
-                  productos que no están en el catálogo y licenciamiento corporativo.
-                </p>
+            {/* With no results the empty state already offers an adviser: no second block. */}
+            {items.length > 0 && (
+              <div className="catalog-help">
+                <span className="catalog-help-icon">
+                  <SearchIcon size={22} />
+                </span>
+                <div>
+                  <h2>¿No encuentras el modelo o licenciamiento exacto?</h2>
+                  <p>
+                    Consulta con un asesor por productos bajo pedido especial, productos que no
+                    están en el catálogo y licenciamiento corporativo.
+                  </p>
+                </div>
+                <div className="catalog-help-actions">
+                  <button type="button" onClick={clear}>
+                    Restablecer filtros
+                  </button>
+                  <Link to={accountPath('/contacto')}>
+                    <ChatIcon size={16} /> Consultar con un asesor
+                  </Link>
+                </div>
               </div>
-              <div className="catalog-help-actions">
-                <button type="button" onClick={clear}>
-                  Restablecer filtros
-                </button>
-                <Link to={accountPath('/contacto')}>
-                  <ChatIcon size={16} /> Consultar con un asesor
-                </Link>
-              </div>
-            </div>
+            )}
             {/* Paging controls only when there is more than one page to go to. */}
             {pages > 1 && (
-            <nav className="catalog-pager" aria-label="Paginación">
-              <p>
-                Página <strong>{page}</strong> de {pages} •{' '}
-                <strong>{count.format(facets.results.length)}</strong> resultados encontrados
-              </p>
-              <div>
-                <button
-                  type="button"
-                  className="catalog-pager-step"
-                  disabled={page <= 1}
-                  onClick={() => goToPage(page - 1)}
-                >
-                  ‹ Anterior
-                </button>
-                {pageNumbers(page, pages).map((n, index) =>
-                  n === null ? (
-                    <span key={`gap-${index}`} aria-hidden="true">
-                      ···
-                    </span>
-                  ) : (
-                    <button
-                      key={n}
-                      type="button"
-                      className={n === page ? 'is-current' : undefined}
-                      aria-current={n === page ? 'page' : undefined}
-                      onClick={() => goToPage(n)}
-                    >
-                      {n}
-                    </button>
-                  ),
-                )}
-                <button
-                  type="button"
-                  className="catalog-pager-step is-next"
-                  disabled={page >= pages}
-                  onClick={() => goToPage(page + 1)}
-                >
-                  Siguiente ›
-                </button>
-              </div>
-            </nav>
+              <nav className="catalog-pager" aria-label="Paginación">
+                <p>
+                  Página <strong>{page}</strong> de {pages} •{' '}
+                  <strong>{count.format(facets.results.length)}</strong> resultados encontrados
+                </p>
+                <div>
+                  <button
+                    type="button"
+                    className="catalog-pager-step"
+                    disabled={page <= 1}
+                    onClick={() => goToPage(page - 1)}
+                  >
+                    ‹ Anterior
+                  </button>
+                  {pageNumbers(page, pages).map((n, index) =>
+                    n === null ? (
+                      <span key={`gap-${index}`} aria-hidden="true">
+                        ···
+                      </span>
+                    ) : (
+                      <button
+                        key={n}
+                        type="button"
+                        className={n === page ? 'is-current' : undefined}
+                        aria-current={n === page ? 'page' : undefined}
+                        onClick={() => goToPage(n)}
+                      >
+                        {n}
+                      </button>
+                    ),
+                  )}
+                  <button
+                    type="button"
+                    className="catalog-pager-step is-next"
+                    disabled={page >= pages}
+                    onClick={() => goToPage(page + 1)}
+                  >
+                    Siguiente ›
+                  </button>
+                </div>
+              </nav>
             )}
           </section>
         </div>

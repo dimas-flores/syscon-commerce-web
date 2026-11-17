@@ -103,7 +103,7 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
               />
             </label>
             <p className="guest-account-note">
-              Guardamos tu pedido con tu correo para que lo sigas en «Mis compras» desde este
+              Guardamos tu pedido con tu correo para que lo sigas en «Mis pedidos» desde este
               equipo. Si luego quieres verlo desde otro, podrás crear una contraseña con ese correo.
             </p>
             <p className="guest-terms-note">

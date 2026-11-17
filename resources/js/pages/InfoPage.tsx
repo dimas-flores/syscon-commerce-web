@@ -29,24 +29,24 @@ export const infoPages: Record<string, Info> = {
   'terminos-y-condiciones': {
     eyebrow: 'Legal',
     title: 'Términos y condiciones',
-    text: 'Condiciones para comprar en la tienda en línea de Grupo SYSCON.',
+    text: 'Condiciones para comprar en la tienda en línea de SYSCON.',
     blocks: [
       {
         title: 'Precios y disponibilidad',
         paragraphs: [
-          'Los precios están en soles e incluyen IGV, salvo que se indique otra cosa. El precio y la disponibilidad se confirman al crear el pedido; un pedido sin pagar reserva los productos por un tiempo limitado.',
+          'Los precios están en soles e incluyen IGV, salvo que se indique otra cosa. El precio y la disponibilidad se confirman al crear el pedido; un pedido sin pagar reserva los productos por el plazo que se indica en tu carrito y en tu pedido.',
         ],
       },
       {
         title: 'Pagos',
         paragraphs: [
-          'Puedes pagar en línea con Mercado Pago, sin compartir los datos de tu tarjeta con la tienda, o pedir que un asesor te contacte para coordinar el pago.',
+          'Pagas en línea con Mercado Pago, o por transferencia coordinada con un asesor. Preparamos tu pedido cuando el pago se confirma.',
         ],
       },
       {
         title: 'Entregas',
         paragraphs: [
-          'Puedes recoger tu pedido en nuestra tienda de Juliaca. Si necesitas envío a otro destino, consúltanos antes de pagar; el costo y las condiciones te los informamos antes de confirmar.',
+          'Retiro gratis en nuestra tienda de Juliaca, con cita previa: coordina el día y la hora con un asesor. El envío a domicilio se coordina aparte: consúltanos el costo antes de pagar.',
         ],
       },
       {
@@ -58,7 +58,7 @@ export const infoPages: Record<string, Info> = {
       {
         title: 'Garantías, cambios y reclamos',
         paragraphs: [
-          'Cada producto tiene sus propias condiciones de garantía. Para reclamos o quejas puedes usar nuestro Libro de Reclamaciones.',
+          'La garantía depende de cada producto y de su fabricante. Un asesor te confirma el plazo y la cobertura antes de comprar. Para reclamos o quejas puedes usar nuestro Libro de Reclamaciones.',
         ],
       },
     ],

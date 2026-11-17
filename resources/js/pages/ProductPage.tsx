@@ -191,9 +191,8 @@ export function ProductPage() {
               <p className="product-detail-eyebrow">{data.category}</p>
               <h1>{data.name}</h1>
               <p className="product-detail-sub">
-                {[publicBrand(data), `Código ${publicProductCode(data)}`]
-                  .filter(Boolean)
-                  .join(' · ')}
+                {/* The code is listed once, in the table below. */}
+                {publicBrand(data)}
               </p>
               <a className="product-info-link" href="#product-information">
                 Ver descripción y características
@@ -247,16 +246,6 @@ export function ProductPage() {
                     ¿Necesitas otra medida? Cotízala con un asesor
                   </Link>
                 </fieldset>
-              )}
-              {specifications.length > 0 && (
-                <ul
-                  className="product-highlights"
-                  aria-label="Características publicadas destacadas"
-                >
-                  {specifications.slice(0, 3).map((line, index) => (
-                    <li key={index}>{line.text}</li>
-                  ))}
-                </ul>
               )}
               <div className="product-buy" ref={buyRef}>
                 {plan ? (
@@ -426,11 +415,9 @@ export function ProductPage() {
             <small>Precio por unidad</small>
             <strong>{money(Number(data.price))}</strong>
           </span>
-          <button type="button" className="flow-button is-soft" onClick={addToCart}>
-            <CartIcon /> Agregar
-          </button>
-          <button type="button" className="flow-button" onClick={buyNow}>
-            Comprar ahora
+          {/* One action only: the full choice (quantity, buy now) is above. */}
+          <button type="button" className="flow-button" onClick={addToCart}>
+            <CartIcon /> Agregar al carrito
           </button>
         </aside>
       )}
