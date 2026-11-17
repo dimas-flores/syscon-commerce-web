@@ -4,8 +4,6 @@ import { ShoppingBackLink } from '../components/shared/ShoppingBackLink';
 import { DeliveryPreview } from '../components/product/DeliveryPreview';
 import { useAccountPath } from '../hooks/useAccountPath';
 import { onlineGateway } from '../lib/sales';
-import { deliveryCost } from '../lib/delivery';
-import { money } from '../state';
 import { api } from '../services/api';
 import { ErrorBox, useData } from '../ui';
 
@@ -14,18 +12,6 @@ export function PurchaseInformation() {
   const accountPath = useAccountPath();
   const methods = useData(api.paymentMethods);
   const gateway = onlineGateway(methods.data?.gateways);
-  const delivery = useData(api.deliveryOptions);
-  const pickupCost = deliveryCost('PICKUP', delivery.data);
-  const shippingCost = deliveryCost('DELIVERY', delivery.data);
-  const price = (cost: number) => (cost === 0 ? 'gratis' : money(cost));
-  const deliverySummary = delivery.loading
-    ? 'Consultando opciones…'
-    : delivery.error
-      ? 'Consulta las opciones y tarifas'
-      : [
-          pickupCost !== null ? `Retiro ${price(pickupCost)}` : 'Retiro no disponible por ahora',
-          shippingCost !== null ? `Envío ${price(shippingCost)}` : 'Envío sujeto a coordinación',
-        ].join(' · ');
   return (
     <>
       <PageHero title="Información de compra" text="Abre el tema que necesitas consultar." />
@@ -38,14 +24,15 @@ export function PurchaseInformation() {
             <summary>
               <span>
                 <strong>Entrega</strong>
-                <small>{deliverySummary}</small>
+                <small>Dónde y cómo recibes tu pedido</small>
               </span>
               <span className="purchase-disclosure-icon" aria-hidden="true" />
             </summary>
             <div className="purchase-information-body">
               <DeliveryPreview showTitle={false} />
               <p>
-                Retiro gratis en nuestra tienda de Juliaca, con cita previa: coordina el día y la hora con un asesor. Acércate cuando tu pedido figure como «Listo para recoger».
+                Coordina el día y la hora con un asesor y acércate cuando tu pedido figure como
+                «Listo para recoger».
               </p>
             </div>
           </details>
@@ -84,8 +71,8 @@ export function PurchaseInformation() {
                     )}
                     {methods.data?.manual && (
                       <li>
-                        <strong>Pago con asesor:</strong> registra el pedido y sigue las
-                        indicaciones de pago. El personal verifica el abono antes de confirmarlo.
+                        <strong>Transferencia:</strong> registras el pedido y un asesor te da los
+                        datos de pago. Preparamos tu pedido cuando el pago se confirma.
                       </li>
                     )}
                   </ul>
@@ -131,8 +118,9 @@ export function PurchaseInformation() {
             </summary>
             <div className="purchase-information-body">
               <p>
-                La garantía depende de cada producto y de su fabricante. Un asesor te confirma el plazo y la cobertura antes de comprar. Para solicitar un cambio, devolución o asistencia, indica tu número de
-                pedido, el producto y lo ocurrido.
+                La garantía depende de cada producto y de su fabricante. Un asesor te confirma el
+                plazo y la cobertura antes de comprar. Para solicitar un cambio, devolución o
+                asistencia, indica tu número de pedido, el producto y lo ocurrido.
               </p>
 
               <Link className="link-button" to={accountPath('/contacto') + '#formulario'}>

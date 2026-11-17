@@ -108,7 +108,9 @@ export function Header() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
-            <button type="submit" aria-label="Buscar productos">Buscar</button>
+            <button type="submit" aria-label="Buscar productos">
+              Buscar
+            </button>
           </form>
           <div className="store-actions">
             <nav className="store-account" aria-label="Cuenta">
@@ -119,8 +121,8 @@ export function Header() {
                 </>
               ) : (
                 <>
-                  <Link to="/registro">Crea tu cuenta</Link>
-                  <Link to="/ingresar">Ingresa</Link>
+                  <Link to="/registro">Crear cuenta</Link>
+                  <Link to="/ingresar">Iniciar sesión</Link>
                   <Link to="/cuenta/pedidos">Mis pedidos</Link>
                 </>
               )}

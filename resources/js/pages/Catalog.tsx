@@ -170,18 +170,7 @@ export function Catalog() {
       </nav>
       <div className="catalog-head">
         <div>
-          <h1>
-            Productos{' '}
-            {(data || loading) && (
-              <span
-                className={`catalog-total${loading ? ' is-loading' : ''}`}
-                aria-hidden={loading}
-              >
-                {data ? count.format(facets.results.length) : '00'}{' '}
-                {facets.results.length === 1 ? 'producto' : 'productos'}
-              </span>
-            )}
-          </h1>
+          <h1>Productos</h1>
           <p>Precios con IGV incluido y retiro gratis en nuestra tienda de Juliaca.</p>
         </div>
       </div>
@@ -263,7 +252,7 @@ export function Catalog() {
                 <img src={filterIcon} alt="" /> Filtros
                 {chips.length > 0 && <span>{chips.length}</span>}
               </button>
-              <p aria-live="polite">
+              <p aria-live="polite" hidden={facets.results.length === 0}>
                 Mostrando{' '}
                 <strong>
                   {first} - {last}
@@ -356,8 +345,7 @@ export function Catalog() {
             {pages > 1 && (
               <nav className="catalog-pager" aria-label="Paginación">
                 <p>
-                  Página <strong>{page}</strong> de {pages} •{' '}
-                  <strong>{count.format(facets.results.length)}</strong> resultados encontrados
+                  Página <strong>{page}</strong> de {pages}
                 </p>
                 <div>
                   <button

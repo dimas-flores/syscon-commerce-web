@@ -35,7 +35,7 @@ export function Quote() {
         <PageSection>
           <Empty
             title="Aún no agregas productos"
-            text="Desde la ficha de cada producto puedes agregarlo a tu cotización con la cantidad que necesitas."
+            text="En el catálogo, abre un producto y pulsa «Agregar a cotización». También puedes cotizar todo tu carrito desde el carrito."
             action={
               <Link className="button button-primary" to="/catalogo">
                 Ir al catálogo

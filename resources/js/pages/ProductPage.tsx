@@ -28,7 +28,6 @@ import '../../css/quote.css';
 
 const perks = [
   { icon: <ReceiptIcon size={18} />, text: 'Boleta o factura electrónica con tu compra' },
-  { icon: <ShieldIcon size={18} />, text: 'Precio con IGV incluido' },
 ];
 
 /** What a Ficon internet plan includes, instead of the delivery details of a product. */
@@ -313,39 +312,36 @@ export function ProductPage() {
                 </ul>
               ) : (
                 <>
-                  {/* One main action (buy); volume quotes and questions are grouped as secondary. */}
-                  <details className="product-more">
-                    <summary>¿Compras por volumen o tienes una duda?</summary>
-                    <div className="product-quote">
-                      <button type="button" onClick={addToQuoteList}>
-                        <ReceiptIcon size={16} /> Agregar a cotización
-                      </button>
-                      <p role="status">
-                        {quoted ? (
-                          <>
-                            Agregado a tu cotización.{' '}
-                            <Link to="/cotizacion">
-                              Ver cotización ({quote.units}{' '}
-                              {quote.units === 1 ? 'unidad' : 'unidades'})
-                            </Link>
-                          </>
-                        ) : (
-                          '¿Compras por volumen? Agrégalo y pide precio por cantidad a un asesor.'
-                        )}
-                      </p>
-                    </div>
-                    <Link className="product-info-link product-consult" to={inquiryUrl}>
-                      <HeadsetIcon size={16} /> Consultar este producto
-                    </Link>
+                  {/* Buy is the main action; the volume quote is one visible secondary button. */}
+                  <div className="product-quote">
+                    <button type="button" onClick={addToQuoteList}>
+                      <ReceiptIcon size={16} /> Agregar a cotización
+                    </button>
+                    <p role="status">
+                      {quoted ? (
+                        <>
+                          Agregado.{' '}
+                          <Link to="/cotizacion">
+                            Ver mi cotización ({quote.units}{' '}
+                            {quote.units === 1 ? 'unidad' : 'unidades'})
+                          </Link>
+                        </>
+                      ) : (
+                        'Para compras por volumen: un asesor te da el precio por cantidad.'
+                      )}
+                    </p>
+                  </div>
+                  <p className="product-ask">
+                    ¿Tienes una duda?{' '}
                     <a
-                      className="product-info-link product-consult"
                       href={`${company.whatsappHref}?text=${encodeURIComponent(`Hola, quisiera consultar por ${data.name} (código ${publicProductCode(data)}).`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <HeadsetIcon size={16} /> Consultar por WhatsApp
-                    </a>
-                  </details>
+                      Pregunta por WhatsApp
+                    </a>{' '}
+                    o <Link to={inquiryUrl}>escríbenos</Link>.
+                  </p>
                   <DeliveryPreview />
                   <ul className="product-perks">
                     {perks.map(({ icon, text }) => (
@@ -365,9 +361,8 @@ export function ProductPage() {
         {description && <p className="product-description">{description}</p>}
         {specifications.length > 0 && (
           <section aria-label="Características técnicas">
-            <h3>Características técnicas</h3>
             <table className="product-specifications">
-              <caption className="visually-hidden">Características técnicas de {data.name}</caption>
+              <caption className="visually-hidden">{data.name}</caption>
               <tbody>
                 {specifications.map(({ label, value, text }, index) =>
                   label ? (
