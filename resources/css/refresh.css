@@ -1,0 +1,116 @@
+/*
+ * Refresh de diseño (revisión UX/UI): simplificar y unificar sobre la marca SYSCON.
+ * Paleta: azul #1A4488 · celeste de acción #00A8EE con texto oscuro · fondos blanco y #F8FAFC ·
+ * texto #111827 / #59616C · bordes #E2E8F0. Solo la tienda, no el backoffice. Se carga al final.
+ */
+
+/* ---------- Paleta ---------- */
+html body:not(:has(.bo-shell)) {
+  --c-navy: #1a4488;
+  --c-navy-dark: #12306b;
+  --c-sky: #00a8ee;
+  --c-ink: #111827;
+  --c-text: #59616c;
+  --c-bg: #f8fafc;
+  --c-bg-soft: #f8fafc;
+  --c-line: #e2e8f0;
+  --c-line-soft: #e2e8f0;
+  --syscon-text-primary: #111827;
+  --syscon-text-secondary: #59616c;
+  --syscon-border-default: #e2e8f0;
+  --x-action: #00a8ee;
+  --x-action-hover: #0093d3;
+  --x-action-ink: #0f1c33;
+  background: #fff;
+  color: #111827;
+}
+html body:not(:has(.bo-shell)) .store-main { background: #fff; }
+
+/* ---------- Tipografía: 16 px general, 14 px detalles, 28–32 px títulos de sección ---------- */
+html body:not(:has(.bo-shell)) .store-main { font-size: 16px; }
+html body:not(:has(.bo-shell)) .store-main :is(p, li) { font-size: 16px; }
+html body:not(:has(.bo-shell)) .store-main :is(small, .catalog-card-specs, .catalog-side label, .catalog-side a, .flow-note, .contact-channel-note, .breadcrumbs, .catalog-bar, .browser-select) { font-size: 14px; }
+html body:not(:has(.bo-shell)) #app :is(.home-product-rail-head h2, .business-security h2, .store-benefits h2, .about-center h2, .about-band h2, .contact-faq h2, .catalog-head h1, .home-ficon h2, #home-ficon, .page-hero h1) {
+  font-size: clamp(26px, 2.6vw, 32px);
+  line-height: 1.15;
+}
+
+/* ---------- Botones: misma altura, píldora, sin relieve ---------- */
+html body:not(:has(.bo-shell)) #app :is(.button, .button-primary, .button-secondary, .flow-button, .catalog-card-add, .catalog-card-actions a, .accent-action, a.is-primary, button.is-primary, .business-security-primary, .business-security-secondary, .ficon-banner-cta, .promo-banner-cta, .home-hero-primary, .home-hero-secondary, .contact-channels a:not(.contact-channel-alt), .about-cta-actions a, .about-hero a, .product-quote button, .home-catalog-cta a, .catalog-help a, .store-search button, .contact-submit button) {
+  min-height: 44px;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+/* Principal: celeste con texto oscuro. */
+html body:not(:has(.bo-shell)) #app :is(.button-primary, .flow-button:not(.is-soft), .catalog-card-add, a.is-primary, button.is-primary, .business-security-primary, .ficon-banner-cta, .promo-banner-cta, .home-hero-primary, .store-search button, .contact-submit button):is(*, *):not(:disabled) {
+  background: var(--x-action) !important;
+  border: 1px solid var(--x-action) !important;
+  color: var(--x-action-ink) !important;
+}
+html body:not(:has(.bo-shell)) #app :is(.button-primary, .flow-button:not(.is-soft), .catalog-card-add, a.is-primary, button.is-primary, .business-security-primary, .ficon-banner-cta, .promo-banner-cta, .home-hero-primary, .store-search button, .contact-submit button):is(*, *):not(:disabled):hover {
+  background: var(--x-action-hover) !important;
+  border-color: var(--x-action-hover) !important;
+}
+html body:not(:has(.bo-shell)) #app :is(.button-primary, .flow-button:not(.is-soft), .catalog-card-add, .home-hero-primary, .business-security-primary, .store-search button) :is(img, svg) { filter: brightness(0) saturate(100%); opacity: 0.85; }
+/* Secundario: blanco con borde azul. */
+html body:not(:has(.bo-shell)) #app :is(.button-secondary, .flow-button.is-soft, .catalog-card-actions a, .contact-channels a:not(.contact-channel-alt, .is-green), .about-cta-actions a:not(.is-primary), .about-hero a:not(.is-primary), .product-quote button, .home-catalog-cta a, .catalog-help a):is(*, *, *) {
+  background: #fff !important;
+  border: 1px solid var(--c-navy) !important;
+  color: var(--c-navy) !important;
+}
+html body:not(:has(.bo-shell)) #app :is(.button-secondary, .flow-button.is-soft, .catalog-card-actions a, .contact-channels a:not(.contact-channel-alt, .is-green), .about-cta-actions a:not(.is-primary), .about-hero a:not(.is-primary), .product-quote button, .home-catalog-cta a, .catalog-help a):is(*, *, *):hover {
+  background: #f8fafc !important;
+}
+html body:not(:has(.bo-shell)) #app .contact-channels a.is-green { background: #1a7f45 !important; border-color: #1a7f45 !important; color: #fff !important; }
+/* Sobre una foto oscura el secundario es blanco translúcido con borde blanco. */
+html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-secondary.home-hero-secondary {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  color: #fff !important;
+  text-decoration: none;
+}
+
+/* ---------- Portada: fija, un mensaje, dos acciones, una foto; sin degradado hacia las categorías ---------- */
+html body:not(:has(.bo-shell)) .home-carousel .home-hero-feature,
+html body:not(:has(.bo-shell)) .home-carousel :is(.home-carousel-arrow, .home-carousel-dots, .home-carousel-pause) { display: none !important; }
+html body:not(:has(.bo-shell)) .home .home-top .home-carousel .home-hero { padding-bottom: 72px; grid-template-columns: minmax(0, 1fr); }
+html body:not(:has(.bo-shell)) .home-carousel .home-hero::after { display: none; }
+html body:not(:has(.bo-shell)) .home-category-rail { margin: 24px 0 0; }
+
+/* ---------- Categorías: todas con foto, títulos en dos líneas reservadas ---------- */
+html body:not(:has(.bo-shell)) .home-category-rail strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.75em;
+  line-height: 1.375;
+}
+
+/* ---------- Superficies oscuras: solo para destacar (videovigilancia y pie) ---------- */
+html body:not(:has(.bo-shell)) .contact-hero {
+  background: #f8fafc !important;
+  border: 1px solid var(--c-line);
+  color: var(--c-ink);
+}
+html body:not(:has(.bo-shell)) .contact-hero :is(h1, p) { color: var(--c-ink) !important; }
+html body:not(:has(.bo-shell)) .contact-hero p { color: var(--c-text) !important; }
+html body:not(:has(.bo-shell)) .contact-hero h1 { color: var(--c-navy) !important; }
+
+/* ---------- Tarjetas: borde suave, sombra discreta solo al interactuar ---------- */
+html body:not(:has(.bo-shell)) .store-main :is(.catalog-card, .home-category-rail a, .contact-channels li, .about-business-lines li, .purchase-information-card) {
+  border: 1px solid var(--c-line) !important;
+  box-shadow: none !important;
+  transition: box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+}
+html body:not(:has(.bo-shell)) .store-main :is(.catalog-card, .home-category-rail a):hover {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 8px 24px rgba(15, 28, 51, 0.08) !important;
+  transform: none;
+}
+/* Fondo uniforme detrás de cada foto de producto. */
+html body:not(:has(.bo-shell)) .store-main .catalog-card-media { background: #f8fafc; }
