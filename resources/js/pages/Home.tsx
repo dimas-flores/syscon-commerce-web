@@ -46,11 +46,11 @@ export function Home() {
   const { data, loading, error, reload } = useData(api.products);
   const summary = useMemo(() => {
     if (!data) return data;
-    // One product per slide: two cameras (security and business slides) and one network device.
+    // One product per slide: a camera, then a network device.
     const heroProducts = [
       ...data
         .filter((product) => product.category === 'Cámaras IP' && product.stock > 0)
-        .slice(0, 2),
+        .slice(0, 1),
       data.find(
         (product) => /^(redes|routers)$/i.test(product.category ?? '') && product.stock > 0,
       ),
@@ -121,7 +121,7 @@ export function Home() {
               Ver todo el catálogo <ArrowRightIcon size={16} />
             </Link>
           </div>
-          <BusinessSecurity cameraCategory={summary.cameras[0]?.category ?? 'Cámaras IP'} />
+          <BusinessSecurity />
           {summary.rails.map((rail) => (
             <ProductRail
               key={rail.id}

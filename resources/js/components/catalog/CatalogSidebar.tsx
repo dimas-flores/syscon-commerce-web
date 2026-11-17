@@ -64,7 +64,6 @@ export function CatalogSidebar({
   results,
   open,
   onChange,
-  onClear,
   onClose,
 }: {
   filters: CatalogFilters;
@@ -74,7 +73,6 @@ export function CatalogSidebar({
   results: number;
   open: boolean;
   onChange: Change;
-  onClear: () => void;
   onClose: () => void;
 }) {
   const [brandQuery, setBrandQuery] = useState('');
@@ -104,9 +102,6 @@ export function CatalogSidebar({
           <h2>
             <img src={filterIcon} alt="" /> Filtros
           </h2>
-          <button type="button" onClick={onClear}>
-            Limpiar filtros
-          </button>
           <button
             type="button"
             className="side-close"
@@ -260,9 +255,11 @@ export function CatalogSidebar({
       </div>
       <div className="side-desk">
         <h2>¿Compras por volumen?</h2>
-        <span>Consulta disponibilidad y condiciones para las compras de tu empresa.</span>
-        <Link to={accountPath('/contacto')}>
-          Solicitar cotización <ArrowRightIcon size={14} />
+        <span>Precio por cantidad y factura para tu empresa.</span>
+        <Link
+          to={`${accountPath('/contacto')}?${new URLSearchParams({ proyecto: 'una compra por volumen' })}#formulario`}
+        >
+          Cotizar por volumen <ArrowRightIcon size={14} />
         </Link>
       </div>
       <div className="side-apply">

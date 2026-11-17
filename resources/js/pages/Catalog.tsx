@@ -192,13 +192,14 @@ export function Catalog() {
                 </button>
               ))}
               <button type="button" className="catalog-applied-clear" onClick={clear}>
-                Limpiar todos
+                Limpiar filtros
               </button>
             </>
           ) : null}
         </div>
       )}
-      {related.length > 0 && (
+      {/* Suggestions only answer a search; without one, the sidebar already lists the categories. */}
+      {filters.query && related.length > 0 && (
         <nav className="catalog-related" aria-label="Búsquedas relacionadas">
           <strong>
             {facets.results.length === 0 ? 'Prueba buscando:' : 'Búsquedas relacionadas:'}
@@ -237,7 +238,6 @@ export function Catalog() {
             results={facets.results.length}
             open={filtersOpen}
             onChange={update}
-            onClear={clear}
             onClose={() => setFiltersOpen(false)}
           />
           <section className="catalog-main" aria-label="Resultados">
@@ -325,18 +325,18 @@ export function Catalog() {
                   <SearchIcon size={22} />
                 </span>
                 <div>
-                  <h2>¿No encuentras el modelo o licenciamiento exacto?</h2>
-                  <p>
-                    Consulta con un asesor por productos bajo pedido especial, productos que no
-                    están en el catálogo y licenciamiento corporativo.
-                  </p>
+                  <h2>¿No encuentras el modelo que buscas?</h2>
+                  <p>Consulta modelos fuera del catálogo y licenciamiento corporativo.</p>
                 </div>
                 <div className="catalog-help-actions">
-                  <button type="button" onClick={clear}>
-                    Restablecer filtros
-                  </button>
-                  <Link to={accountPath('/contacto')}>
-                    <ChatIcon size={16} /> Consultar con un asesor
+                  <Link
+                    to={`${accountPath('/contacto')}?${new URLSearchParams(
+                      filters.query
+                        ? { busqueda: filters.query }
+                        : { proyecto: 'un producto o licencia que no está en el catálogo' },
+                    )}#formulario`}
+                  >
+                    <ChatIcon size={16} /> Consultar un producto no disponible
                   </Link>
                 </div>
               </div>

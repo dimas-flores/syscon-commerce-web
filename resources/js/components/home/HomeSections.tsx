@@ -9,6 +9,8 @@ import promoArrowIcon from '../../../images/home/arrow-right-dark.svg';
 import promoImage from '../../../images/home/promo-security.jpg';
 import heroCompanies from '../../../images/photos/hero-empresas.webp';
 import heroCompaniesSmall from '../../../images/photos/hero-empresas-800.webp';
+import heroNetwork from '../../../images/photos/hero-precios.webp';
+import heroNetworkSmall from '../../../images/photos/hero-precios-800.webp';
 import securityPhotoSmall from '../../../images/photos/videovigilancia-800.webp';
 import securityPhoto from '../../../images/photos/videovigilancia.webp';
 import { catalogParams, normalize, type CatalogGroup } from '../../lib/catalog';
@@ -52,6 +54,8 @@ const heroSlides: {
   offlineText?: string;
   /** The slide is about paying online: hidden when online payment is off. */
   onlinePaymentOnly?: boolean;
+  /** Shown only while the catalog has no products (the business block covers quotes otherwise). */
+  emptyOnly?: boolean;
   primary: HeroAction;
   secondary: HeroAction;
 }[] = [
@@ -60,7 +64,7 @@ const heroSlides: {
     photo: securityPhoto,
     photoSmall: securityPhotoSmall,
     title: 'Cámaras de seguridad y redes en Juliaca',
-    text: 'Compra equipos o pide asesoría para tu instalación. Retiro gratis en tienda con cita previa.',
+    text: 'Compra equipos o pide asesoría para tu instalación.',
     primary: {
       to: `/catalogo?${new URLSearchParams({ categoria: 'Cámaras IP' })}`,
       label: 'Ver cámaras y precios',
@@ -72,8 +76,22 @@ const heroSlides: {
       accent: true,
     },
   },
-  // Campañas de ejemplo: cambia el texto, la foto y el enlace por los de cada campaña real.
   {
+    tone: 'is-network',
+    photo: heroNetwork,
+    photoSmall: heroNetworkSmall,
+    title: 'Redes y WiFi para tu casa u oficina',
+    text: 'Routers, switches, puntos de acceso y cableado listos para comprar.',
+    primary: {
+      to: '/catalogo?categoria=Redes',
+      label: 'Ver equipos de red',
+      icon: heroBagIcon,
+    },
+    secondary: { to: '/catalogo', label: 'Ver todo el catálogo' },
+  },
+  // Only while the catalog is empty: quotes are the one thing the store can offer then.
+  {
+    emptyOnly: true,
     tone: 'is-business',
     photo: heroCompanies,
     photoSmall: heroCompaniesSmall,
@@ -139,7 +157,7 @@ export function HomeHero({
           ...slide,
           secondary: { to: '/contacto', label: 'Contacto' } as HeroAction,
         }))
-    : available;
+    : available.filter((slide) => !slide.emptyOnly);
   const [rawIndex, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -603,7 +621,7 @@ const securitySteps = [
 ];
 
 /** Corporate video surveillance: many cameras for companies such as transport fleets. */
-export function BusinessSecurity({ cameraCategory }: { cameraCategory: string }) {
+export function BusinessSecurity() {
   const quote = `/contacto?${new URLSearchParams({
     proyecto: 'un sistema de videovigilancia para mi empresa',
   })}#formulario`;
@@ -624,12 +642,6 @@ export function BusinessSecurity({ cameraCategory }: { cameraCategory: string })
           <div className="business-security-actions">
             <Link className="business-security-primary" to={quote}>
               Solicitar cotización <img src={promoArrowIcon} alt="" />
-            </Link>
-            <Link
-              className="business-security-secondary"
-              to={`/catalogo?${catalogParams.category}=${encodeURIComponent(cameraCategory)}`}
-            >
-              Ver cámaras
             </Link>
           </div>
         </div>
@@ -752,7 +764,8 @@ export function StoreBenefits() {
         </svg>
         <h2>{canShip ? 'Retiro en tienda y envío a domicilio' : 'Retiro en tienda'}</h2>
         <p>
-          Recoge tu pedido en nuestra tienda de {company.city.split(',')[0]}.{' '}
+          Recoge tu pedido gratis en nuestra tienda de {company.city.split(',')[0]}, con cita
+          previa: coordina el día y la hora con un asesor.{' '}
           {canShip
             ? 'El costo del envío lo ves antes de pagar.'
             : 'Para envíos a otros destinos, consúltanos.'}
@@ -769,8 +782,8 @@ export function StoreBenefits() {
 const trustItems = [
   {
     icon: <StoreIcon size={22} />,
-    title: 'Retiro gratis en Juliaca',
-    text: 'Con cita previa en la tienda',
+    title: 'Retiro gratis en tienda',
+    text: 'En Juliaca',
   },
   {
     icon: <ReceiptIcon size={22} />,
