@@ -6,7 +6,7 @@ import {
   rucStatusText,
   type BillingForm,
 } from '../../lib/billing';
-import { api } from '../../services/api';
+import { api, ApiError } from '../../services/api';
 
 const billingOptions = [
   ['03', 'Boleta de venta', 'Persona natural · DNI, carné de extranjería o pasaporte'],
@@ -44,11 +44,13 @@ export function BillingFields({
       onChange({ name: info.name ?? form.name, address: info.address ?? '' });
       setLookup({ busy: false, text: rucStatusText(info), warn: info.active === false });
     } catch (e) {
-      // The API reason (SUNAT down, not found) is secondary: what to do next comes first.
-      void e;
+      // Not found is about the number; anything else is the lookup being down.
       setLookup({
         busy: false,
-        text: 'No pudimos consultar el RUC. Ingresa manualmente la razón social.',
+        text:
+          e instanceof ApiError && e.status === 404
+            ? 'SUNAT no registra ese RUC. Revisa el número o ingresa la razón social.'
+            : 'No pudimos consultar el RUC. Ingresa manualmente la razón social.',
         warn: true,
       });
     }
