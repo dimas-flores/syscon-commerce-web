@@ -184,3 +184,6 @@ html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-se
   text-decoration: none;
 }
 html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-secondary:hover { background: rgba(255, 255, 255, 0.12) !important; }
+
+/* The footer keeps SYSCON's own dark blue (the user's choice), not Apple's parchment. */
+html body:not(:has(.bo-shell)) :is(.store-footer, .store-footer-bottom) { background: #0f1c33; }
