@@ -36,7 +36,7 @@ export function Footer() {
       <div className="container store-footer-grid">
         <div className="store-footer-about">
           <div className="store-footer-logo">
-            <Brand clear />
+            <Brand />
           </div>
           <p>Cámaras, redes, cómputo y licencias, con asesoría en Juliaca.</p>
           <Link className="store-footer-about-link" to="/nosotros">

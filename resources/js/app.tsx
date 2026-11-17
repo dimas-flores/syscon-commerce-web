@@ -10,6 +10,7 @@ import { AccountLayout } from './components/account/AccountLayout';
 import { SkipLink } from './components/layout/SkipLink';
 import { RouteMeta } from './components/layout/RouteMeta';
 import '../css/app.css';
+import '../css/apple.css';
 
 const Home = lazy(() => import('./pages/Home').then((module) => ({ default: module.Home })));
 const Catalog = lazy(() =>
