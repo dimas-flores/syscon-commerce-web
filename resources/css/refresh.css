@@ -28,7 +28,6 @@ html body:not(:has(.bo-shell)) .store-main { background: #fff; }
 
 /* ---------- Tipografía: 16 px general, 14 px detalles, 28–32 px títulos de sección ---------- */
 html body:not(:has(.bo-shell)) .store-main { font-size: 16px; }
-html body:not(:has(.bo-shell)) .store-main :is(p, li) { font-size: 16px; }
 html body:not(:has(.bo-shell)) .store-main :is(small, .catalog-card-specs, .catalog-side label, .catalog-side a, .flow-note, .contact-channel-note, .breadcrumbs, .catalog-bar, .browser-select) { font-size: 14px; }
 html body:not(:has(.bo-shell)) #app :is(.home-product-rail-head h2, .business-security h2, .store-benefits h2, .about-center h2, .about-band h2, .contact-faq h2, .catalog-head h1, .home-ficon h2, #home-ficon, .page-hero h1) {
   font-size: clamp(26px, 2.6vw, 32px);
@@ -77,7 +76,13 @@ html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-se
 /* ---------- Portada: fija, un mensaje, dos acciones, una foto; sin degradado hacia las categorías ---------- */
 html body:not(:has(.bo-shell)) .home-carousel .home-hero-feature,
 html body:not(:has(.bo-shell)) .home-carousel :is(.home-carousel-arrow, .home-carousel-dots, .home-carousel-pause) { display: none !important; }
-html body:not(:has(.bo-shell)) .home .home-top .home-carousel .home-hero { padding-bottom: 72px; grid-template-columns: minmax(0, 1fr); }
+html body:not(:has(.bo-shell)) .home .home-top .home-carousel .home-hero {
+  min-height: 440px;
+  padding-bottom: 72px;
+  grid-template-columns: minmax(0, 1fr);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
 html body:not(:has(.bo-shell)) .home-carousel .home-hero::after { display: none; }
 html body:not(:has(.bo-shell)) .home-category-rail { margin: 24px 0 0; }
 
@@ -95,6 +100,7 @@ html body:not(:has(.bo-shell)) .home-category-rail strong {
 html body:not(:has(.bo-shell)) .contact-hero {
   background: #f8fafc !important;
   border: 1px solid var(--c-line);
+  box-shadow: none !important;
   color: var(--c-ink);
 }
 html body:not(:has(.bo-shell)) .contact-hero :is(h1, p) { color: var(--c-ink) !important; }
