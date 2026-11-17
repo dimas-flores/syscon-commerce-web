@@ -117,3 +117,5 @@ html body:not(:has(.bo-shell)) .store-main :is(.catalog-card, .home-category-rai
 }
 /* Fondo uniforme detrás de cada foto de producto. */
 html body:not(:has(.bo-shell)) .store-main .catalog-card-media { background: #f8fafc; }
+/* Pause and dots sit at the bottom edge of the shorter hero, clear of the buttons. */
+html body:not(:has(.bo-shell)) .home .home-top .home-carousel :is(.home-carousel-pause, .home-carousel-dots) { bottom: 20px; }
