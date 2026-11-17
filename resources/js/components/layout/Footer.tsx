@@ -3,8 +3,6 @@ import { hasWhatsapp, sharesPhoneAndWhatsapp } from '../../lib/storefront';
 import { api } from '../../services/api';
 import { ShieldIcon } from '../icons';
 import { Link } from 'react-router-dom';
-import { accountHome, can, canUseBackoffice } from '../../lib/auth';
-import { useShop } from '../../state';
 import mailIcon from '../../../images/footer/mail.svg';
 import phoneIcon from '../../../images/footer/phone.svg';
 import whatsappIcon from '../../../images/footer/whatsapp.svg';
@@ -20,7 +18,6 @@ const legalLinks = [
 ];
 
 export function Footer() {
-  const { user } = useShop();
   const [mercadoPago, setMercadoPago] = useState(false);
   useEffect(() => {
     let active = true;
@@ -34,8 +31,6 @@ export function Footer() {
       active = false;
     };
   }, []);
-  const staff = canUseBackoffice(user);
-  const managesOrders = can(user, 'orders:manage');
   return (
     <footer className="store-footer">
       <div className="container store-footer-grid">
@@ -48,16 +43,11 @@ export function Footer() {
             Nosotros
           </Link>
         </div>
-        {/* Two short link columns: the shop and the customer's own orders and help. */}
-        <nav aria-label="Tienda">
-          <h2>Tienda</h2>
-          <Link to="/catalogo">Productos</Link>
-          <Link to="/categorias">Categorías</Link>
+        {/* Only what the header lacks: products, categories and the account are already up there. */}
+        <nav aria-label="Ayuda">
+          <h2>Ayuda</h2>
           <Link to="/informacion-de-compra">Pagos, entregas y garantía</Link>
-          <Link to={managesOrders ? '/admin/pedidos' : '/cuenta/pedidos'}>
-            {managesOrders ? 'Gestión de pedidos' : 'Mis pedidos'}
-          </Link>
-          {staff && <Link to={accountHome(user)}>Administración</Link>}
+          <Link to="/contacto#preguntas">Preguntas frecuentes</Link>
         </nav>
         <div className="store-footer-contact-column">
           <h2>
