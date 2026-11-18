@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 const accountPaths: Record<string, string> = {
   '/': '/cuenta',
   '/carrito': '/cuenta/carrito',
-  '/ofertas': '/catalogo?disponible=1&orden=precio-asc',
+  '/ofertas': '/catalogo',
   '/contacto': '/cuenta/soporte',
   '/nosotros': '/cuenta/nosotros',
 };

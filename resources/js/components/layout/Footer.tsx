@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import mailIcon from '../../../images/footer/mail.svg';
 import phoneIcon from '../../../images/footer/phone.svg';
 import whatsappIcon from '../../../images/footer/whatsapp.svg';
+import complaintsBookIcon from '../../../images/home/libro-reclamaciones.svg';
 import { Brand, company } from './Header';
 
 /** Street, block and lot from the store address, plus the city: short enough for one footer line. */
@@ -17,7 +18,6 @@ const legalLinks = [
   { to: '/trabaja-con-nosotros', label: 'Trabaja con nosotros' },
   { to: '/terminos-y-condiciones', label: 'Términos y condiciones' },
   { to: '/privacidad', label: 'Cómo cuidamos tu privacidad' },
-  { to: '/libro-de-reclamaciones', label: 'Libro de Reclamaciones' },
   { to: '/accesibilidad', label: 'Accesibilidad' },
 ];
 
@@ -113,6 +113,11 @@ export function Footer() {
                 Pago seguro con Mercado Pago
               </p>
             )}
+            {/* The official book sign, on every page as the consumer law asks; it replaces the
+                plain text link, so the footer does not say it twice. */}
+            <Link className="store-footer-complaints" to="/libro-de-reclamaciones">
+              <img src={complaintsBookIcon} alt="Libro de Reclamaciones" width={100} height={60} />
+            </Link>
           </div>
           <p>
             © {new Date().getFullYear()} {company.legalName} · RUC {company.ruc} · {company.city}.

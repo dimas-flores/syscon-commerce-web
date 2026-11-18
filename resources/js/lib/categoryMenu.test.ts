@@ -23,4 +23,11 @@ describe('category menu', () => {
       { name: 'Otras categorías', categories: ['Varios'] },
     ]);
   });
+
+  it('puts «Redes» and «Componentes» in their families, not in «Otras categorías»', () => {
+    expect(groupCategories(['Redes', 'Componentes', 'Cableado'])).toEqual([
+      { name: 'Redes y conectividad', categories: ['Cableado', 'Redes'] },
+      { name: 'Computación y componentes', categories: ['Componentes'] },
+    ]);
+  });
 });

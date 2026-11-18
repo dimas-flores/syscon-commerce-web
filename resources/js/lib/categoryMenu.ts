@@ -4,9 +4,9 @@ export type CategoryFamily = { name: string; categories: string[] };
 
 /** Families of the header menu; the catalog categories are free text, so they match by name. */
 const families: [string, RegExp][] = [
-  ['Redes y conectividad', /cable|accesorio|router|switch|access|rack|conect|red\b|fibra|internet/],
+  ['Redes y conectividad', /cable|accesorio|router|switch|access|rack|conect|red(es)?\b|fibra|internet/],
   ['Seguridad y videovigilancia', /camara|vigilan|segur|alarma/],
-  ['Computación y componentes', /comput|laptop|memoria|almacen|disco|ssd|periferic|monitor/],
+  ['Computación y componentes', /comput|component|laptop|memoria|almacen|disco|ssd|periferic|monitor/],
   ['Software y licencias', /software|licenc|antivirus|office|windows/],
   ['Energía', /energ|ups|estabiliz/],
 ];

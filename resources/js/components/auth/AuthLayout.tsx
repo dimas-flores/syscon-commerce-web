@@ -86,7 +86,7 @@ export function AuthFooter() {
       <div className="container auth-footer-row">
         <span>© {new Date().getFullYear()} Grupo Syscon S.A.C. Todos los derechos reservados.</span>
         <nav aria-label="Enlaces">
-          <Link to="/contacto">Ayuda y contacto</Link>
+          <Link to="/contacto">Contacto</Link>
           <Link to="/nosotros">Nosotros</Link>
           <Link to="/" className="auth-footer-back">
             <ArrowLeftIcon size={14} /> Volver a la tienda
