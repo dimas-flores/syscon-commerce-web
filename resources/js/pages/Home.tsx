@@ -92,6 +92,7 @@ export function Home() {
         <HomeHero
           products={summary?.heroProducts.length ? summary.heroProducts : summary?.featured}
           empty={data?.length === 0}
+          ficonFrom={ficonFrom}
         />
         {summary
           ? summary.categories.length > 0 && <CategoryCarousel categories={summary.categories} />

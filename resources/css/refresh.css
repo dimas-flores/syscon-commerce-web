@@ -288,36 +288,47 @@ html body:not(:has(.bo-shell)) #app .home .business-security-intro { align-items
 html body:not(:has(.bo-shell)) #app .home .business-security-photo img { max-height: 240px; width: 100%; object-fit: cover; }
 html body:not(:has(.bo-shell)) #app .home .business-security-steps { margin-block: 16px 20px; }
 
-/* ---------- Inicio, Ficon: beneficio y enlace a la izquierda; los planes publicados a la derecha ---------- */
+/* ---------- Ficon, empresa aliada: logo oficial, bloque del inicio con sus planes y diapositiva ---------- */
+html body:not(:has(.bo-shell)) .ficon-wordmark.is-logo { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 12px; background: #0f1c33; }
+html body:not(:has(.bo-shell)) .ficon-wordmark.is-logo img { display: block; width: auto; height: 32px; }
 html body:not(:has(.bo-shell)) #app .ficon-strip {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 32px;
-  margin: 48px 0 0; padding: 36px 40px; border-radius: 18px; background: var(--c-navy); color: #fff;
+  display: grid; gap: 24px; margin: 48px 0 0; padding: 32px 36px; border-radius: 18px; background: var(--c-navy); color: #fff;
 }
-html body:not(:has(.bo-shell)) #app .ficon-strip-copy { display: grid; justify-items: start; gap: 12px; min-width: 0; }
-html body:not(:has(.bo-shell)) #app .ficon-strip h2 { margin: 0; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; color: #fff; }
-html body:not(:has(.bo-shell)) #app .ficon-strip p { margin: 0; font-size: 16px; color: #dbeafe; }
+html body:not(:has(.bo-shell)) #app .ficon-strip-copy { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+html body:not(:has(.bo-shell)) #app .ficon-strip-tag { display: inline-block; margin-bottom: 6px; padding: 2px 10px; border-radius: 9999px; background: rgba(45, 188, 254, 0.18); color: #7dd3fc; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+html body:not(:has(.bo-shell)) #app .ficon-strip h2 { margin: 0 0 4px; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; color: #fff; }
+html body:not(:has(.bo-shell)) #app .ficon-strip p { margin: 0; font-size: 15px; color: #dbeafe; }
 html body:not(:has(.bo-shell)) #app .ficon-strip p strong { color: #fff; }
-html body:not(:has(.bo-shell)) #app .ficon-strip .ficon-banner-cta { margin-top: 4px; }
-html body:not(:has(.bo-shell)) #app .ficon-strip-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+html body:not(:has(.bo-shell)) #app .ficon-strip-plans { display: grid; grid-template-columns: repeat(var(--plans, 5), minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 html body:not(:has(.bo-shell)) #app .ficon-strip-plans a {
-  display: grid; gap: 6px; height: 100%; padding: 18px 16px; border-radius: 14px; text-decoration: none;
+  display: grid; align-content: start; gap: 4px; height: 100%; padding: 16px; border-radius: 14px; text-decoration: none;
   background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff;
   transition: background-color 160ms ease-out, border-color 160ms ease-out;
 }
 html body:not(:has(.bo-shell)) #app .ficon-strip-plans a:is(:hover, :focus-visible) { background: rgba(255, 255, 255, 0.14); border-color: #2dbcfe; }
+html body:not(:has(.bo-shell)) #app .ficon-strip-plans strong { font-size: 17px; color: #fff; }
 html body:not(:has(.bo-shell)) #app .ficon-strip-plans small { font-size: 13px; color: #bfdbfe; }
-html body:not(:has(.bo-shell)) #app .ficon-strip-plans strong { font-size: 24px; line-height: 1.1; color: #fff; }
-html body:not(:has(.bo-shell)) #app .ficon-strip-plans span { font-size: 16px; font-weight: 700; color: #7dd3fc; }
+html body:not(:has(.bo-shell)) #app .ficon-strip-plans span { margin-top: 6px; font-size: 20px; font-weight: 700; color: #7dd3fc; }
 html body:not(:has(.bo-shell)) #app .ficon-strip-plans em { font-style: normal; font-weight: 400; font-size: 13px; color: #bfdbfe; }
-@media (max-width: 900px) {
-  html body:not(:has(.bo-shell)) #app .ficon-strip { grid-template-columns: minmax(0, 1fr); padding: 26px 20px; gap: 20px; }
+@media (max-width: 1000px) {
+  html body:not(:has(.bo-shell)) #app .ficon-strip-copy { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; }
+  html body:not(:has(.bo-shell)) #app .ficon-strip-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  html body:not(:has(.bo-shell)) #app .ficon-strip { padding: 24px 20px; }
+  html body:not(:has(.bo-shell)) #app .ficon-strip .ficon-banner-cta { width: 100%; justify-content: center; }
 }
 @media (max-width: 480px) {
   html body:not(:has(.bo-shell)) #app .ficon-strip-plans { grid-template-columns: minmax(0, 1fr); }
-  html body:not(:has(.bo-shell)) #app .ficon-strip-plans a { grid-template-columns: 1fr auto; align-items: baseline; }
-  html body:not(:has(.bo-shell)) #app .ficon-strip-plans small { grid-column: 1 / -1; }
+  html body:not(:has(.bo-shell)) #app .ficon-strip-plans a { grid-template-columns: 1fr auto; align-items: center; }
+  html body:not(:has(.bo-shell)) #app .ficon-strip-plans span { grid-row: 1 / span 2; grid-column: 2; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html body:not(:has(.bo-shell)) #app .ficon-strip-plans a { transition: none; } }
+/* Diapositiva de Ficon: la tarjeta lateral es la empresa aliada */
+html body:not(:has(.bo-shell)) #app .home-hero-partner .home-hero-partner-logo { display: grid; place-items: center; min-height: 120px; border-radius: 12px; background: #0f1c33; }
+html body:not(:has(.bo-shell)) #app .home-hero-partner .home-hero-partner-logo img { width: 70%; height: auto; }
+html body:not(:has(.bo-shell)) #app .home-hero-partner-tag { color: var(--c-sky-text); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+html body:not(:has(.bo-shell)) #app .home-hero-partner b small { font-size: 14px; font-weight: 400; color: var(--c-text); }
 
 /* ---------- Ficon: tres planes en tres columnas y tabla de qué cambia entre ellos ---------- */
 html body:not(:has(.bo-shell)) #app .ficon-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }

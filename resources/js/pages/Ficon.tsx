@@ -10,11 +10,19 @@ import '../../css/storefront.css';
 
 const FICON_BRAND = 'Ficon';
 
+/** What Ficon itself publishes on ficon.pe; nothing here is SYSCON's own promise. */
 const perks = [
-  { title: 'Fibra hasta tu casa', text: 'Conexión estable aunque todos usen internet a la vez.' },
-  { title: 'Router Wi-Fi incluido', text: 'Se entrega en comodato con la instalación.' },
-  { title: 'Plan para empresas', text: '1 Gbps simétrico con IP pública y soporte 24/7.' },
+  {
+    title: '100% fibra óptica',
+    text: 'Red de fibra con velocidades simétricas y conexión estable.',
+  },
+  { title: 'Instalación gratuita', text: 'Incluida en todos los planes.' },
+  {
+    title: 'Soporte 24/7',
+    text: 'En todos los planes; el Plan Empresarial suma soporte técnico especializado.',
+  },
 ];
+const FICON_SITE = 'https://ficon.pe/#plans';
 
 const coverageUrl = `/contacto?${new URLSearchParams({
   proyecto: 'internet de fibra óptica Ficon',
@@ -33,7 +41,12 @@ function PlanComparison({ plans }: { plans: Product[] }) {
           .map((entry) => [entry.label!.toLocaleLowerCase('es'), entry] as const),
       ),
   );
-  const labels = [...new Set(specs.flatMap((entries) => [...entries.keys()]))];
+  // Only what changes between plans; what every plan shares is said once under the table.
+  const value = (entries: (typeof specs)[number], key: string) =>
+    entries.get(key)?.value ?? 'No publicado';
+  const labels = [...new Set(specs.flatMap((entries) => [...entries.keys()]))].filter(
+    (key) => new Set(specs.map((entries) => value(entries, key))).size > 1,
+  );
   return (
     <div className="ficon-compare">
       <table>
@@ -63,12 +76,20 @@ function PlanComparison({ plans }: { plans: Product[] }) {
             <tr key={key}>
               <th scope="row">{specs.find((entries) => entries.has(key))!.get(key)!.label}</th>
               {specs.map((entries, index) => (
-                <td key={plans[index].id}>{entries.get(key)?.value ?? 'No publicado'}</td>
+                <td key={plans[index].id}>{value(entries, key)}</td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
+      <p className="flow-note">
+        Todos los planes incluyen fibra óptica, instalación gratuita y soporte 24/7. Datos
+        publicados por Ficon en{' '}
+        <a href={FICON_SITE} target="_blank" rel="noreferrer">
+          ficon.pe
+        </a>
+        ; Ficon no publica la velocidad de cada plan: consúltala con nosotros.
+      </p>
     </div>
   );
 }
@@ -84,7 +105,7 @@ export function Ficon() {
     <>
       <PageHero
         title="Internet de fibra óptica con Ficon"
-        text="Elige el plan para tu casa o tu empresa. Te ayudamos a contratarlo junto con tus equipos de red y cámaras."
+        text="Ficon es nuestra empresa aliada. Elige tu plan y te ayudamos a contratarlo junto con tus equipos de red y cámaras."
       >
         <div className="ficon-hero-brand">
           <FiconWordmark />

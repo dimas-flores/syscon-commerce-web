@@ -10,6 +10,9 @@ import promoImage from '../../../images/home/promo-security.jpg';
 import heroCompanies from '../../../images/photos/hero-empresas.webp';
 import heroCompaniesSmall from '../../../images/photos/hero-empresas-800.webp';
 import heroNetwork from '../../../images/photos/hero-precios.webp';
+import heroFicon from '../../../images/photos/hero-ficon.webp';
+import heroFiconSmall from '../../../images/photos/hero-ficon-800.webp';
+import ficonLogo from '../../../images/brands/ficon-logo.png';
 import heroNetworkSmall from '../../../images/photos/hero-precios-800.webp';
 import securityPhotoSmall from '../../../images/photos/videovigilancia-800.webp';
 import securityPhoto from '../../../images/photos/videovigilancia.webp';
@@ -57,6 +60,8 @@ const heroSlides: {
   onlinePaymentOnly?: boolean;
   /** Shown only while the catalog has no products (the business block covers quotes otherwise). */
   emptyOnly?: boolean;
+  /** Partner slide: shown only while Ficon plans are published; its side card is the partner. */
+  ficon?: boolean;
   primary: HeroAction;
   secondary: HeroAction;
 }[] = [
@@ -90,6 +95,20 @@ const heroSlides: {
       icon: heroBagIcon,
     },
     secondary: { to: '/catalogo', label: 'Ver todo el catálogo' },
+  },
+  // Ficon, the partner company: its fibre plans as published on ficon.pe.
+  {
+    ficon: true,
+    tone: 'is-ficon',
+    photo: heroFicon,
+    photoSmall: heroFiconSmall,
+    title: 'Internet de fibra óptica con Ficon, nuestra empresa aliada',
+    text: 'Planes para tu casa y tu empresa, con instalación gratuita y soporte 24/7.',
+    primary: { to: '/ficon', label: 'Ver planes de Ficon' },
+    secondary: {
+      to: `/contacto?${new URLSearchParams({ proyecto: 'internet de fibra óptica con Ficon' })}#formulario`,
+      label: 'Consultar cobertura',
+    },
   },
   // Only while the catalog is empty: quotes are the one thing the store can offer then.
   {
@@ -140,10 +159,13 @@ const HERO_INTERVAL = 6000;
 export function HomeHero({
   products = [],
   empty = false,
+  ficonFrom,
 }: {
   products?: Product[];
   /** The catalog has no products yet: only promise what exists (quotes and contact). */
   empty?: boolean;
+  /** Lowest published Ficon plan price; without it the partner slide is left out. */
+  ficonFrom?: number | null;
 }) {
   const payment = useOnlinePayment();
   const offline = payment !== undefined && !payment.online;
@@ -159,7 +181,7 @@ export function HomeHero({
           ...slide,
           secondary: { to: '/contacto', label: 'Contacto' } as HeroAction,
         }))
-    : available.filter((slide) => !slide.emptyOnly);
+    : available.filter((slide) => !slide.emptyOnly && (!slide.ficon || ficonFrom != null));
   const [rawIndex, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -237,7 +259,22 @@ export function HomeHero({
                 </div>
               </div>
               <div className="home-hero-feature">
-                {product ? (
+                {slide.ficon ? (
+                  // Partner card: the official logo and the lowest monthly price from the catalog.
+                  <Link className="home-hero-product home-hero-partner" to="/ficon">
+                    <span className="home-hero-partner-logo">
+                      <img src={ficonLogo} alt="Ficon" width={190} height={55} />
+                    </span>
+                    <span className="home-feature-details">
+                      <span className="home-hero-partner-tag">Empresa aliada</span>
+                      <strong>Planes desde</strong>
+                      <b>
+                        {money(Number(ficonFrom))} <small>/mes</small>
+                      </b>
+                      <span>Ver planes</span>
+                    </span>
+                  </Link>
+                ) : product ? (
                   <Link className="home-hero-product" to={`/producto/${product.id}`}>
                     <span className="home-feature-media">
                       <ProductImage product={product} loading="eager" />
