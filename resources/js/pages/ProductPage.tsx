@@ -253,16 +253,22 @@ export function ProductPage() {
                   </Link>
                 ) : remaining > 0 ? (
                   <>
-                    <QuantityStepper
-                      label={
-                        currentMeters
-                          ? `Cantidad (cada una de ${currentMeters.toLocaleString('es-PE')} m)`
-                          : 'Cantidad'
-                      }
-                      value={units}
-                      max={remaining}
-                      onChange={setQuantity}
-                    />
+                    {/* Order: quantity, then "Comprar ahora" and "Agregar al carrito" below it. */}
+                    <div className="product-qty">
+                      <span className="product-qty-label" aria-hidden="true">
+                        Cantidad
+                      </span>
+                      <QuantityStepper
+                        label={
+                          currentMeters
+                            ? `Cantidad (cada una de ${currentMeters.toLocaleString('es-PE')} m)`
+                            : 'Cantidad'
+                        }
+                        value={units}
+                        max={remaining}
+                        onChange={setQuantity}
+                      />
+                    </div>
                     {currentMeters && (
                       <p className="product-length-unit">
                         Cada unidad es una presentación de {metersLabel(currentMeters)}.
@@ -313,24 +319,25 @@ export function ProductPage() {
               ) : (
                 <>
                   {/* Buy is the main action; the volume quote is one visible secondary button. */}
-                  <div className="product-quote">
-                    <button type="button" onClick={addToQuoteList}>
-                      <ReceiptIcon size={16} /> Agregar a cotización
-                    </button>
-                    <p role="status">
-                      {quoted ? (
-                        <>
-                          Agregado.{' '}
-                          <Link to="/cotizacion">
-                            Ver mi cotización ({quote.units}{' '}
-                            {quote.units === 1 ? 'unidad' : 'unidades'})
-                          </Link>
-                        </>
-                      ) : (
-                        'Para compras por volumen: un asesor te da el precio por cantidad.'
-                      )}
-                    </p>
-                  </div>
+                  {/* Volume quote: a quiet text action under the purchase, not a third big button. */}
+                  <p className="product-quote" role="status">
+                    {quoted ? (
+                      <>
+                        <ReceiptIcon size={16} /> Agregado a tu cotización.{' '}
+                        <Link to="/cotizacion">
+                          Ver mi cotización ({quote.units}{' '}
+                          {quote.units === 1 ? 'unidad' : 'unidades'})
+                        </Link>
+                      </>
+                    ) : (
+                      <>
+                        <ReceiptIcon size={16} /> ¿Compras por volumen?{' '}
+                        <button type="button" className="link-button" onClick={addToQuoteList}>
+                          Agregar a cotización
+                        </button>
+                      </>
+                    )}
+                  </p>
                   <p className="product-ask">
                     ¿Tienes una duda?{' '}
                     <a
