@@ -172,7 +172,7 @@ html body:not(:has(.bo-shell)) #app .product-buy { flex-direction: column; align
 html body:not(:has(.bo-shell)) #app .product-qty { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 html body:not(:has(.bo-shell)) #app .product-qty-label { font-size: 15px; font-weight: 600; color: var(--c-ink); }
 html body:not(:has(.bo-shell)) #app .product-buy-actions { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; }
-html body:not(:has(.bo-shell)) #app .product-buy-actions .flow-button { width: 100%; }
+html body:not(:has(.bo-shell)) #app .product-buy-actions .flow-button { flex: none; width: 100%; }
 html body:not(:has(.bo-shell)) #app p.product-quote {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
   margin: 4px 0 0; padding: 0; border: 0; background: none; font-size: 14px; color: var(--c-text);
@@ -197,3 +197,4 @@ html body:not(:has(.bo-shell)) #app .add-dialog-actions .is-text {
   background: none !important; border: 0 !important; box-shadow: none !important;
   color: var(--c-sky-text) !important; text-decoration: underline; text-underline-offset: 3px; font-weight: 600;
 }
+html body:not(:has(.bo-shell)) #app p.product-quote .link-button { padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; }
