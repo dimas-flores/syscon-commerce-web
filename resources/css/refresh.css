@@ -157,3 +157,9 @@ html body:not(:has(.bo-shell)) .home-brands-marquee:is(:hover, :focus-within) .h
   html body:not(:has(.bo-shell)) .home-brands-track ul { flex-wrap: wrap; gap: 8px 0; }
   html body:not(:has(.bo-shell)) .home-brands-track ul[aria-hidden] { display: none; }
 }
+
+/* Menú blanco: al pasar el mouse la letra sigue azul (una regla antigua de la barra azul la ponía blanca). */
+html body:not(:has(.bo-shell)) #app .store-header :is(.store-nav > a, .category-menu-toggle):is(:hover, :focus-visible) {
+  color: var(--c-navy);
+  background: var(--c-sky-soft);
+}
