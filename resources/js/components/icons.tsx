@@ -194,6 +194,12 @@ export const StoreIcon = ({ size }: { size?: number }) => (
     <path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10h18M9 20v-6h6v6" />
   </Icon>
 );
+export const MapPinIcon = ({ size }: { size?: number }) => (
+  <Icon size={size}>
+    <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+    <circle cx="12" cy="9.5" r="2.5" />
+  </Icon>
+);
 export const LogoutIcon = ({ size }: { size?: number }) => (
   <Icon size={size}>
     <path d="M15 4h4v16h-4M10 16l-4-4 4-4M6 12h10" />
