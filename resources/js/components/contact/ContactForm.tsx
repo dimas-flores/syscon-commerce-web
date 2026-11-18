@@ -19,11 +19,18 @@ const subjects = [
 
 /** Corporate quote message with the details the sales team needs for that kind of project. */
 function projectMessage(project: string) {
+  // Three different requests: a home or shop installation, a company project, a volume purchase.
   const fields = /fibra|internet/i.test(project)
     ? ['Dirección o distrito:', 'Es para hogar o empresa:', 'Velocidad de interés:']
-    : /videovigilancia|camara|cámara/i.test(project)
-      ? ['Rubro de la empresa:', 'Cantidad aproximada de cámaras:', 'Locales o vehículos a cubrir:']
-      : ['Empresa y RUC:', 'Productos y cantidades:', 'Fecha en que lo necesitas:'];
+    : /instalaci/i.test(project)
+      ? ['Distrito o dirección:', 'Cantidad aproximada de cámaras:', 'Interior, exterior o ambos:']
+      : /videovigilancia|camara|cámara/i.test(project)
+        ? [
+            'Rubro de la empresa:',
+            'Cantidad aproximada de cámaras:',
+            'Locales o vehículos a cubrir:',
+          ]
+        : ['Empresa y RUC:', 'Productos y cantidades:', 'Fecha en que lo necesitas:'];
   return [`Quisiera una cotización de ${project.slice(0, 200)}.`, ...fields].join('\n');
 }
 

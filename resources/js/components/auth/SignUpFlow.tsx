@@ -323,17 +323,19 @@ export function SignUpFlow({
               </Link>
               .
             </p>
-            <button className="auth-submit" disabled={busy}>
-              {busy ? 'Creando cuenta…' : 'Continuar'}
-            </button>
-            <p className="signup-switch">
-              ¿Ya tienes cuenta?{' '}
-              <Link to="/ingresar" state={location.state}>
-                Inicia sesión
-              </Link>
-            </p>
           </>
         )}
+        {/* Visible from the first view, like "Continuar" in sign-in: with only the e-mail it
+            unfolds the rest of the form; once unfolded it creates the account. */}
+        <button className="auth-submit" disabled={busy}>
+          {busy ? 'Creando cuenta…' : 'Continuar'}
+        </button>
+        <p className="signup-switch">
+          ¿Ya tienes cuenta?{' '}
+          <Link to="/ingresar" state={location.state}>
+            Inicia sesión
+          </Link>
+        </p>
       </form>
     </SignUpShell>
   );

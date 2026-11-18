@@ -155,7 +155,10 @@ export function Catalog() {
     window.scrollTo({ top: 0 });
   };
   const chips = appliedFilters(filters);
-  const related = useMemo(() => relatedSearches(data ?? [], filters.query), [data, filters.query]);
+  const related = useMemo(
+    () => relatedSearches(data ?? [], filters.query, 4),
+    [data, filters.query],
+  );
 
   return (
     <div className="container catalog-page">
@@ -199,11 +202,10 @@ export function Catalog() {
         </div>
       )}
       {/* Suggestions only answer a search; without one, the sidebar already lists the categories. */}
-      {filters.query && related.length > 0 && (
+      {/* With no results the empty message goes first and carries these suggestions itself. */}
+      {filters.query && related.length > 0 && facets.results.length > 0 && (
         <nav className="catalog-related" aria-label="Búsquedas relacionadas">
-          <strong>
-            {facets.results.length === 0 ? 'Prueba buscando:' : 'Búsquedas relacionadas:'}
-          </strong>
+          <strong>Búsquedas relacionadas:</strong>
           <ul>
             {related.map((term) => (
               <li key={term}>
@@ -303,18 +305,34 @@ export function Catalog() {
                     ? `No encontramos «${filters.query}»`
                     : 'Ningún producto con estos filtros'
                 }
-                text="Prueba con otra palabra, o pídeselo a un asesor y lo buscamos por ti."
+                text="Revisa cómo está escrito o prueba con otra palabra."
                 action={
-                  <Link
-                    className="flow-button"
-                    to={`/contacto?${new URLSearchParams(
-                      filters.query
-                        ? { busqueda: filters.query }
-                        : { proyecto: 'un producto que no encuentro' },
-                    )}#formulario`}
-                  >
-                    <ChatIcon size={16} /> Hablar con un asesor para buscar este producto
-                  </Link>
+                  <div className="catalog-empty-actions">
+                    <button type="button" className="flow-button" onClick={clear}>
+                      {filters.query ? 'Borrar la búsqueda' : 'Limpiar filtros'}
+                    </button>
+                    {filters.query && related.length > 0 && (
+                      <p className="catalog-empty-try">
+                        Prueba con:{' '}
+                        {related.map((term, index) => (
+                          <span key={term}>
+                            {index > 0 && ' · '}
+                            <Link to={`/catalogo${catalogSearchQuery('', term)}`}>{term}</Link>
+                          </span>
+                        ))}
+                      </p>
+                    )}
+                    <Link
+                      className="catalog-empty-adviser"
+                      to={`/contacto?${new URLSearchParams(
+                        filters.query
+                          ? { busqueda: filters.query }
+                          : { proyecto: 'un producto que no encuentro' },
+                      )}#formulario`}
+                    >
+                      <ChatIcon size={16} /> O pídeselo a un asesor
+                    </Link>
+                  </div>
                 }
               />
             )}

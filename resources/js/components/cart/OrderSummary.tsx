@@ -59,7 +59,8 @@ export function OrderSummary({
           },
           { label: 'Entrega', value: shippingLabel },
           {
-            label: shipping === undefined ? 'Total' : totalLabel,
+            // In the cart no delivery is chosen yet: the total says which one it assumes.
+            label: shipping === undefined ? 'Total con retiro en tienda' : totalLabel,
             value: shipping === null ? 'Por confirmar' : money(total),
             tone: 'total',
           },

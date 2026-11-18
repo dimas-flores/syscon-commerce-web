@@ -71,8 +71,9 @@ const heroSlides: {
       label: 'Ver cámaras y precios',
       icon: heroBagIcon,
     },
+    // The slide is about cameras for a home or shop: the form opens as an installation request.
     secondary: {
-      to: `/contacto?${new URLSearchParams({ proyecto: 'una compra corporativa por volumen' })}#formulario`,
+      to: `/contacto?${new URLSearchParams({ proyecto: 'la instalación de cámaras en mi casa o negocio' })}#formulario`,
       label: 'Solicitar cotización',
       accent: true,
     },
