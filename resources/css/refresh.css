@@ -272,7 +272,8 @@ html body:not(:has(.bo-shell)) #app .catalog-empty-adviser { display: inline-fle
 
 /* ---------- Categorías: cabecera compacta (antes ~104 px hasta las tarjetas) ---------- */
 html body:not(:has(.bo-shell)) #app .categories-hero .container { padding: 24px 0 8px; }
-html body:not(:has(.bo-shell)) #app .categories-hero + .categories-band { padding-top: 24px; }
+html body:not(:has(.bo-shell)) #app .categories-hero + .categories-band { padding-top: 32px; }
+html body:not(:has(.bo-shell)) #app .categories-hero + .categories-band > .container { padding-top: 0; }
 
 /* ---------- Nosotros: «A quién atendemos» (los cuatro rubros que antes cerraban el bloque de cámaras) ---------- */
 html body:not(:has(.bo-shell)) #app .about-sectors .business-security-sectors { margin-top: 24px; }
