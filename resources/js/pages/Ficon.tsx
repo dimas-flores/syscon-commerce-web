@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { FiconWordmark } from '../components/home/FiconBanner';
 import { PageHero, PageSection } from '../components/layout/PageHero';
-import { catalogParams } from '../lib/catalog';
+import { catalogParams, productSpecifications } from '../lib/catalog';
+import { money } from '../state';
+import type { Product } from '../types';
 import { api } from '../services/api';
 import { ProductCard, useData, Loading, ErrorBox, Empty } from '../ui';
 import '../../css/storefront.css';
@@ -17,6 +19,59 @@ const perks = [
 const coverageUrl = `/contacto?${new URLSearchParams({
   proyecto: 'internet de fibra óptica Ficon',
 })}#formulario`;
+
+/**
+ * What changes from one plan to the next, with the data published in the catalog only: a missing
+ * value says «No publicado» instead of being guessed.
+ */
+function PlanComparison({ plans }: { plans: Product[] }) {
+  const specs = plans.map(
+    (plan) =>
+      new Map(
+        productSpecifications(plan.specifications)
+          .filter((entry) => entry.label)
+          .map((entry) => [entry.label!.toLocaleLowerCase('es'), entry] as const),
+      ),
+  );
+  const labels = [...new Set(specs.flatMap((entries) => [...entries.keys()]))];
+  return (
+    <div className="ficon-compare">
+      <table>
+        <caption>Qué cambia entre los planes</caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span className="visually-hidden">Característica</span>
+            </th>
+            {plans.map((plan) => (
+              <th key={plan.id} scope="col">
+                <Link to={`/producto/${plan.id}`}>{plan.name}</Link>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Precio al mes</th>
+            {plans.map((plan) => (
+              <td key={plan.id}>
+                <strong>{money(Number(plan.price))}</strong>
+              </td>
+            ))}
+          </tr>
+          {labels.map((key) => (
+            <tr key={key}>
+              <th scope="row">{specs.find((entries) => entries.has(key))!.get(key)!.label}</th>
+              {specs.map((entries, index) => (
+                <td key={plans[index].id}>{entries.get(key)?.value ?? 'No publicado'}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 /** Special page of Ficon, the partner company: its fibre optic internet plans. */
 export function Ficon() {
@@ -57,6 +112,7 @@ export function Ficon() {
             }
           />
         )}
+        {plans.length > 1 && <PlanComparison plans={plans} />}
         {plans.length > 0 && (
           <p className="flow-note">
             Precios mensuales. El servicio lo brinda Ficon; la cobertura y la fecha de instalación

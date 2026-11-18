@@ -7,9 +7,10 @@ import searchIcon from '../../../images/header/search.svg';
 import { cartTotal } from '../../lib/cart';
 import { catalogSearchQuery } from '../../lib/catalog';
 import { canUseBackoffice, initials } from '../../lib/auth';
-import { AccountMenu, fullName } from './AccountMenu';
+import { AccountMenu, fullName, GuestAccountMenu } from './AccountMenu';
 import { money, useShop } from '../../state';
-import { CloseIcon, MenuIcon } from '../icons';
+import { CloseIcon, MenuIcon, ReceiptIcon } from '../icons';
+import { useQuote } from '../../lib/quote';
 import { CategoryMenu } from './CategoryMenu';
 import { storefront } from '../../lib/storefront';
 
@@ -56,6 +57,7 @@ export function Header() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const quote = useQuote();
   const staff = canUseBackoffice(user);
 
   useEffect(() => {
@@ -120,13 +122,21 @@ export function Header() {
                   <Link to="/cuenta/pedidos">Mis pedidos</Link>
                 </>
               ) : (
-                <>
-                  <Link to="/registro">Crear cuenta</Link>
-                  <Link to="/ingresar">Iniciar sesión</Link>
-                  <Link to="/cuenta/pedidos">Mis pedidos</Link>
-                </>
+                <GuestAccountMenu />
               )}
             </nav>
+            {/* Always reachable while the quote list has products, next to the cart. */}
+            {quote.units > 0 && (
+              <Link
+                to="/cotizacion"
+                className="store-quote"
+                aria-label={`Cotización con ${quote.units} ${quote.units === 1 ? 'unidad' : 'unidades'}`}
+              >
+                <ReceiptIcon size={20} />
+                <span className="store-quote-label">Cotización</span>
+                <span className="store-badge">{quote.units}</span>
+              </Link>
+            )}
             <Link
               to="/carrito"
               className="store-cart"

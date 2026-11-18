@@ -102,6 +102,20 @@ function ComplaintIntro({ onStart }: { onStart: () => void }) {
       <h2 id="complaint-intro-title" className="visually-hidden">
         Antes de registrar una queja o un reclamo
       </h2>
+      {/* The action first; what a claim is and the other help channels come after it. */}
+      <div className="complaint-start">
+        <p>
+          Registra tu queja o reclamo en línea. Al terminar verás el código de tu hoja y te
+          responderemos en un plazo máximo de <strong>15 días hábiles</strong>.
+        </p>
+        <div className="complaints-actions">
+          <button type="button" className="button button-primary" onClick={onStart}>
+            Registrar una queja o un reclamo
+          </button>
+        </div>
+      </div>
+
+      <h3>¿Prefieres que te ayudemos primero?</h3>
       <p>
         En nuestra página de <Link to="/contacto">Contacto</Link>,{' '}
         <strong>
@@ -130,11 +144,6 @@ function ComplaintIntro({ onStart }: { onStart: () => void }) {
           <a href={`mailto:${company.email}`}>{company.email}</a>
         </li>
       </ul>
-      <p>
-        Sin embargo, si no estás satisfecho con la experiencia que te brindamos,{' '}
-        <strong>también cuentas con un Libro de Reclamaciones</strong> para registrar una queja o un
-        reclamo.
-      </p>
 
       <div className="complaint-kinds">
         <div>
@@ -162,14 +171,6 @@ function ComplaintIntro({ onStart }: { onStart: () => void }) {
         recibirás nuestra respuesta en ese mismo correo.
       </p>
 
-      <div className="complaints-actions">
-        <button type="button" className="button button-primary" onClick={onStart}>
-          Ingresar una queja o un reclamo
-        </button>
-        <Link className="button button-secondary" to="/contacto">
-          Prefiero pedir ayuda primero
-        </Link>
-      </div>
       <p className="complaint-legal">
         La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es
         requisito previo para interponer una denuncia ante el INDECOPI.

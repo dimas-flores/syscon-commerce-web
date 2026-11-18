@@ -293,6 +293,17 @@ export function ProductPage() {
                         ? 'Este producto está agotado por ahora.'
                         : 'Alcanzaste la cantidad máxima disponible para este producto.'}
                     </p>
+                    {/* Sold out: the way forward is a similar product in stock or asking for it. */}
+                    {data.stock < 1 && (
+                      <p className="product-soldout-next">
+                        {related.some((item) => item.stock > 0) && (
+                          <>
+                            <a href="#product-related">Ver alternativas disponibles</a> ·{' '}
+                          </>
+                        )}
+                        <Link to={inquiryUrl}>Consultar cuándo vuelve</Link>
+                      </p>
+                    )}
                     {inCart > 0 && (
                       <Link className="flow-button" to="/checkout">
                         Ir a pagar
@@ -403,7 +414,10 @@ export function ProductPage() {
         )}
       </PageSection>
       {related.length > 0 && (
-        <PageSection title={data.category ? `Más en ${data.category}` : 'Productos relacionados'}>
+        <PageSection
+          id="product-related"
+          title={data.category ? `Más en ${data.category}` : 'Productos relacionados'}
+        >
           <ProductComparison product={data} alternatives={related} />
           <div className="featured-grid">
             {related.map((product) => (
