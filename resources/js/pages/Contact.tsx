@@ -17,6 +17,10 @@ import '../../css/contact.css';
 
 const whatsapp = { label: company.whatsappLabel, href: company.whatsappHref };
 const address = company.address;
+// «Jr. 19 de Febrero, Mza. B5, lote 8, Juliaca», then the district and province on a second line.
+const addressParts = address.split(', ');
+const addressStreet = `${addressParts.slice(0, 3).join(', ')}, ${company.city.split(',')[0]}`;
+const addressArea = addressParts.slice(3).join(', ');
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
 /**
@@ -57,7 +61,17 @@ export function Contact() {
             </i>
             <h2>{hasWhatsapp ? 'WhatsApp' : 'Teléfono'}</h2>
             <p>La forma más rápida de consultar precios, stock y tu pedido.</p>
-            <code>{hasWhatsapp ? whatsapp.label : company.phone}</code>
+            {/* The number itself calls: on a phone, tapping it is what people expect. */}
+            <a href={company.phoneHref} className="contact-channel-value">
+              {hasWhatsapp ? whatsapp.label : company.phone}
+            </a>
+            {hasWhatsapp && (
+              <small className="contact-channel-hint">
+                {sharesPhoneAndWhatsapp
+                  ? 'Toca el número para llamar.'
+                  : `Para llamar: ${company.phone}`}
+              </small>
+            )}
             {hasWhatsapp ? (
               <a href={whatsapp.href} target="_blank" rel="noreferrer" className="is-green">
                 <ChatIcon size={16} /> Escribir por WhatsApp
@@ -65,11 +79,6 @@ export function Contact() {
             ) : (
               <a href={company.phoneHref} className="is-blue">
                 <PhoneIcon size={16} /> Llamar
-              </a>
-            )}
-            {hasWhatsapp && (
-              <a href={company.phoneHref} className="contact-channel-alt">
-                {sharesPhoneAndWhatsapp ? 'También puedes llamar a este número' : `Llamar al ${company.phone}`}
               </a>
             )}
           </li>
@@ -80,7 +89,9 @@ export function Contact() {
             <h2>Correo</h2>
             <p>Para cotizaciones formales, licitaciones y facturación.</p>
             {emails.map((email) => (
-              <code key={email}>{email}</code>
+              <a key={email} href={`mailto:${email}`} className="contact-channel-value">
+                {email}
+              </a>
             ))}
             <a href={`mailto:${emails[0]}`} className="is-navy">
               <ArrowRightIcon size={16} /> Enviar correo
@@ -91,7 +102,10 @@ export function Contact() {
               <StoreIcon size={22} />
             </i>
             <h2>Tienda</h2>
-            <p>{address}.</p>
+            <p className="contact-channel-address">
+              <strong>{addressStreet}</strong>
+              {addressArea && <span>{addressArea}.</span>}
+            </p>
             <p className="contact-channel-note">
               Retiro con cita previa: coordina el día y la hora con un asesor.
             </p>

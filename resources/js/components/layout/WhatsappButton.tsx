@@ -2,8 +2,8 @@ import { useLocation } from 'react-router-dom';
 import { hasWhatsapp, storefront } from '../../lib/storefront';
 import { ChatIcon } from '../icons';
 
-/** Pages that already have their own WhatsApp or a fixed purchase bar at the bottom. */
-const HIDDEN = /^\/(producto|carrito|checkout|pedido|admin|cuenta)(\/|$)/;
+/** Pages that already have their own WhatsApp (Contacto) or a fixed purchase bar at the bottom. */
+const HIDDEN = /^\/(producto|carrito|checkout|pedido|admin|cuenta|contacto)(\/|$)/;
 
 /**
  * WhatsApp always within reach: many customers ask before paying online. It opens a chat with a

@@ -425,3 +425,24 @@ html body:not(:has(.bo-shell)) #app .store-quote .store-badge { position: static
 /* Ficha agotada: alternativas */
 html body:not(:has(.bo-shell)) #app .product-soldout-next { margin: 0; font-size: 14px; }
 html body:not(:has(.bo-shell)) #app .product-soldout-next a { color: var(--c-sky-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Contacto: cabecera compacta, tarjetas alineadas, número y correo que se pueden tocar ---------- */
+html body:not(:has(.bo-shell)) #app .contact-hero.is-compact { padding: 20px 28px; }
+html body:not(:has(.bo-shell)) #app .contact-hero.is-compact h1 { margin: 0 0 4px; font-size: clamp(26px, 2.6vw, 32px); }
+html body:not(:has(.bo-shell)) #app .contact-hero.is-compact .contact-hero-lead { margin: 0; }
+html body:not(:has(.bo-shell)) #app .contact-channels.is-three li { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > h2 { margin: 6px 0 0; }
+/* The description takes two lines everywhere, so the number, the e-mail and the address start at the same height. */
+html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > h2 + p { min-height: 3.2em; margin: 0; }
+/* Buttons at the bottom of every card, on one line across the three. */
+html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > a:last-child { margin-top: auto; align-self: stretch; }
+html body:not(:has(.bo-shell)) #app .contact-channel-value {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0;
+  font-size: 18px; font-weight: 700; color: var(--c-navy); text-decoration: underline; text-decoration-color: var(--c-line); text-underline-offset: 4px;
+}
+html body:not(:has(.bo-shell)) #app .contact-channel-value:hover { text-decoration-color: currentColor; }
+html body:not(:has(.bo-shell)) #app .contact-channel-hint { margin-top: -8px; font-size: 14px; color: var(--c-text); }
+html body:not(:has(.bo-shell)) #app .contact-channel-address { display: grid; gap: 2px; margin: 0; }
+html body:not(:has(.bo-shell)) #app .contact-channel-address strong { font-size: 16px; color: var(--c-ink); }
+html body:not(:has(.bo-shell)) #app .contact-channel-address span { font-size: 14px; color: var(--c-text); }
+@media (max-width: 900px) { html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > h2 + p { min-height: 0; } }
