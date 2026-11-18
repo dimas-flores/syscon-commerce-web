@@ -133,7 +133,7 @@ export function Home() {
               noun={rail.noun}
             />
           ))}
-          {ficonFrom !== undefined && <FiconBanner fromPrice={ficonFrom} />}
+          {ficonFrom !== undefined && <FiconBanner fromPrice={ficonFrom} plans={ficonPlans} />}
         </>
       ) : (
         <Empty
