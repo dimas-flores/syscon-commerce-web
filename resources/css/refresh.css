@@ -289,8 +289,9 @@ html body:not(:has(.bo-shell)) #app .home .business-security-photo img { max-hei
 html body:not(:has(.bo-shell)) #app .home .business-security-steps { margin-block: 16px 20px; }
 
 /* ---------- Ficon, empresa aliada: logo oficial, bloque del inicio con sus planes y diapositiva ---------- */
-html body:not(:has(.bo-shell)) .ficon-wordmark.is-logo { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 12px; background: #0f1c33; }
-html body:not(:has(.bo-shell)) .ficon-wordmark.is-logo img { display: block; width: auto; height: 32px; }
+/* No box: on dark blue the clear version of the logo is used, on light surfaces the original. */
+html body:not(:has(.bo-shell)) .ficon-wordmark.is-logo { display: inline-flex; align-items: center; padding: 0; background: none; box-shadow: none; }
+html body:not(:has(.bo-shell)) .ficon-wordmark.is-logo img { display: block; width: auto; height: 40px; }
 html body:not(:has(.bo-shell)) #app .ficon-strip {
   display: grid; gap: 24px; margin: 48px 0 0; padding: 32px 36px; border-radius: 18px; background: var(--c-navy); color: #fff;
 }
@@ -325,7 +326,7 @@ html body:not(:has(.bo-shell)) #app .ficon-strip-plans em { font-style: normal; 
 }
 @media (prefers-reduced-motion: reduce) { html body:not(:has(.bo-shell)) #app .ficon-strip-plans a { transition: none; } }
 /* Diapositiva de Ficon: la tarjeta lateral es la empresa aliada */
-html body:not(:has(.bo-shell)) #app .home-hero-partner .home-hero-partner-logo { display: grid; place-items: center; min-height: 120px; border-radius: 12px; background: #0f1c33; }
+html body:not(:has(.bo-shell)) #app .home-hero-partner .home-hero-partner-logo { display: grid; place-items: center; min-height: 120px; border-radius: 12px; background: var(--c-bg-soft); }
 html body:not(:has(.bo-shell)) #app .home-hero-partner .home-hero-partner-logo img { width: 70%; height: auto; }
 html body:not(:has(.bo-shell)) #app .home-hero-partner-tag { color: var(--c-sky-text); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 html body:not(:has(.bo-shell)) #app .home-hero-partner b small { font-size: 14px; font-weight: 400; color: var(--c-text); }

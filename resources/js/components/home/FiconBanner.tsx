@@ -1,14 +1,18 @@
 import { Link } from 'react-router-dom';
 import ficonLogo from '../../../images/brands/ficon-logo.png';
+import ficonLogoClear from '../../../images/brands/ficon-logo-clear.png';
 import { productSpecifications } from '../../lib/catalog';
 import { money } from '../../state';
 import type { Product } from '../../types';
 
-/** Official Ficon logo (from ficon.pe), on a dark pill so its light-blue letters read anywhere. */
-export function FiconWordmark() {
+/**
+ * Official Ficon logo (from ficon.pe). `clear` is the version for dark blue backgrounds, like the
+ * SYSCON footer logo: no drop shadow, and its dark-blue part turned white so it does not sink.
+ */
+export function FiconWordmark({ clear = false }: { clear?: boolean }) {
   return (
     <span className="ficon-wordmark is-logo">
-      <img src={ficonLogo} alt="Ficon" width={190} height={55} />
+      <img src={clear ? ficonLogoClear : ficonLogo} alt="Ficon" width={190} height={55} />
     </span>
   );
 }
@@ -28,7 +32,7 @@ export function FiconBanner({ fromPrice, plans }: { fromPrice: number | null; pl
   return (
     <section className="ficon-strip" aria-labelledby="home-ficon">
       <div className="ficon-strip-copy">
-        <FiconWordmark />
+        <FiconWordmark clear />
         <div>
           <span className="ficon-strip-tag">Empresa aliada</span>
           <h2 id="home-ficon">Internet de fibra óptica para tu casa y tu empresa</h2>
