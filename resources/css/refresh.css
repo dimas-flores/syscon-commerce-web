@@ -628,3 +628,10 @@ html body:not(:has(.bo-shell)) #app .product-delivery-preview.is-digital strong 
 
 /* ---------- Planes de Ficon en tarjeta: velocidad y cobertura a consultar ---------- */
 html body:not(:has(.bo-shell)) #app .catalog-card-plan-note { display: block; margin: 2px 0 6px; font-size: 13px; font-weight: 600; color: var(--c-sky-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Inicio: la tarjeta gris del banner mide lo mismo que la real ----------
+   It was 338px against 279–282px for the real product/partner card: the whole banner shrank
+   14px when the products arrived and pushed everything below. */
+@media (min-width: 701px) {
+  html body:not(:has(.bo-shell)) #app .home-hero .home-feature-placeholder { height: 282px; min-height: 0; }
+}
