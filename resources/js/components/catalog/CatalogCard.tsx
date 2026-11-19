@@ -4,7 +4,7 @@ import { ProductQuickView } from './ProductQuickView';
 import { publicBrand, productHighlights } from '../../lib/productPresentation';
 import { Link, useLocation } from 'react-router-dom';
 import cartIcon from '../../../images/catalog/cart.svg';
-import { money } from '../../state';
+import { money, useShop } from '../../state';
 import { useConfirmAdd } from '../cart/AddToCartDialog';
 import type { Product } from '../../types';
 import { ProductImage } from '../ProductImage';
@@ -16,6 +16,8 @@ import '../../../css/products.css';
 export function CatalogCard({ product }: { product: Product }) {
   const add = useConfirmAdd();
   const [quickView, setQuickView] = useState(false);
+  const { cart } = useShop();
+  const inCart = cart.find((line) => line.product.id === product.id)?.quantity ?? 0;
   const url = `/producto/${product.id}`;
   const location = useLocation();
   const returnState = { from: location.pathname + location.search };
@@ -57,6 +59,12 @@ export function CatalogCard({ product }: { product: Product }) {
       >
         <EyeIcon size={19} />
       </button>
+      {/* On the photo, so the card does not grow: while browsing, what is already in the cart shows. */}
+      {inCart > 0 && (
+        <span className="catalog-card-incart">
+          <span aria-hidden="true">✓</span> {inCart} en tu carrito
+        </span>
+      )}
       {quickView && <ProductQuickView product={product} onClose={() => setQuickView(false)} />}
       <div className="catalog-card-meta">
         <span className="catalog-card-origin" title={origin ?? undefined}>

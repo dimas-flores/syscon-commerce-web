@@ -61,11 +61,17 @@ export function ContactFaq() {
             <button
               type="button"
               aria-expanded={open === index}
+              aria-controls={`faq-answer-${index}`}
               onClick={() => setOpen(open === index ? null : index)}
             >
               {faq.q}
             </button>
-            {open === index && <p>{faq.a}</p>}
+            {/* Always in the page so it can slide open; inert while closed, out of reach and unread. */}
+            <div id={`faq-answer-${index}`} className="contact-faq-answer" inert={open !== index}>
+              <div>
+                <p>{faq.a}</p>
+              </div>
+            </div>
           </li>
         ))}
       </ul>
