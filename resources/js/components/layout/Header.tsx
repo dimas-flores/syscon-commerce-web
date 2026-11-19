@@ -56,6 +56,8 @@ const COMPACT_AT = 60;
 const EXPAND_UNDER = 20;
 /** Longest header transition (CSS 250ms) plus margin. */
 const SETTLE_MS = 400;
+/** Scroll up this much while compact and the navigation row comes back; down as much, it folds. */
+const REVEAL_AFTER = 24;
 
 /**
  * Compact header while the page is scrolled. The header is sticky and takes room in the page, so
@@ -67,6 +69,7 @@ const SETTLE_MS = 400;
 function useCompactHeader() {
   const ref = useRef<HTMLElement>(null);
   const [on, setOn] = useState(false);
+  const [revealed, setRevealed] = useState(false);
   useEffect(() => {
     const header = ref.current;
     if (!header) return;
@@ -74,15 +77,32 @@ function useCompactHeader() {
     let full = header.offsetHeight;
     let settleUntil = 0;
     let frame = 0;
+    let lastY = window.scrollY;
+    let travel = 0;
+    let shown = false;
+    const reveal = (value: boolean) => {
+      if (value === shown) return;
+      shown = value;
+      setRevealed(value);
+    };
     const update = () => {
       frame = 0;
       const y = window.scrollY;
+      const step = y - lastY;
+      lastY = y;
+      // Distance moved in the current direction; it restarts when the direction changes.
+      travel = Math.sign(step) === Math.sign(travel) ? travel + step : step;
       const next = compact ? y >= EXPAND_UNDER : y > COMPACT_AT;
-      if (next === compact) return;
-      if (next) full = header.offsetHeight;
-      else settleUntil = performance.now() + SETTLE_MS;
-      compact = next;
-      setOn(next);
+      if (next !== compact) {
+        if (next) full = header.offsetHeight;
+        else settleUntil = performance.now() + SETTLE_MS;
+        compact = next;
+        setOn(next);
+      }
+      // Scrolling up is how people look for the menu: the navigation row returns; down, it folds.
+      if (!compact) reveal(false);
+      else if (travel <= -REVEAL_AFTER) reveal(true);
+      else if (travel >= REVEAL_AFTER) reveal(false);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -108,7 +128,7 @@ function useCompactHeader() {
       header.style.marginBottom = '';
     };
   }, []);
-  return { ref, on };
+  return { ref, on, revealed };
 }
 
 export function Header() {
@@ -153,7 +173,10 @@ export function Header() {
   };
 
   return (
-    <header ref={compact.ref} className={`store-header${compact.on && !open ? ' is-compact' : ''}`}>
+    <header
+      ref={compact.ref}
+      className={`store-header${compact.on && !open ? ' is-compact' : ''}${compact.revealed ? ' is-revealed' : ''}`}
+    >
       <div className="store-mainbar">
         <div className="container store-mainbar-row">
           <Brand />
