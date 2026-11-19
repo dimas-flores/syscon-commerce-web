@@ -550,3 +550,10 @@ html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-search butto
   html body:not(:has(.bo-shell)) #app .store-header :is(.store-mainbar-row, .store-navbar, .store-search, .store-mainbar .brand img),
   html body:not(:has(.bo-shell)) #app .catalog-body > .catalog-side { transition: none; }
 }
+
+/* ---------- Ficha: el bloque de compra en una sola columna ----------
+   Stacked as a column with flex-wrap: wrap, the cable's unit note (flex-basis 100%) opened a second
+   column to the right: buttons at 878px and the whole page zoomed out on phones. */
+html body:not(:has(.bo-shell)) #app .product-buy:is([class], *) { flex-wrap: nowrap; }
+@media (min-width: 701px) { html body:not(:has(.bo-shell)) #app .product-buy { flex-wrap: wrap; } }
+html body:not(:has(.bo-shell)) #app .product-buy > .product-length-unit { flex: none; min-width: 0; }
