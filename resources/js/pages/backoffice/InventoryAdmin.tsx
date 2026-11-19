@@ -38,9 +38,10 @@ export function InventoryAdmin() {
           'Producto',
           'Categoría',
           'Marca',
-          'Stock físico',
+          'Stock en venta',
           'Reservado',
           'Disponible',
+          'Fuera de venta (uso interno, garantía, demostración)',
           'Precio',
           'Valor disponible a precio de venta',
         ],
@@ -52,6 +53,7 @@ export function InventoryAdmin() {
           product.physicalStock,
           product.reservedStock,
           product.stock,
+          product.heldStock ?? 0,
           Number(product.price).toFixed(2),
           (Math.max(0, product.stock) * Number(product.price)).toFixed(2),
         ]),
@@ -149,7 +151,8 @@ export function InventoryAdmin() {
                         <td data-label="Stock" className="num">
                           {product.stock} <StockBadge stock={product.stock} />
                           <small>
-                            Físico: {product.physicalStock} · Reservado: {product.reservedStock}
+                            En venta: {product.physicalStock} · Reservado: {product.reservedStock}
+                            {product.heldStock ? ` · Fuera de venta: ${product.heldStock}` : ''}
                           </small>
                         </td>
                         <td data-label="Precio" className="num">

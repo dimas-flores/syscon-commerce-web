@@ -551,6 +551,36 @@ class GatewayTest extends TestCase
         $this->assertNull(Cache::get('catalog.products'));
     }
 
+    public function test_stock_by_destination_and_transfers_require_inventory_manage(): void
+    {
+        $product = '6f0c1d7a-2b4e-4c8a-9d1e-3a5b7c9d1e2f';
+        Http::fake([
+            'java.test/api/auth/me' => Http::response(['success' => true, 'data' => 'id'], 200),
+            'java.test/api/admin/inventory/stock*' => Http::response(['success' => true, 'data' => ['items' => []]], 200),
+            'java.test/api/admin/inventory/movements*' => Http::response(['success' => true, 'data' => ['items' => []]], 200),
+            'java.test/api/admin/inventory/transfers' => Http::response(['success' => true, 'data' => ['movement' => ['id' => 'm1']]], 201),
+        ]);
+        $admin = ['syscon' => ['access' => $this->token(['ROLE_ADMIN', 'catalog:write']), 'refresh' => 'r']];
+        $this->withSession($admin)->getJson('/web-api/admin/inventory/stock')->assertForbidden();
+        $this->withSession($admin)->getJson('/web-api/admin/inventory/movements')->assertForbidden();
+        $this->withSession($admin)->postJson('/web-api/admin/inventory/transfers', ['productId' => $product, 'from' => 'SALE', 'to' => 'DEMO', 'quantity' => 1, 'reason' => 'Muestra'])->assertForbidden();
+        $this->flushSession();
+        $this->getJson('/web-api/admin/inventory/stock')->assertUnauthorized();
+
+        $super = ['syscon' => ['access' => $this->token(['ROLE_SUPERADMIN', 'inventory:manage']), 'refresh' => 'r']];
+        $this->withSession($super)->getJson('/web-api/admin/inventory/stock?q=camara&page=2')->assertOk();
+        Http::assertSent(fn ($request) => str_ends_with($request->url(), '/api/admin/inventory/stock?page=2&q=camara'));
+        $this->withSession($super)->getJson('/web-api/admin/inventory/movements?destination=WARRANTY')->assertOk();
+        $this->withSession($super)->getJson('/web-api/admin/inventory/movements?destination=BODEGA')->assertUnprocessable();
+        foreach ([['from' => 'SALE', 'to' => 'SALE'], ['from' => 'SALE', 'to' => 'BODEGA'], ['from' => 'SALE', 'to' => 'DEMO', 'quantity' => 0], ['from' => 'SALE', 'to' => 'DEMO', 'reason' => 'x']] as $bad) {
+            $this->withSession($super)->postJson('/web-api/admin/inventory/transfers', $bad + ['productId' => $product, 'quantity' => 1, 'reason' => 'Muestra'])->assertUnprocessable();
+        }
+        Cache::put('catalog.products', ['status' => 200, 'body' => ['success' => true, 'data' => []]], 60);
+        $this->withSession($super)->postJson('/web-api/admin/inventory/transfers', ['productId' => $product, 'from' => 'SALE', 'to' => 'WARRANTY', 'quantity' => 2, 'reason' => 'Cambio por garantía'])->assertCreated();
+        // Sale stock changed: the cached catalog is dropped so the store shows the new availability.
+        $this->assertNull(Cache::get('catalog.products'));
+    }
+
     public function test_contact_needs_only_one_way_to_answer(): void
     {
         Http::fake(['java.test/api/contact' => Http::response(['success' => true, 'data' => ['id' => 'c-1']], 201)]);

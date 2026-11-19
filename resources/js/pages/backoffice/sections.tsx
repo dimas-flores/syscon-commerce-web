@@ -7,6 +7,7 @@ import { ComplaintsAdmin } from './ComplaintsAdmin';
 import { Dashboard } from './Dashboard';
 import { DirectSale } from './DirectSale';
 import { InternalUseAdmin } from './InternalUseAdmin';
+import { StockDestinationsAdmin } from './StockDestinationsAdmin';
 import { InventoryAdmin } from './InventoryAdmin';
 import { OrdersAdmin } from './OrdersAdmin';
 import { PaymentsAdmin } from './PaymentsAdmin';
@@ -94,11 +95,20 @@ export const sections: Section[] = [
   },
   {
     path: 'existencias',
-    description: 'Consultar stock físico, reservado y disponible de los productos.',
+    description: 'Consultar el stock en venta, reservado y disponible de los productos.',
     label: 'Existencias',
     group: 'Inventario',
     permission: permissions.catalogWrite,
     element: <InventoryAdmin />,
+  },
+  {
+    path: 'stock-por-destino',
+    description:
+      'Ver y transferir unidades entre venta, uso interno, garantía y demostración, con su registro de movimientos.',
+    label: 'Stock por destino',
+    group: 'Inventario',
+    permission: permissions.inventoryManage,
+    element: <StockDestinationsAdmin />,
   },
   {
     path: 'compras',
@@ -110,7 +120,7 @@ export const sections: Section[] = [
   },
   {
     path: 'uso-interno',
-    description: 'Registrar salidas de productos destinados al uso de la empresa.',
+    description: 'Pasar productos de la venta al uso de la empresa.',
     label: 'Retiros para uso interno',
     group: 'Inventario',
     permission: permissions.inventoryManage,

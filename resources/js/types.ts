@@ -12,7 +12,45 @@ export type Product = {
   description?: string | null;
   specifications?: string | null;
 };
-export type AdminProduct = Product & { physicalStock: number; reservedStock: number };
+/** physicalStock is the sale stock; heldStock, the units in internal use, warranty or demo. */
+export type AdminProduct = Product & {
+  physicalStock: number;
+  reservedStock: number;
+  heldStock?: number;
+};
+/** Where a unit is: only SALE can be bought in the store. */
+export type StockDestination = 'SALE' | 'INTERNAL_USE' | 'WARRANTY' | 'DEMO';
+/** GET /admin/inventory/stock: one product in every destination. */
+export type DestinationStock = {
+  productId: string;
+  sku: string;
+  name: string;
+  sale: number;
+  reserved: number;
+  /** Sale minus reserved: what can be bought or moved out of sale. */
+  available: number;
+  internalUse: number;
+  warranty: number;
+  demo: number;
+  total: number;
+};
+export type StockMovement = {
+  id: string;
+  productId: string;
+  sku: string;
+  name: string;
+  kind: 'ENTRY' | 'TRANSFER' | 'SALE' | 'ADJUSTMENT';
+  /** null: units coming in (purchase, increase). */
+  from: StockDestination | null;
+  /** null: units leaving (sale, decrease). */
+  to: StockDestination | null;
+  quantity: number;
+  reason: string;
+  reference: string | null;
+  /** null when the system did it (online payment, supplier sync). */
+  createdBy: string | null;
+  createdAt: string;
+};
 /** Billing data chosen at checkout; the order keeps it as a copy (SUNAT catalogs 01 and 06). */
 export type Billing = {
   type: '01' | '03';
