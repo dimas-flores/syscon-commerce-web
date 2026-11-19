@@ -473,3 +473,9 @@ html body:not(:has(.bo-shell)) #app .contact-form .contact-form-hint { margin-to
 @media (min-width: 1001px) and (min-height: 960px) {
   html body:not(:has(.bo-shell)) #app .catalog-body > .catalog-side { position: sticky; top: 136px; }
 }
+
+/* ---------- Contacto: todos los campos con la misma altura y letra legible ----------
+   The «Motivo» select was 37px against 42px for the inputs, and every field used 13px text. */
+html body:not(:has(.bo-shell)) #app .contact-form :is(input, select, textarea) { font-size: 15px; }
+html body:not(:has(.bo-shell)) #app .contact-form :is(input, select) { box-sizing: border-box; height: 46px; min-height: 46px; padding-block: 0; }
+@media (max-width: 700px) { html body:not(:has(.bo-shell)) #app .contact-form :is(input, select, textarea) { font-size: 16px; } }
