@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import cartIcon from '../../../images/header/cart.svg';
 import logo from '../../../images/header/logo-grupo-syscon.jpg';
@@ -51,6 +51,66 @@ const mainLinks = [
   { to: '/contacto', label: 'Contacto' },
 ];
 
+/** Shrinks at 60px, grows back under 20px: the gap keeps it from flickering near one value. */
+const COMPACT_AT = 60;
+const EXPAND_UNDER = 20;
+/** Longest header transition (CSS 250ms) plus margin. */
+const SETTLE_MS = 400;
+
+/**
+ * Compact header while the page is scrolled. The header is sticky and takes room in the page, so
+ * when it shrinks it gets a bottom margin of the same amount: the content under it never moves,
+ * and since the page height does not change either, the scroll position cannot bounce across the
+ * threshold. A ResizeObserver keeps that margin exact on every frame of the transition, and
+ * publishes the current height in --store-header-h for other sticky parts (catalog filters).
+ */
+function useCompactHeader() {
+  const ref = useRef<HTMLElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const header = ref.current;
+    if (!header) return;
+    let compact = false;
+    let full = header.offsetHeight;
+    let settleUntil = 0;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const next = compact ? y >= EXPAND_UNDER : y > COMPACT_AT;
+      if (next === compact) return;
+      if (next) full = header.offsetHeight;
+      else settleUntil = performance.now() + SETTLE_MS;
+      compact = next;
+      setOn(next);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(() => {
+      const height = header.offsetHeight;
+      if (compact || performance.now() < settleUntil) {
+        header.style.marginBottom = `${Math.max(0, full - height)}px`;
+      } else {
+        // At rest and expanded: this is the real full height (it changes with the width or the menu).
+        full = height;
+        header.style.marginBottom = '';
+      }
+      document.documentElement.style.setProperty('--store-header-h', `${height}px`);
+    });
+    observer.observe(header);
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      observer.disconnect();
+      header.style.marginBottom = '';
+    };
+  }, []);
+  return { ref, on };
+}
+
 export function Header() {
   const { user, cart, count, logout } = useShop();
   const navigate = useNavigate();
@@ -59,6 +119,7 @@ export function Header() {
   const [query, setQuery] = useState('');
   const quote = useQuote();
   const staff = canUseBackoffice(user);
+  const compact = useCompactHeader();
 
   useEffect(() => {
     setOpen(false);
@@ -92,7 +153,7 @@ export function Header() {
   };
 
   return (
-    <header className="store-header">
+    <header ref={compact.ref} className={`store-header${compact.on && !open ? ' is-compact' : ''}`}>
       <div className="store-mainbar">
         <div className="container store-mainbar-row">
           <Brand />
