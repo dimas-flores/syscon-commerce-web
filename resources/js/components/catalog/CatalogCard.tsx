@@ -49,6 +49,13 @@ export function CatalogCard({ product }: { product: Product }) {
           />
         )}
         {length && <span className="product-length-label">{length}</span>}
+        {/* Bottom-left of the photo: the card does not grow and it clears the length label (top)
+            and the quick-view eye. The photo link is aria-hidden, so the price repeats it below. */}
+        {inCart > 0 && (
+          <span className="catalog-card-incart">
+            <span aria-hidden="true">✓</span> {inCart} en tu carrito
+          </span>
+        )}
       </Link>
       <button
         type="button"
@@ -59,12 +66,6 @@ export function CatalogCard({ product }: { product: Product }) {
       >
         <EyeIcon size={19} />
       </button>
-      {/* On the photo, so the card does not grow: while browsing, what is already in the cart shows. */}
-      {inCart > 0 && (
-        <span className="catalog-card-incart">
-          <span aria-hidden="true">✓</span> {inCart} en tu carrito
-        </span>
-      )}
       {quickView && <ProductQuickView product={product} onClose={() => setQuickView(false)} />}
       <div className="catalog-card-meta">
         <span className="catalog-card-origin" title={origin ?? undefined}>
@@ -103,6 +104,7 @@ export function CatalogCard({ product }: { product: Product }) {
           {money(Number(product.price))}
           {planPriceSuffix(product) && <small>{planPriceSuffix(product)}</small>}
         </strong>
+        {inCart > 0 && <span className="visually-hidden">Tienes {inCart} en tu carrito.</span>}
         <div className="catalog-card-actions">
           <Link className="catalog-card-view" to={url}>
             Ver detalle
