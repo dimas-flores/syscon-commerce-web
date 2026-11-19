@@ -46,7 +46,7 @@ export const infoPages: Record<string, Info> = {
       {
         title: 'Entregas',
         paragraphs: [
-          'Retiro gratis en nuestra tienda de Juliaca, con cita previa: coordina el día y la hora con un asesor. El envío a domicilio se coordina aparte: consúltanos el costo antes de pagar.',
+          'Retiro gratis en nuestra tienda de Juliaca, con cita previa: coordina el día y la hora con un asesor. El envío a domicilio se coordina aparte: consúltanos el costo y el plazo antes de pagar; un asesor te los confirma según tu dirección.',
         ],
       },
       {

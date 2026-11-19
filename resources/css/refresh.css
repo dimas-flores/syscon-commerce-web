@@ -598,3 +598,33 @@ html body:not(:has(.bo-shell)) #app .catalog-card-incart {
   html body:not(:has(.bo-shell)) #app :is(.store-badge.is-bump, .catalog-card-incart) { animation: none; }
   html body:not(:has(.bo-shell)) #app :is(.contact-faq-answer, .contact-faq-answer p, .catalog-card-media img, .product-gallery img, .home-rail img, .product-view img) { transition: none; }
 }
+
+/* ---------- Inicio: tarjetas grises mientras cargan las categorías ----------
+   Same size and gap as the real cards (187×271 on desktop, 173×262 on phones), and the same
+   total height as the real row (291 / 282px; it was 270px, so the page jumped 21px on arrival). */
+html body:not(:has(.bo-shell)) #app .home-category-rail-placeholder {
+  display: flex; gap: 16px; height: auto; overflow: hidden; padding: 4px 0 16px; box-sizing: border-box;
+}
+html body:not(:has(.bo-shell)) #app .home-category-skeleton {
+  flex: 0 0 187px; height: 271px; display: grid; align-content: end; gap: 10px; padding: 20px;
+  box-sizing: border-box; border: 1px solid var(--c-line); border-radius: 18px; background: #fff;
+}
+html body:not(:has(.bo-shell)) #app .home-category-skeleton :is(b, s) {
+  display: block; height: 14px; border-radius: 6px; text-decoration: none;
+  background: linear-gradient(90deg, #eef2f7 0%, #f6f8fb 50%, #eef2f7 100%) 0 0 / 200% 100%;
+  animation: skeleton-shine 1.4s ease-in-out infinite;
+}
+html body:not(:has(.bo-shell)) #app .home-category-skeleton b { width: 70%; height: 18px; }
+html body:not(:has(.bo-shell)) #app .home-category-skeleton s { width: 45%; }
+@media (max-width: 700px) {
+  html body:not(:has(.bo-shell)) #app .home-category-rail-placeholder { gap: 12px; }
+  html body:not(:has(.bo-shell)) #app .home-category-skeleton { flex-basis: 173px; height: 262px; }
+}
+@media (prefers-reduced-motion: reduce) { html body:not(:has(.bo-shell)) #app .home-category-skeleton :is(b, s) { animation: none; } }
+
+/* ---------- Ficha de licencia: entrega digital en lugar de retiro y envío ---------- */
+html body:not(:has(.bo-shell)) #app .product-delivery-preview.is-digital p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--c-text); }
+html body:not(:has(.bo-shell)) #app .product-delivery-preview.is-digital strong { color: var(--c-ink); }
+
+/* ---------- Planes de Ficon en tarjeta: velocidad y cobertura a consultar ---------- */
+html body:not(:has(.bo-shell)) #app .catalog-card-plan-note { display: block; margin: 2px 0 6px; font-size: 13px; font-weight: 600; color: var(--c-sky-text); text-decoration: underline; text-underline-offset: 3px; }

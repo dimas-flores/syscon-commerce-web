@@ -142,6 +142,11 @@ export function ProductPage() {
   const description = data.description?.trim();
   const specifications = productSpecifications(data.specifications);
   const plan = isServicePlan(data);
+  // Licences and keys are delivered digitally (their «Entrega» spec says so): shop pickup and
+  // home delivery do not apply. Term and activation are not published yet, so they are asked.
+  const digitalDelivery = specifications.find(
+    (entry) => /^entrega$/i.test(entry.label ?? '') && /digital/i.test(entry.value ?? ''),
+  )?.value;
   const inquiryUrl = plan ? planInquiryUrl(data) : productInquiryUrl(data);
   const addToCart = () => {
     confirmAdd(data, units);
@@ -359,7 +364,21 @@ export function ProductPage() {
                     </a>{' '}
                     o <Link to={inquiryUrl}>escríbenos</Link>.
                   </p>
-                  <DeliveryPreview />
+                  {digitalDelivery ? (
+                    <section className="product-delivery-preview is-digital" aria-label="Entrega">
+                      <h2>Entrega</h2>
+                      <p>
+                        <strong>{digitalDelivery}.</strong> No necesitas retirarla en tienda ni
+                        esperar un envío.
+                      </p>
+                      <p>
+                        Vigencia, número de usuarios o equipos y activación:{' '}
+                        <Link to={inquiryUrl}>consúltalos con un asesor</Link> antes de comprar.
+                      </p>
+                    </section>
+                  ) : (
+                    <DeliveryPreview />
+                  )}
                   <ul className="product-perks">
                     {perks.map(({ icon, text }) => (
                       <li key={text}>

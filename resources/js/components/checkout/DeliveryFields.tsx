@@ -56,7 +56,7 @@ export function DeliveryFields({
         ? options.delivery.areas
           ? 'Cobertura: ' + options.delivery.areas
           : 'Llevamos tu pedido a la dirección que indiques.'
-        : 'Envío a domicilio sujeto a coordinación: consúltanos el costo antes de pagar.',
+        : 'Envío a domicilio sujeto a coordinación: consúltanos el costo y el plazo antes de pagar.',
       enabled: Boolean(options?.delivery.enabled),
     },
   ];

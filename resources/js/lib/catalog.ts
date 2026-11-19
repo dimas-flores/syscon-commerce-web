@@ -287,5 +287,15 @@ export function relatedSearches(products: Product[], query: string, limit = 8): 
   for (const product of nearby) add(product.name);
   for (const product of nearby) add(product.category);
   for (const product of pool) add(product.brand);
-  return [...terms.values()].slice(0, limit);
+  // A search of two or more words is a precise intent («camara wifi»): suggest only what keeps
+  // every word, so the customer is not sent back to all the cameras.
+  const askedWords = asked.split(/\s+/).filter(Boolean);
+  const suggestions = [...terms.entries()]
+    .filter(
+      ([key]) =>
+        askedWords.length < 2 ||
+        askedWords.every((word) => key.split(/[^a-z0-9]+/).some((part) => part.startsWith(word))),
+    )
+    .map(([, value]) => value);
+  return suggestions.slice(0, limit);
 }

@@ -98,10 +98,15 @@ export function Home() {
           ? summary.categories.length > 0 && <CategoryCarousel categories={summary.categories} />
           : // Same height as the category row, so the blocks below don't jump when it arrives.
             loading && (
-              <div
-                className="home-category-rail home-category-rail-placeholder"
-                aria-hidden="true"
-              />
+              <div className="home-category-rail home-category-rail-placeholder" aria-hidden="true">
+                {/* Card-shaped grey blocks instead of an empty gap while the categories load. */}
+                {Array.from({ length: 6 }, (_, index) => (
+                  <span key={index} className="home-category-skeleton">
+                    <b />
+                    <s />
+                  </span>
+                ))}
+              </div>
             )}
       </div>
       <TrustStrip />

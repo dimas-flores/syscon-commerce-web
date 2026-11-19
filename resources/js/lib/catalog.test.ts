@@ -210,8 +210,8 @@ describe('related searches', () => {
     product('rj', { name: 'Conector RJ45 Cat 6', category: 'Accesorios de red' }),
   ];
 
-  it('suggests names, categories and brands around the search without repeating it', () => {
-    const terms = relatedSearches(items, 'cable utp');
+  it('suggests names, categories and brands around a one-word search without repeating it', () => {
+    const terms = relatedSearches(items, 'cable');
     expect(terms).toEqual([
       'cable utp cat 6',
       'cables de red',
@@ -219,5 +219,11 @@ describe('related searches', () => {
       'accesorios de red',
       'cablex',
     ]);
+  });
+
+  it('keeps every word of a precise search in its suggestions', () => {
+    expect(relatedSearches(items, 'cable utp')).toEqual(['cable utp cat 6']);
+    expect(relatedSearches(items, 'conector cat')).toEqual(['conector rj45 cat 6']);
+    expect(relatedSearches(items, 'cable wifi')).toEqual([]);
   });
 });

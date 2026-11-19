@@ -104,6 +104,11 @@ export function CatalogCard({ product }: { product: Product }) {
           {money(Number(product.price))}
           {planPriceSuffix(product) && <small>{planPriceSuffix(product)}</small>}
         </strong>
+        {isServicePlan(product) && (
+          <Link className="catalog-card-plan-note" to={planInquiryUrl(product)}>
+            Velocidad y cobertura: consúltalas con nosotros
+          </Link>
+        )}
         {inCart > 0 && <span className="visually-hidden">Tienes {inCart} en tu carrito.</span>}
         <div className="catalog-card-actions">
           <Link className="catalog-card-view" to={url}>
