@@ -184,43 +184,46 @@ export function ContactForm() {
       </p>
       {/* noValidate: every field shows its own message below it instead of the browser bubble. */}
       <form onSubmit={submit} noValidate>
-        <label>
-          <span>
-            Motivo <em>*</em>
-          </span>
-          <select
-            id="contact-subject"
-            required
-            {...invalid('subject')}
-            value={form.subject}
-            onChange={(event) => set('subject')(event.target.value)}
-          >
-            <option value="" disabled>
-              Elige un motivo
-            </option>
-            {subjects.map((subject) => (
-              <option key={subject}>{subject}</option>
-            ))}
-          </select>
-          {fieldError('subject')}
-        </label>
-        <label>
-          <span>
-            Nombre <em>*</em>
-          </span>
-          <input
-            id="contact-name"
-            required
-            {...invalid('name')}
-            minLength={3}
-            maxLength={255}
-            value={form.name}
-            onChange={(event) => set('name')(event.target.value)}
-            placeholder="Nombre y apellido"
-            autoComplete="name"
-          />
-          {fieldError('name')}
-        </label>
+        {/* Reason and name on one row: the form is as wide as the cards above it. */}
+        <div className="contact-grid">
+          <label>
+            <span>
+              Motivo <em>*</em>
+            </span>
+            <select
+              id="contact-subject"
+              required
+              {...invalid('subject')}
+              value={form.subject}
+              onChange={(event) => set('subject')(event.target.value)}
+            >
+              <option value="" disabled>
+                Elige un motivo
+              </option>
+              {subjects.map((subject) => (
+                <option key={subject}>{subject}</option>
+              ))}
+            </select>
+            {fieldError('subject')}
+          </label>
+          <label>
+            <span>
+              Nombre <em>*</em>
+            </span>
+            <input
+              id="contact-name"
+              required
+              {...invalid('name')}
+              minLength={3}
+              maxLength={255}
+              value={form.name}
+              onChange={(event) => set('name')(event.target.value)}
+              placeholder="Nombre y apellido"
+              autoComplete="name"
+            />
+            {fieldError('name')}
+          </label>
+        </div>
         {/* Phone and e-mail side by side: either one is enough, as the note under them says. */}
         <div className="contact-grid">
           <label>

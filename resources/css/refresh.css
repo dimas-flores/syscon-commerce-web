@@ -496,3 +496,11 @@ html body:not(:has(.bo-shell)) #app .contact-form-hint { font-size: 14px !import
 html body:not(:has(.bo-shell)) #app .contact-form label > span { font-size: 14px !important; }
 html body:not(:has(.bo-shell)) #app .contact-channels li > h2 + p { min-height: 3em !important; }
 @media (max-width: 900px) { html body:not(:has(.bo-shell)) #app .contact-channels li > h2 + p { min-height: 0 !important; } }
+
+/* ---------- Contacto: un solo ancho para todos los bloques ----------
+   Header and cards were 1200px, the form 760px and the questions 896px: three different edges. */
+html body:not(:has(.bo-shell)) #app .contact-main.is-single { max-width: none; width: 100%; }
+html body:not(:has(.bo-shell)) #app .contact-page .contact-form { max-width: none !important; width: 100% !important; margin-inline: 0 !important; box-sizing: border-box; }
+html body:not(:has(.bo-shell)) #app .contact-faq ul { max-width: none !important; width: 100% !important; margin-inline: 0 !important; }
+html body:not(:has(.bo-shell)) #app .contact-faq .contact-center { max-width: none !important; margin-inline: 0 !important; text-align: left !important; }
+html body:not(:has(.bo-shell)) #app .contact-faq .contact-center p { margin-inline: 0 !important; max-width: none !important; }
