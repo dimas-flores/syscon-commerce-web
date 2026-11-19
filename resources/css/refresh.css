@@ -446,3 +446,13 @@ html body:not(:has(.bo-shell)) #app .contact-channel-address { display: grid; ga
 html body:not(:has(.bo-shell)) #app .contact-channel-address strong { font-size: 16px; color: var(--c-ink); }
 html body:not(:has(.bo-shell)) #app .contact-channel-address span { font-size: 14px; color: var(--c-text); }
 @media (max-width: 900px) { html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > h2 + p { min-height: 0; } }
+/* The number and e-mail are text links, not a second button: older rules style every card link as a pill. */
+html body:not(:has(.bo-shell)) #app .contact-channels li a.contact-channel-value {
+  width: auto !important; min-height: 32px !important; padding: 0 !important; margin: 0 !important;
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  justify-content: flex-start !important; font-size: 18px !important; font-weight: 700 !important; color: var(--c-navy) !important;
+  text-decoration: underline !important; text-decoration-color: #cbd5e1 !important; text-underline-offset: 4px;
+}
+html body:not(:has(.bo-shell)) #app .contact-channels li a.contact-channel-value:hover { text-decoration-color: currentColor !important; }
+html body:not(:has(.bo-shell)) #app .contact-channels li > h2 + p { min-height: 3.2em !important; }
+@media (max-width: 900px) { html body:not(:has(.bo-shell)) #app .contact-channels li > h2 + p { min-height: 0 !important; } }
