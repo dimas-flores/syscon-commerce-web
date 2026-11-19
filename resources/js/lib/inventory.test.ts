@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import type { Product } from '../types';
 import { toCsv } from './csv';
-import { movableUnits, movementRoute, stockBy, stockTotals, transferError } from './inventory';
+import {
+  INVENTORY_NOT_DEPLOYED,
+  inventoryListError,
+  movableUnits,
+  movementRoute,
+  stockBy,
+  stockTotals,
+  transferError,
+} from './inventory';
 
 const product = (id: string, patch: Partial<Product>): Product => ({
   id,
@@ -85,5 +93,19 @@ describe('stock by destination', () => {
     expect(movementRoute({ from: 'SALE', to: 'WARRANTY' })).toBe('Venta → Garantía');
     expect(movementRoute({ from: null, to: 'SALE' })).toBe('Entrada → Venta');
     expect(movementRoute({ from: 'SALE', to: null })).toBe('Venta → Salida');
+  });
+});
+
+describe('inventory lists before the backend is deployed', () => {
+  it('explains a missing route instead of showing the framework message', () => {
+    const missing = Object.assign(
+      new Error('The route api/admin/inventory/stock could not be found.'),
+      {
+        status: 404,
+      },
+    );
+    expect((inventoryListError(missing) as Error).message).toBe(INVENTORY_NOT_DEPLOYED);
+    const forbidden = Object.assign(new Error('Acceso restringido.'), { status: 403 });
+    expect(inventoryListError(forbidden)).toBe(forbidden);
   });
 });

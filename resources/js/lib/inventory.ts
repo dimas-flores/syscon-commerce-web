@@ -92,3 +92,16 @@ export function movementRoute(movement: Pick<StockMovement, 'from' | 'to'>): str
   const to = movement.to ? destinationLabel[movement.to] : 'Salida';
   return `${from} → ${to}`;
 }
+
+export const INVENTORY_NOT_DEPLOYED =
+  'El servidor todavía no tiene el stock por destino: falta desplegar el backend con su migración.';
+
+/**
+ * The stock and movement lists only 404 when the platform has no such route yet (web deployed
+ * before the backend): say that plainly instead of the framework's English message.
+ */
+export function inventoryListError(error: unknown): unknown {
+  return error instanceof Error && (error as Error & { status?: number }).status === 404
+    ? Object.assign(new Error(INVENTORY_NOT_DEPLOYED), { status: 404 })
+    : error;
+}
