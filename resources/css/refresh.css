@@ -529,12 +529,13 @@ html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-search butto
   html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-navbar { grid-template-rows: 0fr; opacity: 0; border-top-color: transparent; }
   /* Clipped only while folded, so the open categories panel is never cut. */
   html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-navbar > .store-navbar-row { overflow: hidden; }
-  /* Folded, it comes back when the pointer rests on the header or the keyboard enters it, so
-     Productos, Categorías, Nosotros and Contacto stay one step away at any scroll. */
-  html body:not(:has(.bo-shell)) #app .store-header.is-compact:is(:hover, :focus-within) .store-navbar {
+  /* Folded, it comes back when the pointer rests on the header or the keyboard (Tab) enters it, so
+     Productos, Categorías, Nosotros and Contacto stay one step away at any scroll. :focus-visible,
+     not :focus-within: after a click the link keeps focus and would hold the header open. */
+  html body:not(:has(.bo-shell)) #app .store-header.is-compact:is(:hover, :has(:focus-visible)) .store-navbar {
     grid-template-rows: 1fr; opacity: 1; border-top-color: var(--c-line-soft); transition-delay: 150ms;
   }
-  html body:not(:has(.bo-shell)) #app .store-header.is-compact:is(:hover, :focus-within) .store-navbar > .store-navbar-row { overflow: visible; }
+  html body:not(:has(.bo-shell)) #app .store-header.is-compact:is(:hover, :has(:focus-visible)) .store-navbar > .store-navbar-row { overflow: visible; }
 }
 @media (max-width: 900px) {
   html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-mainbar-row { min-height: 0; padding-block: 6px; row-gap: 6px; }
