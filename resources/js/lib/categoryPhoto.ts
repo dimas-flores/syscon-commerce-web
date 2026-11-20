@@ -1,4 +1,5 @@
 import acceso from '../../images/photos/cat-acceso.webp';
+import videovigilancia from '../../images/photos/cat-videovigilancia.webp';
 import accesorios from '../../images/photos/cat-accesorios.webp';
 import accessPoints from '../../images/photos/cat-access-points.webp';
 import almacenamiento from '../../images/photos/cat-almacenamiento.webp';
@@ -23,6 +24,7 @@ import { normalize } from './catalog';
  */
 const categoryPhotos: [RegExp, string][] = [
   [/control de acceso/, acceso],
+  [/videovigilancia/, videovigilancia],
   [/camara|vigilan|cctv/, camaras],
   [/antivirus|segur/, antivirus],
   [/licenc|software|office|windows/, licencias],

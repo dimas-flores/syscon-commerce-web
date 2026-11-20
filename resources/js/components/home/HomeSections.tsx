@@ -454,6 +454,7 @@ const categoryBlurbs: [RegExp, string][] = [
   [/camara|vigilan|segur/, 'Videovigilancia para tu casa o negocio.'],
   [/periferic/, 'Teclados, mouse y accesorios para tu escritorio.'],
   [/memoria|ram/, 'Más velocidad para tu computadora.'],
+  [/videovigilancia/, 'Grabadores, cámaras analógicas y accesorios.'],
   [/control de acceso/, 'Cerraduras, lectores biométricos y videoporteros.'],
   [/rack/, 'Orden y protección para tus equipos de red.'],
   [/router/, 'Conexión a internet rápida y segura.'],
