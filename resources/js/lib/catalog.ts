@@ -1,3 +1,4 @@
+import { isServicePlan } from './servicePlans';
 import { publicProductCode } from './productPresentation';
 import type { Product } from '../types';
 
@@ -94,7 +95,21 @@ export type CatalogFilters = {
   minPrice: number | null;
   maxPrice: number | null;
   sort: SortKey;
+  /** Key of `features`; empty means any. */
+  feature?: string;
 };
+
+/** Traits the supplier writes into the product name. */
+export const features = [
+  { key: 'interior', label: 'Interior', pattern: /\bint(er(ior)?)?\b/i },
+  { key: 'exterior', label: 'Exterior', pattern: /\bext(erior)?\b/i },
+  { key: 'wifi', label: 'Con WiFi', pattern: /wi-?fi/i },
+  { key: '2mp', label: '2 megapíxeles', pattern: /\b2 ?mp\b/i },
+  { key: '4mp', label: '4 megapíxeles', pattern: /\b4 ?mp\b/i },
+];
+
+const hasFeature = (name: string, key: string) =>
+  features.find((item) => item.key === key)?.pattern.test(name) ?? true;
 
 /** URL parameters shared by the header search, the Home links and the catalog. */
 export const catalogParams = {
@@ -102,6 +117,7 @@ export const catalogParams = {
   category: 'categoria',
   brand: 'marca',
   onlyAvailable: 'disponible',
+  feature: 'rasgo',
   minPrice: 'desde',
   maxPrice: 'hasta',
   sort: 'orden',
@@ -120,6 +136,7 @@ export function readFilters(params: URLSearchParams): CatalogFilters {
     category: params.get(catalogParams.category) ?? '',
     brand: params.get(catalogParams.brand) ?? '',
     onlyAvailable: params.get(catalogParams.onlyAvailable) === '1',
+    ...(params.get(catalogParams.feature) && { feature: params.get(catalogParams.feature)! }),
     minPrice: readPrice(params.get(catalogParams.minPrice)),
     maxPrice: readPrice(params.get(catalogParams.maxPrice)),
     sort: sortOptions.some((option) => option.value === sort) ? (sort as SortKey) : 'relevancia',
@@ -160,12 +177,16 @@ export function filterProducts(products: Product[], filters: CatalogFilters): Pr
       (!filters.category || product.category === filters.category) &&
       (!filters.brand || product.brand === filters.brand) &&
       (!filters.onlyAvailable || product.stock > 0) &&
+      (!filters.feature || hasFeature(product.name, filters.feature)) &&
       (filters.minPrice === null || Number(product.price) >= filters.minPrice) &&
       (filters.maxPrice === null || Number(product.price) <= filters.maxPrice),
   );
   const byPrice = (a: Product, b: Product) => Number(a.price) - Number(b.price);
   if (filters.sort === 'relevancia') {
-    result.sort((a, b) => Number(b.stock > 0) - Number(a.stock > 0));
+    // Equipment first (cameras ahead); the monthly internet plans close the list.
+    const rank = (p: Product) =>
+      isServicePlan(p) ? 3 : p.category === 'Cámaras IP' ? 0 : p.stock > 0 ? 1 : 2;
+    result.sort((a, b) => rank(a) - rank(b));
   }
   if (filters.sort === 'precio-asc') result.sort(byPrice);
   if (filters.sort === 'precio-desc') result.sort((a, b) => byPrice(b, a));

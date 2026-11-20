@@ -16,7 +16,7 @@ class PricingGatewayController extends GatewayController
         $method = $request->method();
         $result = $this->api->authenticated($method, '/api/admin/pricing/'.$path, $method === 'GET' || $method === 'DELETE' ? null : $request->all());
         // An approved price changes what the store shows.
-        if ($result['status'] < 300 && str_ends_with($path, '/approve')) Cache::forget('catalog.products');
+        if ($result['status'] < 300 && (str_ends_with($path, '/approve') || ($path === 'import' && $request->boolean('apply')))) Cache::forget('catalog.products');
         return $this->reply($result);
     }
 }

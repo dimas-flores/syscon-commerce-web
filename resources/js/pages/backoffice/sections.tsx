@@ -1,3 +1,6 @@
+import { ServicesAdmin } from './ServicesAdmin';
+import { WarrantiesAdmin } from './WarrantiesAdmin';
+import { QuotesAdmin } from './QuotesAdmin';
 import type { ReactElement } from 'react';
 import { permissions, type Permission } from '../../lib/auth';
 import { ActivityAdmin } from './ActivityAdmin';
@@ -134,6 +137,30 @@ export const sections: Section[] = [
     group: 'Ventas',
     permission: permissions.ordersManage,
     element: <OrdersAdmin />,
+  },
+  {
+    path: 'cotizaciones',
+    description: 'Cotizar productos, imprimir el PDF y pasarlo a venta.',
+    label: 'Cotizaciones',
+    group: 'Ventas',
+    permission: permissions.salesCreate,
+    element: <QuotesAdmin />,
+  },
+  {
+    path: 'garantias',
+    description: 'Registrar números de serie y revisar si la garantía sigue vigente.',
+    label: 'Garantías',
+    group: 'Ventas',
+    permission: permissions.ordersManage,
+    element: <WarrantiesAdmin />,
+  },
+  {
+    path: 'servicios',
+    description: 'Programar instalaciones, mantenimientos y reparaciones.',
+    label: 'Instalaciones y servicio',
+    group: 'Ventas',
+    permission: permissions.ordersManage,
+    element: <ServicesAdmin />,
   },
   {
     path: 'venta-directa',

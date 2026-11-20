@@ -38,7 +38,12 @@ export function Cart({ account = false }: { account?: boolean }) {
   const hours = methods.data?.reservationHours;
   // Said before checkout, so nobody has to go in to find out how they will pay.
   const gateway = onlineGateway(methods.data?.gateways);
-  const payWith = [gateway?.name, methods.data?.manual ? 'transferencia' : null].filter(Boolean);
+  // Same order as checkout.
+  const payWith = [
+    methods.data?.yape ? 'Yape' : null,
+    methods.data?.manual ? 'transferencia' : null,
+    gateway?.name,
+  ].filter(Boolean);
   const navigate = useNavigate();
   const quoteCart = () => {
     for (const line of cart) quote.add(line.product, line.quantity);
@@ -151,7 +156,10 @@ export function Cart({ account = false }: { account?: boolean }) {
               </Link>
             )}
             {payWith.length > 0 && (
-              <p className="flow-note cart-pay-with">Pagas con {payWith.join(' o ')}.</p>
+              <p className="flow-note cart-pay-with">
+                Pagas con{' '}
+                {new Intl.ListFormat('es', { type: 'disjunction' }).format(payWith as string[])}.
+              </p>
             )}
             <button type="button" className="link-button cart-quote" onClick={quoteCart}>
               ¿Compras por volumen? Solicitar cotización

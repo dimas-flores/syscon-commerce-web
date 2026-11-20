@@ -159,12 +159,12 @@ export function OrderPage() {
         <PageHero
           large
           title="Tu pedido fue registrado"
-          text="Recibimos tu pedido. Revisa aquí el estado del pago y la coordinación de entrega."
+          text="Recibimos tu pedido."
         >
           <p className="page-hero-order">Orden #{shortId(id)}</p>
         </PageHero>
       ) : (
-        <PageHero title={`Pedido ${shortId(id)}`} text="Estado, productos y pago de tu pedido." />
+        <PageHero title={`Pedido ${shortId(id)}`} />
       )}
       <div className="container shopping-navigation">
         <ShoppingBackLink to="/cuenta/pedidos">Volver a mis pedidos</ShoppingBackLink>
@@ -286,11 +286,11 @@ export function OrderPage() {
                     <p className="flow-note">
                       {gateway
                         ? methods.data?.manual
-                          ? 'Paga en línea con tarjeta, o elige transferencia bancaria.'
-                          : 'Paga en línea. El estado de tu pedido se actualizará apenas se confirme el pago.'
+                          ? 'Elige cómo pagar.'
+                          : 'Paga en línea.'
                         : 'Paga por transferencia bancaria. Conserva el identificador de tu solicitud.'}
                       {data.expiresAt &&
-                        ` Reservamos tus productos hasta el ${formatDateTime(data.expiresAt)}; si el pago no se confirma antes, el pedido vence.`}
+                        ` Reservado hasta el ${formatDateTime(data.expiresAt).replace(/\.$/, '')}.`}
                     </p>
                   )}
                   {payError && <ErrorBox message={payError} />}

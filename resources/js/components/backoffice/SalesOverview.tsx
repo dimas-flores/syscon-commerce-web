@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { StatCard } from './StatCard';
-import { CardIcon, ClockIcon, ReceiptIcon, TrendIcon } from '../icons';
+import { ClockIcon, ReceiptIcon, TrendIcon } from '../icons';
 import { defaultPeriod, periodDays } from '../../lib/reports';
 import { api } from '../../services/api';
 import { money } from '../../state';
@@ -50,13 +50,6 @@ function WeekSalesView({ data, days }: { data: SalesSummary; days: string[] }) {
           icon={<ReceiptIcon />}
           tone="blue"
           value={money(Number(data.sales.averageTicket))}
-        />
-        <StatCard
-          label="Pedidos con pago pendiente"
-          icon={<CardIcon />}
-          tone="amber"
-          value={pending.orders}
-          hint={pending.orders ? money(Number(pending.total)) : 'Nada pendiente'}
         />
         <StatCard
           label="Reservas que vencen en 24 h"

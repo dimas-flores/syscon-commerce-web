@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useAccountPath } from '../hooks/useAccountPath';
 import team from '../../images/photos/nosotros.webp';
 import homeIcon from '../../images/catalog/home.svg';
-import { HeadsetIcon, SearchIcon, ShieldIcon, StoreIcon } from '../components/icons';
+import { HeadsetIcon, SearchIcon, StoreIcon } from '../components/icons';
 import { api } from '../services/api';
 import { useData } from '../ui';
 import { SecuritySectors } from '../components/home/HomeSections';
@@ -50,9 +50,6 @@ export function About() {
 
       <section className="about-hero container" aria-labelledby="about-title">
         <div>
-          <span className="about-pill">
-            <ShieldIcon size={13} /> Tecnología y seguridad desde Juliaca
-          </span>
           <h1 id="about-title">Quiénes somos</h1>
           <p>
             Somos Grupo Syscon S.A.C., una empresa de Juliaca que vende tecnología y brinda

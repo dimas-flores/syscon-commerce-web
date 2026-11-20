@@ -70,7 +70,7 @@ const heroSlides: {
     photo: securityPhoto,
     photoSmall: securityPhotoSmall,
     title: 'Cámaras de seguridad y redes en Juliaca',
-    text: 'Compra equipos o pide asesoría para tu instalación.',
+    text: 'Para tu hogar, negocio o empresa: compra equipos o pide asesoría para instalarlos.',
     primary: {
       to: `/catalogo?${new URLSearchParams({ categoria: 'Cámaras IP' })}`,
       label: 'Ver cámaras y precios',
@@ -181,7 +181,7 @@ export function HomeHero({
           ...slide,
           secondary: { to: '/contacto', label: 'Contacto' } as HeroAction,
         }))
-    : available.filter((slide) => !slide.emptyOnly && (!slide.ficon || ficonFrom != null));
+    : available.filter((slide) => !slide.emptyOnly && !slide.ficon);
   const [rawIndex, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [stopped, setStopped] = useState(false);

@@ -66,7 +66,7 @@ export function YapePayment({
           )}
           .
         </li>
-        <li>Copia el número de operación de la constancia y escríbelo aquí.</li>
+        <li>Escribe aquí el número de operación.</li>
       </ol>
       <label className="field">
         Número de operación
@@ -78,7 +78,7 @@ export function YapePayment({
           onChange={(event) => setOperation(event.target.value.replace(/\D/g, ''))}
           placeholder="Ej. 12345678"
         />
-        <small>Confirmamos tu pago apenas verificamos el abono en Yape.</small>
+        <small>Lo confirmamos al ver el abono.</small>
       </label>
       {error && <ErrorBox message={error} />}
       <button type="submit" className="flow-button" disabled={busy}>

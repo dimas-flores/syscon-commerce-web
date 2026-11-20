@@ -38,6 +38,8 @@ import {
   TruckIcon,
   UsersIcon,
   BoltIcon,
+  ClockIcon,
+  CheckIcon,
 } from '../../components/icons';
 import { can, canUseBackoffice, displayName, initials, roleLabel } from '../../lib/auth';
 import {
@@ -63,6 +65,9 @@ const sectionIcons: Record<string, ReactElement> = {
   compras: <TruckIcon size={18} />,
   'uso-interno': <ClipboardIcon size={18} />,
   pedidos: <CartIcon size={18} />,
+  cotizaciones: <ReceiptIcon size={18} />,
+  garantias: <CheckIcon size={18} />,
+  servicios: <ClockIcon size={18} />,
   'venta-directa': <BoltIcon size={18} />,
   caja: <CashIcon size={18} />,
   pagos: <CardIcon size={18} />,
@@ -162,7 +167,10 @@ export function Backoffice() {
   };
 
   return (
-    <div className="bo-shell">
+    <div
+      className="bo-shell"
+      style={{ '--bo-sidebar-width': `${layout.width}px` } as CSSProperties}
+    >
       <header className="bo-topbar">
         <button
           type="button"
@@ -224,7 +232,6 @@ export function Backoffice() {
       </header>
       <div
         className={`bo-body${layout.collapsed ? ' is-collapsed' : ''}${resizing ? ' is-resizing' : ''}`}
-        style={{ '--bo-sidebar-width': `${layout.width}px` } as CSSProperties}
       >
         <nav
           ref={sidebarRef}

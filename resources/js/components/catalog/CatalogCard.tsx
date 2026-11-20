@@ -1,4 +1,5 @@
-import { isOnOrder, onOrderHref, ON_ORDER_LABEL } from '../../lib/onOrder';
+import { isOnOrder, ON_ORDER_LABEL } from '../../lib/onOrder';
+import { useQuote } from '../../lib/quote';
 import { useState } from 'react';
 import { EyeIcon } from '../icons';
 import { ProductQuickView } from './ProductQuickView';
@@ -16,6 +17,8 @@ import '../../../css/products.css';
 /** Product card of Figma "Client / Productos" (3-column catalog grid). */
 export function CatalogCard({ product }: { product: Product }) {
   const add = useConfirmAdd();
+  const quote = useQuote();
+  const listed = quote.lines.some((line) => line.id === product.id);
   const [quickView, setQuickView] = useState(false);
   const { cart } = useShop();
   const inCart = cart.find((line) => line.product.id === product.id)?.quantity ?? 0;
@@ -87,6 +90,7 @@ export function CatalogCard({ product }: { product: Product }) {
       <Link className="catalog-card-title" to={url} state={returnState} title={product.name}>
         {product.name}
       </Link>
+      {!isServicePlan(product) && <span className="catalog-card-sku">SKU {product.sku}</span>}
       {highlights.length > 0 && (
         <ul className="catalog-card-highlights">
           {highlights.map((text) => (
@@ -103,7 +107,6 @@ export function CatalogCard({ product }: { product: Product }) {
           {money(Number(product.price))}
           {planPriceSuffix(product) && <small>{planPriceSuffix(product)}</small>}
         </strong>
-        {onOrder && <small>Precio referencial</small>}
         {isServicePlan(product) && (
           <Link className="catalog-card-plan-note" to={planInquiryUrl(product)}>
             Velocidad y cobertura: consúltalas con nosotros
@@ -119,15 +122,17 @@ export function CatalogCard({ product }: { product: Product }) {
               Consultar
             </Link>
           ) : onOrder ? (
-            <a
-              className="catalog-card-add"
-              href={onOrderHref(product)}
-              target="_blank"
-              rel="noopener"
-            >
-              Pedir
-              <span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
-            </a>
+            // Several on-order products travel in one message from the list page.
+            listed ? (
+              <Link className="catalog-card-add" to="/cotizacion">
+                ✓ En cotización
+              </Link>
+            ) : (
+              <button type="button" className="catalog-card-add" onClick={() => quote.add(product)}>
+                Pedir
+                <span className="visually-hidden"> {product.name}: agregar a tu cotización</span>
+              </button>
+            )
           ) : (
             <button
               type="button"

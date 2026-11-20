@@ -62,6 +62,7 @@ export function CatalogSidebar({
   brands,
   priceBounds,
   results,
+  features = [],
   open,
   onChange,
   onClose,
@@ -71,6 +72,7 @@ export function CatalogSidebar({
   brands: CatalogGroup[];
   priceBounds: [number, number];
   results: number;
+  features?: { key: string; label: string; count: number }[];
   open: boolean;
   onChange: Change;
   onClose: () => void;
@@ -237,6 +239,22 @@ export function CatalogSidebar({
                 />
               ))}
             </div>
+          </Block>
+        )}
+        {features.length > 0 && (
+          <Block title="Características" open={Boolean(filters.feature)}>
+            {features.map((item) => (
+              <Option
+                key={item.key}
+                label={`${item.label} (${item.count})`}
+                checked={filters.feature === item.key}
+                onChange={() =>
+                  onChange({
+                    [catalogParams.feature]: filters.feature === item.key ? '' : item.key,
+                  })
+                }
+              />
+            ))}
           </Block>
         )}
         <Block title="Disponibilidad" open={filters.onlyAvailable}>

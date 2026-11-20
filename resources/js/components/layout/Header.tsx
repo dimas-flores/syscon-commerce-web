@@ -45,6 +45,7 @@ export function Brand({ clear = false }: { clear?: boolean }) {
 }
 
 const mainLinks = [
+  { to: '/', label: 'Inicio' },
   { to: '/catalogo', label: 'Productos' },
   { to: '/categorias', label: 'Categorías' },
   { to: '/nosotros', label: 'Nosotros' },
@@ -270,19 +271,22 @@ export function Header() {
               link.to === '/categorias' ? (
                 <CategoryMenu key={link.to} />
               ) : (
-                <NavLink key={link.to} to={link.to}>
+                <NavLink key={link.to} to={link.to} end={link.to === '/'}>
                   {link.label}
                 </NavLink>
               ),
             )}
           </nav>
+          <Link className="store-nav-quote" to="/contacto#formulario">
+            Solicitar cotización
+          </Link>
         </div>
       </div>
       <div id="store-menu" className="store-menu" hidden={!open}>
         <nav className="container" aria-label="Menú">
           <div className="store-menu-main">
             {mainLinks.map((link) => (
-              <NavLink key={link.to} to={link.to}>
+              <NavLink key={link.to} to={link.to} end={link.to === '/'}>
                 {link.label}
               </NavLink>
             ))}

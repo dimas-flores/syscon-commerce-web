@@ -1,3 +1,4 @@
+import { PriceImport } from '../../components/backoffice/PriceImport';
 import { PriceRanges } from '../../components/backoffice/PriceRanges';
 import { useMemo, useState, type FormEvent } from 'react';
 import { PageHeader } from '../../components/backoffice/PageHeader';
@@ -28,7 +29,7 @@ export function PricingAdmin() {
     { id: 'suggestions', label: 'Sugerencias', count: pending?.length },
     { id: 'references', label: 'Enlaces de productos' },
     { id: 'sources', label: 'Empresas de referencia' },
-    { id: 'margins', label: 'Márgenes por categoría' },
+    { id: 'margins', label: 'Márgenes de ganancia' },
   ];
   return (
     <>
@@ -56,6 +57,7 @@ export function PricingAdmin() {
       {tab === 'margins' && (
         <>
           <PriceRanges onChange={suggestions.reload} />
+          <PriceImport />
           <Margins onChange={suggestions.reload} />
         </>
       )}

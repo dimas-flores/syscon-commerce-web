@@ -589,3 +589,39 @@ export type InvoiceCustomer = {
   customerDocumentNumber: string;
   customerName: string;
 };
+
+/** Staff quote; `items` only comes when a single quote is read. */
+export type Quote = {
+  id: string;
+  code: string;
+  customerName: string;
+  customerDocument: string | null;
+  customerPhone: string | null;
+  total: string;
+  validUntil: string;
+  createdAt: string;
+  items?: { productId: string; sku: string; name: string; quantity: number; unitPrice: string }[];
+};
+
+export type Warranty = {
+  id: string;
+  serial: string;
+  productName: string;
+  customerName: string;
+  customerPhone: string | null;
+  soldOn: string;
+  endsOn: string;
+  active: boolean;
+};
+
+export type ServiceOrder = {
+  id: string;
+  type: string;
+  customerName: string;
+  customerPhone: string | null;
+  address: string;
+  technician: string | null;
+  scheduledOn: string;
+  status: string;
+  notes: string | null;
+};

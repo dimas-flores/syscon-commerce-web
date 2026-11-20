@@ -1,3 +1,4 @@
+import { isOnOrder, ON_ORDER_LABEL } from '../../lib/onOrder';
 import { publicBrand, publicProductCode } from '../../lib/productPresentation';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -34,8 +35,8 @@ export function ProductComparison({
     ['Código', publicProductCode(product), publicProductCode(other)],
     [
       'Disponibilidad',
-      product.stock > 0 ? 'Disponible' : 'No disponible',
-      other.stock > 0 ? 'Disponible' : 'No disponible',
+      product.stock > 0 ? 'Disponible' : isOnOrder(product) ? ON_ORDER_LABEL : 'No disponible',
+      other.stock > 0 ? 'Disponible' : isOnOrder(other) ? ON_ORDER_LABEL : 'No disponible',
     ],
     ...keys.map((key) => [
       left.get(key)?.label ?? right.get(key)!.label,

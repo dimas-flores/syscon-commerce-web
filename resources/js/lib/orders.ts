@@ -14,7 +14,7 @@ export const orderStatusLabels: Record<string, string> = {
 
 const customerOrderHints: Record<string, string> = {
   PAYMENT_PENDING:
-    'Tu siguiente paso es completar el pago. La confirmación en línea depende de la pasarela; los pagos manuales los verifica el equipo.',
+    'Siguiente paso: completar el pago.',
   PAID: 'El pago está confirmado. El equipo coordinará la preparación y entrega del pedido.',
   PROCESSING:
     'Tu pedido está en preparación. Puedes consultar la modalidad de entrega registrada abajo.',

@@ -11,6 +11,7 @@ import {
   catalogParams,
   catalogPriceBounds,
   catalogSearchQuery,
+  features,
   filterProducts,
   groupProducts,
   pageNumbers,
@@ -21,6 +22,7 @@ import {
   type CatalogFilters,
 } from '../lib/catalog';
 import { api } from '../services/api';
+import { QuoteBar } from '../components/catalog/QuoteBar';
 import { useData, ErrorBox, Empty } from '../ui';
 import '../../css/products.css';
 import '../../css/storefront.css';
@@ -50,6 +52,12 @@ function appliedFilters(filters: CatalogFilters): Chip[] {
       keys: [catalogParams.minPrice, catalogParams.maxPrice],
       label: 'Precio',
       value: price,
+    },
+    Boolean(filters.feature) && {
+      keys: [catalogParams.feature],
+      label: 'Característica',
+      value:
+        features.find((item) => item.key === filters.feature)?.label ?? String(filters.feature),
     },
     filters.onlyAvailable && {
       keys: [catalogParams.onlyAvailable],
@@ -88,6 +96,17 @@ function CatalogLoading({ size }: { size: number }) {
 }
 
 /** Figma "Client / Productos": compact header with search, filter sidebar and 3-column grid. */
+/** One-tap shortcuts above the products, for customers who do not know model names. */
+const quickPicks = [
+  { label: 'Cámaras', param: catalogParams.category, value: 'Cámaras IP' },
+  { label: 'Redes', param: catalogParams.category, value: 'Redes' },
+  { label: 'Control de acceso', param: catalogParams.category, value: 'Control de acceso' },
+  { label: 'Energía', param: catalogParams.category, value: 'Energía' },
+  { label: 'Para exterior', param: catalogParams.feature, value: 'exterior' },
+  { label: 'Para interior', param: catalogParams.feature, value: 'interior' },
+  { label: 'Con WiFi', param: catalogParams.feature, value: 'wifi' },
+];
+
 export function Catalog() {
   const accountPath = useAccountPath();
   const { data, loading, error, reload } = useData(api.products);
@@ -124,6 +143,12 @@ export function Catalog() {
         (brand) => !/^demo\b/i.test(brand.name),
       ),
       inStock: filterProducts(products, { ...filters, onlyAvailable: true }).length,
+      features: features
+        .map((item) => ({
+          ...item,
+          count: filterProducts(products, { ...filters, feature: item.key }).length,
+        }))
+        .filter((item) => item.count > 0),
       bounds: catalogPriceBounds(products, filters),
     };
   }, [data, filters]);
@@ -174,8 +199,39 @@ export function Catalog() {
       <div className="catalog-head">
         <div>
           <h1>Productos</h1>
-          <p>Precios con IGV incluido y retiro gratis en nuestra tienda de Juliaca.</p>
+          <p>Precios referenciales con IGV incluido. Retiro gratis en nuestra tienda de Juliaca.</p>
         </div>
+      </div>
+      <div className="catalog-quick" role="group" aria-label="Atajos">
+        {quickPicks
+          .filter(
+            (pick) =>
+              pick.param !== catalogParams.category ||
+              (data ?? []).some((product) => product.category === pick.value),
+          )
+          .map((pick) => {
+            const active =
+              (pick.param === catalogParams.category ? filters.category : filters.feature) ===
+              pick.value;
+            // A shortcut that would leave the list empty is switched off instead.
+            const empty =
+              !active &&
+              filterProducts(data ?? [], {
+                ...filters,
+                [pick.param === catalogParams.category ? 'category' : 'feature']: pick.value,
+              }).length === 0;
+            return (
+              <button
+                key={pick.label}
+                type="button"
+                aria-pressed={active}
+                disabled={empty}
+                onClick={() => update({ [pick.param]: active ? '' : pick.value })}
+              >
+                {pick.label}
+              </button>
+            );
+          })}
       </div>
       {chips.length > 0 && (
         <div className="catalog-applied" role="group" aria-label="Filtros aplicados">
@@ -238,6 +294,7 @@ export function Catalog() {
             brands={facets.brands}
             priceBounds={facets.bounds}
             results={facets.results.length}
+            features={facets.features}
             open={filtersOpen}
             onChange={update}
             onClose={() => setFiltersOpen(false)}
@@ -405,6 +462,7 @@ export function Catalog() {
           </section>
         </div>
       )}
+      <QuoteBar />
     </div>
   );
 }

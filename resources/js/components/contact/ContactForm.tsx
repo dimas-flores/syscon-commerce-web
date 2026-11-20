@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useLocation } from 'react-router-dom';
 import { ArrowRightIcon, MailIcon } from '../icons';
 import { company } from '../layout/Header';
 import { isEmail } from '../../lib/validation';
@@ -72,10 +72,12 @@ export function ContactForm() {
   const [sent, setSent] = useState(false);
 
   // Links such as "Cotizar para mi empresa" open the page on the prefilled form.
+  // Keyed on the location so the header button also works when already on this page.
+  const location = useLocation();
   useEffect(() => {
-    if (window.location.hash === '#formulario')
+    if (location.hash === '#formulario')
       document.getElementById('formulario')?.scrollIntoView({ block: 'start' });
-  }, []);
+  }, [location.key, location.hash]);
   const set = (key: keyof typeof form) => (value: string) => {
     setForm((current) => ({ ...current, [key]: value }));
     setFieldErrors((current) => {

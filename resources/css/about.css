@@ -48,18 +48,6 @@
   gap: 32px;
   padding: 32px 0 64px;
 }
-.about-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px;
-  border-radius: 12px;
-  background: var(--c-line);
-  color: var(--c-navy);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
 .about-hero h1 {
   margin: 16px 0;
   font-size: 48px;
@@ -705,11 +693,6 @@
 }
 .about-hero {
   padding-top: 28px;
-}
-.about-pill {
-  border-radius: 999px;
-  background: var(--c-sky-soft);
-  color: var(--c-navy-dark);
 }
 .about-hero h1 {
   color: var(--c-navy-dark);

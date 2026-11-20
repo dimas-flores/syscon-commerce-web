@@ -110,9 +110,7 @@ function AdminForm({ onCreated }: { onCreated: (issued: IssuedPassword) => void 
     >
       <h2 id="admin-form-title">Nueva cuenta de administrador</h2>
       <p className="muted">
-        La cuenta nace <strong>pendiente de validación</strong> y con una contraseña temporal. El
-        administrador podrá operar el catálogo, pedidos, pagos, caja y comprobantes SUNAT; la venta
-        directa, proveedores, reportes, compras, uso interno y usuarios siguen siendo solo tuyos.
+        La cuenta queda <strong>pendiente de validación</strong>, con contraseña temporal.
       </p>
       <div className="field-row">
         <label className="field">
@@ -403,7 +401,7 @@ export function UsersAdmin() {
     <>
       <PageHeader
         title="Usuarios"
-        description="Cuentas del personal y de los clientes. Solo el superadministrador crea y valida administradores, cambia roles y elige los permisos de cada administrador."
+        description="Personal y clientes, con sus roles y permisos."
       />
       {issued ? (
         <IssuedPasswordNotice issued={issued} onClose={() => setIssued(null)} />

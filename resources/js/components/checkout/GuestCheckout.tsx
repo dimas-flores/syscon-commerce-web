@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { PageHero, PageSection } from '../layout/PageHero';
 import { api } from '../../services/api';
 import { money, useShop } from '../../state';
@@ -34,6 +34,8 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
       </div>
     );
   if (user) return children;
+  // Nothing to buy: the cart page says so, instead of asking for contact details.
+  if (!cart.length && !busy) return <Navigate to="/carrito" replace />;
 
   const set = (key: keyof typeof form, value: string | boolean) =>
     setForm((current) => ({ ...current, [key]: value }));
@@ -148,31 +150,25 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
           </form>
         </PageSection>
         <PageSection title="Tu pedido" soft>
-          {cart.length === 0 ? (
-            <p className="flow-note">
-              Tu carrito está vacío. <Link to="/catalogo">Ver productos</Link>
-            </p>
-          ) : (
-            <OrderSummary
-              lines={cart}
-              totalLabel="Total a pagar"
-              note={reservationNote(methods.data?.reservationHours)}
-            >
-              <ul className="checkout-lines">
-                {cart.map(({ product, quantity }) => (
-                  <li key={product.id} className="checkout-line">
-                    <span>
-                      {product.name} × {quantity}
-                    </span>
-                    <strong>{money(Number(product.price) * quantity)}</strong>
-                  </li>
-                ))}
-              </ul>
-              <Link className="link-button" to="/carrito">
-                Editar carrito
-              </Link>
-            </OrderSummary>
-          )}
+          <OrderSummary
+            lines={cart}
+            totalLabel="Total a pagar"
+            note={reservationNote(methods.data?.reservationHours)}
+          >
+            <ul className="checkout-lines">
+              {cart.map(({ product, quantity }) => (
+                <li key={product.id} className="checkout-line">
+                  <span>
+                    {product.name} × {quantity}
+                  </span>
+                  <strong>{money(Number(product.price) * quantity)}</strong>
+                </li>
+              ))}
+            </ul>
+            <Link className="link-button" to="/carrito">
+              Editar carrito
+            </Link>
+          </OrderSummary>
         </PageSection>
       </div>
     </>

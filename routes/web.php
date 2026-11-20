@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Gateway\AfterSalesGatewayController;
 use App\Http\Controllers\Gateway\AuthGatewayController;
 use App\Http\Controllers\Gateway\CashGatewayController;
 use App\Http\Controllers\Gateway\CatalogGatewayController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\Gateway\InventoryGatewayController;
 use App\Http\Controllers\Gateway\InvoiceGatewayController;
 use App\Http\Controllers\Gateway\OrderGatewayController;
 use App\Http\Controllers\Gateway\PaymentGatewayController;
+use App\Http\Controllers\Gateway\QuoteGatewayController;
 use App\Http\Controllers\Gateway\ReportGatewayController;
 use App\Http\Controllers\Gateway\SaleGatewayController;
 use App\Http\Controllers\Gateway\PricingGatewayController;
@@ -70,13 +72,19 @@ Route::prefix('web-api')->middleware(SessionIdleTimeout::class)->group(function 
     Route::post('/admin/cash/movements', [CashGatewayController::class, 'movement']);
     Route::post('/admin/cash/close', [CashGatewayController::class, 'close']);
     Route::get('/admin/cash/sessions', [CashGatewayController::class, 'sessions']);
+    Route::match(['get', 'post'], '/admin/warranties', [AfterSalesGatewayController::class, 'warranties']);
+    Route::match(['get', 'post'], '/admin/services', [AfterSalesGatewayController::class, 'services']);
+    Route::patch('/admin/services/{id}', [AfterSalesGatewayController::class, 'serviceStatus'])->whereUuid('id');
+    Route::match(['get', 'post'], '/admin/quotes', [QuoteGatewayController::class, 'quotes']);
+    Route::get('/admin/quotes/{id}', [QuoteGatewayController::class, 'show'])->whereUuid('id');
+    Route::get('/admin/quotes/{id}/pdf', [QuoteGatewayController::class, 'pdf'])->whereUuid('id');
     Route::get('/admin/customers', [SaleGatewayController::class, 'customers']);
     Route::get('/admin/reports/summary', [ReportGatewayController::class, 'summary']);
     Route::get('/admin/reports/sales', [ReportGatewayController::class, 'sales']);
     // Reference prices: only these platform paths are reachable through the gateway.
     Route::get('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->whereIn('path', ['suggestions', 'sources', 'references', 'margins', 'ranges']);
     Route::post('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])
-        ->where('path', 'sources|references|products/[0-9a-f-]{36}/(approve|dismiss)|references/[0-9a-f-]{36}/(price|refresh)');
+        ->where('path', 'import|sources|references|products/[0-9a-f-]{36}/(approve|dismiss)|references/[0-9a-f-]{36}/(price|refresh)');
     Route::patch('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->where('path', 'sources/[0-9a-f-]{36}');
     Route::put('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->where('path', 'ranges|margins/[0-9a-f-]{36}');
     Route::delete('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->where('path', 'references/[0-9a-f-]{36}');

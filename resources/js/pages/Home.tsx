@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import {
-  BusinessSecurity,
   CameraCarousel,
   CategoryCarousel,
   HomeHero,
@@ -12,6 +11,8 @@ import { groupProducts, normalize, pickFeatured } from '../lib/catalog';
 import { api } from '../services/api';
 import type { Product } from '../types';
 import { useData, ErrorBox, Loading, Empty } from '../ui';
+
+const isCamera = (product: Product) => /^(cam\b|c[aá]mara)/i.test(product.name);
 
 /** In stock first, then from the lowest price. */
 const inCategories = (products: Product[], pattern: RegExp) =>
@@ -42,14 +43,15 @@ export function Home() {
   const { data, loading, error, reload } = useData(api.products);
   const summary = useMemo(() => {
     if (!data) return data;
-    // One product per slide: a camera, then a network device.
+    // One product per slide: a camera, then a network device. On-order items count: without
+    // them the banner fell back to whatever had stock (the internet plans).
+    const buyable = (product: (typeof data)[number]) =>
+      product.stock > 0 || Boolean(product.onOrder);
     const heroProducts = [
-      ...data
-        .filter((product) => product.category === 'Cámaras IP' && product.stock > 0)
-        .slice(0, 1),
       data.find(
-        (product) => /^(redes|routers)$/i.test(product.category ?? '') && product.stock > 0,
+        (product) => product.category === 'Cámaras IP' && buyable(product) && isCamera(product),
       ),
+      data.find((product) => /^(redes|routers)$/i.test(product.category ?? '') && buyable(product)),
     ].filter((product): product is (typeof data)[number] => Boolean(product));
     // What the hero already shows is not repeated in the lists below it.
     const inHero = new Set(heroProducts.map((product) => product.id));
@@ -70,7 +72,10 @@ export function Home() {
       featured: pickFeatured(data, 4),
       heroProducts,
       // Security cameras, in stock first and then from the lowest price.
-      cameras: inCategories(data, /camara/).filter((product) => !inHero.has(product.id)),
+      // The category also holds brackets, tags and batteries: cameras themselves go first.
+      cameras: inCategories(data, /camara/)
+        .filter((product) => !inHero.has(product.id))
+        .sort((a, b) => Number(isCamera(b)) - Number(isCamera(a))),
       rails: homeRails
         .map((rail) => ({
           ...rail,
@@ -122,7 +127,6 @@ export function Home() {
               category={summary.cameras[0].category ?? 'Cámaras IP'}
             />
           )}
-          <BusinessSecurity />
           {summary.rails.map((rail) => (
             <ProductRail
               key={rail.id}

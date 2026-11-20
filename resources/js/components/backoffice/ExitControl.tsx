@@ -25,6 +25,18 @@ const columns: [keyof ExitRow, string][] = [
   ['remaining', 'Queda'],
 ];
 
+export type ExitTotals = Pick<ExitRow, 'purchased' | 'sold' | 'withoutInvoice' | 'office'> & {
+  restock?: number;
+};
+
+const totals: [keyof ExitTotals, string][] = [
+  ['purchased', 'Comprado'],
+  ['sold', 'Vendido'],
+  ['withoutInvoice', 'Sin comprobante'],
+  ['office', 'En oficina'],
+  ['restock', 'Por reponer'],
+];
+
 /** Per product: what was bought, what already left and what is still in the store. */
 export function ExitControl() {
   const [page, setPage] = useState(1);
@@ -33,16 +45,23 @@ export function ExitControl() {
   return (
     <section className="bo-card" aria-labelledby="exit-control-title">
       <h2 id="exit-control-title">Control de salidas</h2>
-      <p className="catalog-count">
-        Productos con compras, ventas o unidades en oficina. “Con comprobante” cuenta solo boletas y
-        facturas aceptadas. Con “Dar salida” vendes el producto y emites su comprobante.
-      </p>
+      <p className="catalog-count">Lo comprado, lo vendido y lo que queda de cada producto.</p>
       {loading ? (
         <Loading />
       ) : error ? (
         <ErrorBox message={error} retry={reload} />
       ) : data?.items.length ? (
         <>
+          {data.totals ? (
+            <dl className="bo-exit-totals">
+              {totals.map(([key, label]) => (
+                <div key={key}>
+                  <dt>{label}</dt>
+                  <dd>{data.totals?.[key]}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
           <div className="table-wrap responsive-table">
             <table className="data-table">
               <thead>
@@ -68,6 +87,9 @@ export function ExitControl() {
                     {columns.map(([key, label]) => (
                       <td key={key} data-label={label} className="num">
                         {row[key]}
+                        {key === 'remaining' && row.remaining <= 2 ? (
+                          <span className="bo-state is-alert"> Reponer</span>
+                        ) : null}
                       </td>
                     ))}
                     <td data-label="Salida" className="num">
@@ -94,7 +116,15 @@ export function ExitControl() {
           />
         </>
       ) : (
-        <Empty title="Sin movimientos" text="Registra una compra para empezar el control." />
+        <Empty
+          title="Sin movimientos"
+          text="Registra una compra para empezar."
+          action={
+            <Link className="button button-primary" to="/admin/compras">
+              Registrar compra
+            </Link>
+          }
+        />
       )}
     </section>
   );

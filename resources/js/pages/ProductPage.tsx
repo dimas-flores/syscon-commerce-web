@@ -140,7 +140,10 @@ export function ProductPage() {
   const inCart = cart.find((line) => line.product.id === data.id)?.quantity ?? 0;
   const remaining = Math.max(0, data.stock - inCart);
   const units = Math.min(quantity, Math.max(1, remaining));
-  const description = data.description?.trim();
+  // The bulk-loaded catalogue carries only a placeholder sentence, already said next to the price.
+  const description = data.description
+    ?.trim()
+    .replace(/^Precio referencial, por confirmar\..*$/i, '');
   const specifications = productSpecifications(data.specifications);
   const plan = isServicePlan(data);
   // Licences and keys are delivered digitally (their «Entrega» spec says so): shop pickup and
@@ -199,7 +202,7 @@ export function ProductPage() {
                 {publicBrand(data)}
               </p>
               <a className="product-info-link" href="#product-information">
-                Ver descripción y características
+                Ver características
               </a>
             </header>
             <ProductPhotoViewer key={data.id} product={data} />
@@ -225,9 +228,11 @@ export function ProductPage() {
               <p className="product-price-note">
                 {plan
                   ? 'Precio mensual. El servicio lo brinda Ficon, empresa aliada.'
-                  : currentMeters
-                    ? `Precio por presentación de ${metersLabel(currentMeters)}, IGV incluido. La entrega se elige al finalizar la compra.`
-                    : 'Precio por unidad, IGV incluido. La entrega se elige al finalizar la compra.'}
+                  : isOnOrder(data)
+                    ? 'Precio por unidad, IGV incluido.'
+                    : currentMeters
+                      ? `Precio por presentación de ${metersLabel(currentMeters)}, IGV incluido. La entrega se elige al finalizar la compra.`
+                      : 'Precio por unidad, IGV incluido. La entrega se elige al finalizar la compra.'}
               </p>
               {lengths.length > 0 && (
                 <fieldset className="product-lengths">
@@ -257,6 +262,25 @@ export function ProductPage() {
                     ¿Necesitas otra medida? Cotízala con un asesor
                   </Link>
                 </fieldset>
+              )}
+              {!plan && (isOnOrder(data) || remaining > 0) && (
+                <div className="product-buybar">
+                  <strong>{money(Number(data.price))}</strong>
+                  {isOnOrder(data) ? (
+                    <a
+                      className="button button-primary"
+                      href={onOrderHref(data)}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Pedir por WhatsApp
+                    </a>
+                  ) : (
+                    <button type="button" className="button button-primary" onClick={addToCart}>
+                      Agregar al carrito
+                    </button>
+                  )}
+                </div>
               )}
               <div className="product-buy" ref={buyRef}>
                 {plan ? (
@@ -416,7 +440,7 @@ export function ProductPage() {
           </div>
         </div>
       </section>
-      <PageSection id="product-information" title="Información del producto">
+      <PageSection id="product-information" title="Características">
         {description && <p className="product-description">{description}</p>}
         {/* One table: the technical rows first, then brand, category and code. */}
         <section aria-label="Características técnicas">

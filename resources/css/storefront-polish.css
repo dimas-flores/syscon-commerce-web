@@ -3214,3 +3214,423 @@ html body .about-visit + .about-cta-actions a { flex: 0 0 auto; width: auto; }
 /* Ficha: la cotización es un botón visible; la duda, una línea con dos enlaces. */
 html body .product-ask { margin: 8px 0 0; font-size: 14px; color: var(--c-text); }
 html body .product-ask a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-sky-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* Catálogo: el recuadro de filtros lleva borde; el texto no debe tocarlo. */
+@media (min-width: 901px) { html body .catalog-page .side-card { padding: 4px 14px 12px; } }
+/* Móvil: tres líneas de nombre distinguen modelos parecidos; la miga ya no repite el título de abajo. */
+@media (max-width: 600px) {
+  html body .catalog-page .catalog-card-title { -webkit-line-clamp: 3; }
+  html body .product-hero .breadcrumb .breadcrumb-current,
+  html body .product-hero .breadcrumb span:has(+ .breadcrumb-current) { display: none; }
+  html body .product-hero .breadcrumb > a:last-of-type { max-width: none; }
+}
+/* Inicio: "a pedido" es una forma de venta, no un agotado. */
+html body .promo-card-badge.is-on-order { background: var(--c-sky-soft); color: var(--c-navy-dark); }
+/* Tarjetas compactas con SKU: más productos a la vista; el modelo exacto se pide por su código. */
+html body .promo-card-media { aspect-ratio: 1 / 0.66; padding: 10px; }
+html body .promo-card-body { gap: 4px; padding: 10px 14px 12px; }
+html body .promo-card-price { font-size: 22px; }
+html body .promo-card-sku, html body .catalog-card-sku { font-size: 12px; color: var(--c-text); overflow-wrap: anywhere; }
+/* Lista de pedido: visible mientras se sigue eligiendo. */
+.quote-bar { position: fixed; z-index: 40; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; width: max-content; max-width: calc(100vw - 24px); padding: 10px 12px 10px 18px; border: 1px solid var(--c-line-soft); border-radius: 999px; background: #fff; box-shadow: 0 14px 32px -16px #0f1c3359; font-size: 14px; font-weight: 600; }
+/* Ficha en móvil: precio y acción siempre a mano; la burbuja de WhatsApp no la tapa. */
+.product-buybar { display: none; }
+@media (max-width: 600px) {
+  .product-buybar { position: fixed; z-index: 40; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--c-line-soft); background: #fff; }
+  .product-buybar strong { font-size: 20px; color: var(--c-navy); font-variant-numeric: tabular-nums; }
+  .product-buybar .button { min-height: 44px; }
+  body:has(.product-buybar) { padding-bottom: 72px; }
+  body:has(.product-buybar) .whatsapp-button, body:has(.quote-bar) .whatsapp-button { display: none; }
+}
+/* Enlaces cortos de menú y pie: al menos 24 px de alto para tocarlos. */
+html body .store-footer a { display: inline-block; min-height: 24px; min-width: 24px; }
+/* Ficha: la foto acompaña al bajar (sin hueco debajo), la columna derecha va junta y la tabla es legible. */
+@media (min-width: 861px) { html body .product-hero .product-detail-media { position: sticky; top: 140px; align-self: start; } }
+html body .product-hero .product-detail-info .product-buy { margin-bottom: 0; padding-bottom: 0; }
+html body .product-hero .product-detail-info :is(.product-quote, .product-ask) { display: block; min-height: 0; margin: 8px 0 0; padding: 0; line-height: 1.5; }
+html body .product-hero .product-detail-info :is(.product-quote, .product-ask) :is(a, button) { min-height: 28px; }
+html body .product-hero .product-detail-info .product-quote svg { vertical-align: -3px; }
+html body .product-hero .product-detail-info .product-delivery-preview { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--c-line-soft); border-radius: 12px; background: #fff; }
+html body .product-hero .product-detail-info .product-perks { margin-top: 12px; padding-top: 0; border-top: 0; }
+html body #product-information .product-specifications { width: 100%; max-width: 640px; border: 1px solid var(--c-line-soft); }
+html body #product-information .product-specifications th { width: 200px; }
+/* Catálogo: cabecera corta y foto baja, para ver nombre y precio sin bajar.
+   Con !important porque las reglas anteriores de estas piezas son más específicas. */
+html body .catalog-page .catalog-head { margin: 0 !important; padding: 0 0 6px !important; }
+html body .catalog-page .catalog-head h1 { margin: 0 !important; font-size: 22px !important; line-height: 1.3 !important; }
+html body .catalog-page .catalog-head p { margin: 0 !important; font-size: 13px !important; }
+html body .catalog-page .catalog-bar { margin-top: 0 !important; padding-block: 0 8px !important; }
+@media (min-width: 601px) {
+  html body .catalog-page .catalog-card .catalog-card-media { aspect-ratio: auto !important; height: 176px !important; min-height: 0 !important; padding: 6px !important; background: #fff !important; }
+  html body .catalog-page .catalog-card .catalog-card-media img { max-height: 100% !important; object-fit: contain; }
+}
+/* Inicio en escritorio: banner en recuadro y más bajo, para que las categorías asomen al entrar. */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) .home .home-top .home-carousel { width: min(1200px, 100%); margin: 16px auto 0; overflow: hidden; border-radius: 16px; }
+  html body:not(:has(.bo-shell)) .home .home-top .home-carousel .home-hero { min-height: 340px !important; height: 340px; padding-block: 16px 64px !important; align-items: center; }
+  html body:not(:has(.bo-shell)) #app .home-hero .home-hero-copy :is(h1, h2) { margin: 0 0 10px; font-size: 30px; line-height: 1.15; }
+  html body:not(:has(.bo-shell)) #app .home-hero .home-hero-copy p { margin-block: 0 14px; }
+  html body:not(:has(.bo-shell)) #app .home-hero-partner .home-hero-partner-logo { min-height: 84px; }
+  html body:not(:has(.bo-shell)) #app .home-hero .home-feature-placeholder { height: 200px; }
+}
+/* Inicio en escritorio: mismos bordes para todos los bloques, y los azules más bajos. */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .home .business-security { padding-block: 22px !important; margin-block: 24px !important; min-height: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .home .business-security h2 { font-size: 26px; margin-block: 4px; }
+  html body:not(:has(.bo-shell)) #app .home .business-security img:not(a img) { max-height: 210px; }
+  html body:not(:has(.bo-shell)) #app .home .business-security-steps { margin-block: 10px; }
+  html body:not(:has(.bo-shell)) #app .home .ficon-strip { padding-block: 18px !important; margin-block: 24px !important; row-gap: 12px; }
+  html body:not(:has(.bo-shell)) #app .home .ficon-strip h2 { font-size: 24px; margin-block: 2px; }
+  html body:not(:has(.bo-shell)) #app .home .ficon-strip-plans > * { padding-block: 10px; }
+}
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .home .business-security :is(h2, h2 *) { font-size: 23px !important; line-height: 1.25 !important; margin-block: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .home .business-security :is(p, ul, ol, li) { margin-block: 3px !important; font-size: 13.5px !important; line-height: 1.35 !important; min-height: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .home .business-security img:not(a img) { max-height: 160px !important; height: 160px !important; }
+  html body:not(:has(.bo-shell)) #app .home .business-security-actions a { min-height: 40px !important; padding-block: 6px !important; }
+  html body:not(:has(.bo-shell)) #app .home .ficon-strip :is(h2, h2 *) { font-size: 22px !important; line-height: 1.25 !important; margin-block: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .home .ficon-strip-plans > *, html body:not(:has(.bo-shell)) #app .home .ficon-strip-plans > * > * { padding-block: 6px !important; row-gap: 2px !important; margin-block: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .home .ficon-strip-plans > * > * { padding-block: 0 !important; }
+}
+@media (min-width: 901px) { html body:not(:has(.bo-shell)) #app .home .ficon-strip .ficon-strip-plans > li > a, html body:not(:has(.bo-shell)) #app .home .ficon-strip .ficon-strip-plans > a { padding-block: 10px !important; } }
+/* Inicio: un solo bloque azul (Ficon). Videovigilancia va en claro para no competir con él. */
+html body:not(:has(.bo-shell)) #app .home .business-security { background: #eaf2fb !important; background-image: none !important; border: 1px solid #cfdff2; color: var(--c-navy-dark) !important; }
+html body:not(:has(.bo-shell)) #app .home .business-security :is(h2, h2 *) { color: var(--c-navy-dark) !important; }
+html body:not(:has(.bo-shell)) #app .home .business-security :is(p, li, li span) { color: var(--c-ink) !important; }
+html body:not(:has(.bo-shell)) #app .home .business-security .business-security-actions a { background: var(--c-navy) !important; border-color: var(--c-navy) !important; color: #fff !important; }
+html body:not(:has(.bo-shell)) #app .home .business-security .business-security-actions a :is(svg, span) { color: #fff !important; }
+/* Contraste AA del celeste sobre el azul de Ficon. */
+html body:not(:has(.bo-shell)) #app .home .ficon-strip [class*="tag"], html body:not(:has(.bo-shell)) #app .home .ficon-strip-copy > div > span:first-child { color: #c4ebff !important; }
+html body:not(:has(.bo-shell)) #app .home .business-security .business-security-actions a img { filter: brightness(0) invert(1) !important; }
+/* Planes de Ficon: tarjetas blancas sobre el azul para que destaquen, con los mismos colores de la marca. */
+html body:not(:has(.bo-shell)) #app .home .ficon-strip .ficon-strip-plans > li > a, html body:not(:has(.bo-shell)) #app .home .ficon-strip .ficon-strip-plans > a { background: #fff !important; border: 1px solid #fff !important; border-top: 4px solid #00a8ee !important; box-shadow: 0 8px 20px #06142e40; }
+html body:not(:has(.bo-shell)) #app .home .ficon-strip .ficon-strip-plans a * { color: var(--c-navy) !important; }
+html body:not(:has(.bo-shell)) #app .home .ficon-strip .ficon-strip-plans a:hover { border-color: #00a8ee !important; transform: translateY(-2px); }
+/* Escritorio: más aire a los costados; encabezado, contenido y pie comparten los mismos bordes. */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .container { width: min(1152px, calc(100% - 112px)) !important; max-width: none !important; margin-inline: auto !important; }
+  html body:not(:has(.bo-shell)) #app .home :is(.home-category-rail, .home-block, .business-security, .ficon-strip),
+  html body:not(:has(.bo-shell)) #app .home .home-top .home-carousel { width: 100% !important; max-width: none !important; margin-inline: auto !important; }
+}
+html body:not(:has(.bo-shell)) #app .home .business-security { background: #e3f4fd !important; border-color: #c3e6fa; }
+html body:not(:has(.bo-shell)) #app .store-header .account-menu-trigger, html body:not(:has(.bo-shell)) #app .store-header .account-menu-trigger :is(.account-menu-name, svg) { color: var(--c-navy) !important; }
+/* Inicio: un celeste suave en las tarjetas de categorías. «multiply» evita recuadros blancos en las fotos. */
+html body:not(:has(.bo-shell)) #app .home-category-rail li > a { transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+html body:not(:has(.bo-shell)) #app .home-category-rail li > a:hover { border-color: #00a8ee !important; box-shadow: 0 10px 22px #00a8ee2e !important; transform: translateY(-3px); }
+html body:not(:has(.bo-shell)) #app .home-category-rail li > a img { mix-blend-mode: multiply; }
+/* Inicio, con el criterio de la web de BALTO: tarjetas claras y tranquilas, una sola destacada en
+   color fuerte y la franja de productos sobre un fondo apenas teñido. */
+html body:not(:has(.bo-shell)) #app .home-category-rail li > a { background-color: #f5fafe; border-color: #dcebf7; }
+/* Categorías: se pintan de azul solo con el mouse o el teclado encima. */
+html body:not(:has(.bo-shell)) #app .home-category-rail li > a img { mix-blend-mode: normal; }
+html body:not(:has(.bo-shell)) #app .home-category-rail li > a:is(:hover, :focus-visible) { background: #1b4486 !important; border-color: #1b4486 !important; }
+html body:not(:has(.bo-shell)) #app .home-category-rail li > a:is(:hover, :focus-visible) * { color: #fff !important; }
+/* Inicio más tranquilo: fondo blanco en todo; el único bloque de color fuerte es Ficon. */
+html body:not(:has(.bo-shell)) #app .home .business-security { background: #fff !important; border: 1px solid #dfe7f0 !important; }
+/* Inicio en escritorio: Videovigilancia es una franja: título, una línea y el botón (sin foto de relleno). */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .home .business-security { display: flex !important; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 28px !important; min-height: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .home .business-security :is(.business-security-photo, .business-security-steps) { display: none !important; }
+  html body:not(:has(.bo-shell)) #app .home .business-security .business-security-intro { display: block !important; width: auto !important; padding: 0 !important; flex: 1; }
+  html body:not(:has(.bo-shell)) #app .home .business-security .business-security-actions { margin: 0 !important; flex: 0 0 auto; }
+}
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .home .business-security :has(> .business-security-actions) { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 24px; width: 100%; }
+  html body:not(:has(.bo-shell)) #app .home .business-security :has(> .business-security-actions) > * { grid-column: 1; }
+  html body:not(:has(.bo-shell)) #app .home .business-security :has(> .business-security-actions) > .business-security-actions { grid-column: 2; grid-row: 1 / span 4; }
+}
+/* Inicio: Ficon, empresa aliada, está una sola vez y sin recargar: logo, texto y botón (los planes van en su página). */
+html body:not(:has(.bo-shell)) #app .home .ficon-strip .ficon-strip-plans { display: none !important; }
+/* Coloración al estilo BALTO con los azules de SYSCON: fondo apenas teñido, franjas de borde a borde
+   que separan secciones, línea de marca arriba y tarjetas blancas. */
+html body:not(:has(.bo-shell)), html body:not(:has(.bo-shell)) #app, html body:not(:has(.bo-shell)) #app :is(.store-main, main, .home) { background-color: #f6f9fd !important; }
+html body:not(:has(.bo-shell)) { overflow-x: clip; }
+html body:not(:has(.bo-shell)) #app .store-header { border-top: 6px solid #1b4486; }
+
+html body:not(:has(.bo-shell)) #app :is(.store-header, .store-mainbar, .store-navbar) { background: #f6f9fd !important; }
+html body:not(:has(.bo-shell)) #app .store-header img[src*="logo"] { mix-blend-mode: multiply; filter: brightness(1.07) contrast(1.04); }
+html body:not(:has(.bo-shell)) #app :is(.home-category-rail li > a, .home-trust, .home-product-rail .promo-card):not(:hover):not(:focus-visible) { background-color: #fff !important; }
+html body:not(:has(.bo-shell)) #app .home .home-product-rail { background: #e8f1fb !important; box-shadow: 0 0 0 100vmax #e8f1fb; clip-path: inset(0 -100vmax); padding-block: 36px !important; }
+/* Pausa del banner: pequeña, redonda y discreta, a la izquierda de los puntos y sin tocar los botones. */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .home .home-carousel .home-carousel-pause { width: 28px !important; height: 28px !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; border: 1px solid #ffffff66 !important; background: #ffffff1f !important; color: #fff !important; bottom: 12px !important; top: auto !important; display: grid; place-items: center; }
+  html body:not(:has(.bo-shell)) #app .home .home-carousel .home-carousel-pause:hover { background: #ffffff3d !important; }
+  html body:not(:has(.bo-shell)) #app .home .home-carousel .home-carousel-pause svg { width: 11px; height: 11px; }
+  html body:not(:has(.bo-shell)) #app .home .home-carousel :has(> button[aria-current]), html body:not(:has(.bo-shell)) #app .home .home-carousel .home-carousel-dots { bottom: 12px !important; top: auto !important; }
+}
+/* Pausa y puntos en la misma línea; la pausa mantiene un área de toque cómoda. */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .home .home-carousel .home-carousel-dots { position: absolute !important; bottom: 14px !important; top: auto !important; height: 28px; align-items: center; margin: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .home .home-carousel .home-carousel-pause { bottom: 32px !important; position: absolute !important; }
+  html body:not(:has(.bo-shell)) #app .home .home-carousel .home-carousel-pause::after { content: ''; position: absolute; inset: -8px; }
+}
+/* Menú: botón de cotización a la derecha, como «Separar cita» en BALTO. En móvil ya está «Contacto» en el menú. */
+.store-nav-quote { display: none; }
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .store-navbar-row { display: flex !important; align-items: center; justify-content: space-between; gap: 16px; }
+  html body:not(:has(.bo-shell)) #app .store-nav-quote { display: inline-flex; align-items: center; min-height: 34px; padding: 0 18px; border-radius: 8px; background: #1b4486; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  html body:not(:has(.bo-shell)) #app .store-nav-quote:hover { background: #143463; }
+}
+/* Ir al formulario: queda justo bajo el encabezado compacto y se llega desplazándose, no de golpe. */
+@media (min-width: 901px) { html body:not(:has(.bo-shell)) #app #formulario { scroll-margin-top: 74px !important; } }
+@media (prefers-reduced-motion: no-preference) { html:has(#formulario) { scroll-behavior: smooth; } }
+/* Catálogo: atajos de un toque. En móvil se deslizan en una sola fila. */
+html body .catalog-page .catalog-quick { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; }
+html body .catalog-page .catalog-quick button { flex: 0 0 auto; min-height: 36px; padding: 0 14px; border: 1px solid #cfdff2; border-radius: 8px; background: #fff; color: #1b4486; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+html body .catalog-page .catalog-quick button:hover { border-color: #1b4486; }
+html body .catalog-page .catalog-quick button[aria-pressed='true'] { background: #1b4486; border-color: #1b4486; color: #fff; }
+/* Escritorio: la miga sobra bajo el menú; así los productos no bajan por los atajos. */
+@media (min-width: 901px) { html body .catalog-page .catalog-crumb { display: none !important; } html body .catalog-page .catalog-head { padding-top: 10px !important; } }
+/* Escritorio: nombre y precio visibles al entrar. «Productos» ya se ve marcado en el menú (el título
+   queda para lectores de pantalla) y la foto de la tarjeta es un poco más baja. */
+@media (min-width: 901px) {
+  html body .catalog-page .catalog-head h1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html body .catalog-page .catalog-head { padding: 8px 0 6px !important; }
+  html body .catalog-page .catalog-quick { padding-bottom: 8px; }
+  html body .catalog-page .catalog-quick button { min-height: 34px; }
+  html body .catalog-page .catalog-card .catalog-card-media { height: 140px !important; }
+}
+/* Catálogo: foto más grande dentro de su recuadro y sin la raya celeste al pasar el mouse. */
+html body .catalog-page .catalog-card:hover .catalog-card-media { box-shadow: none !important; }
+@media (min-width: 901px) {
+  html body .catalog-page .catalog-card .catalog-card-media { height: 160px !important; padding: 0 !important; }
+  html body .catalog-page .catalog-card .catalog-card-media img { height: 100% !important; width: 100% !important; max-height: 100% !important; padding: 0 !important; object-fit: contain; }
+}
+html body:not(:has(.bo-shell)) #app .catalog-page { background: transparent !important; box-shadow: none !important; }
+html body:not(:has(.bo-shell)) #app .catalog-page :is(.catalog-bar, .catalog-main, .catalog-body, .catalog-head) { background: transparent !important; }
+html body .catalog-page .catalog-quick button:disabled { opacity: .4; cursor: default; border-color: #cfdff2; }
+html body:not(:has(.bo-shell)) #app .home-category-rail ul { padding-block: 6px 14px !important; }
+/* Pie de página en escritorio, compacto: menos vacío arriba y dentro, y el sello y el libro a la derecha. */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .home { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer { margin-top: 28px !important; padding-top: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-grid { grid-template-columns: 1.2fr 1fr 1.2fr !important; gap: 32px !important; padding-block: 26px 18px !important; align-items: start; }
+  html body:not(:has(.bo-shell)) #app .store-footer-grid h2 { margin: 0 0 6px !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-about p { margin: 8px 0 2px !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-grid :is(nav > a, li, li a, .store-footer-about-link) { min-height: 30px !important; margin: 0 !important; padding-block: 0 !important; display: flex; align-items: center; }
+  html body:not(:has(.bo-shell)) #app .store-footer-contact { gap: 0 !important; margin: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-bottom { padding-block: 10px !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-bottom-row { display: flex !important; flex-direction: column; gap: 4px !important; padding-block: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-bottom-top { display: flex !important; align-items: center; gap: 20px !important; margin: 0 !important; width: 100%; }
+  html body:not(:has(.bo-shell)) #app .store-footer-bottom-top .store-payment-brand { margin: 0 0 0 auto !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-complaints { margin: 0 !important; padding-block: 4px !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-complaints:only-child { margin-left: auto !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-complaints img { width: 84px; height: auto; }
+  html body:not(:has(.bo-shell)) #app .store-footer-bottom-row > p { margin: 0 !important; }
+}
+@media (min-width: 901px) { html body:not(:has(.bo-shell)) #app .store-footer-bottom-top { padding-right: 170px !important; box-sizing: border-box; } }
+/* Ritmo parejo en el inicio: la misma separación (40px) entre bloques, y el pie con algo más de aire. */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .home :is(.home-top, .home-category-rail, .home-trust, .home-product-rail, .ficon-strip) { margin-block: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .home { display: flex !important; flex-direction: column; row-gap: 40px !important; }
+  html body:not(:has(.bo-shell)) #app .home > * { margin-block: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .home .home-top { display: flex !important; flex-direction: column; row-gap: 28px !important; }
+  html body:not(:has(.bo-shell)) #app .home .home-top .home-carousel { margin-top: 16px !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer { margin-top: 40px !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-grid { padding-block: 40px 30px !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-grid h2 { margin-bottom: 12px !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-grid :is(nav > a, li, li a, .store-footer-about-link) { min-height: 36px !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-bottom { padding-block: 18px !important; }
+  html body:not(:has(.bo-shell)) #app .store-footer-bottom-row { gap: 10px !important; }
+}
+/* Celular: atajos sin barra de desplazamiento visible; banner sin hueco y pausa pequeña. */
+html body .catalog-page .catalog-quick { scrollbar-width: none; }
+html body .catalog-page .catalog-quick::-webkit-scrollbar { display: none; }
+@media (max-width: 900px) {
+  html body:not(:has(.bo-shell)) #app .home .home-carousel .home-hero { min-height: 340px !important; }
+  html body:not(:has(.bo-shell)) #app .home .home-carousel .home-carousel-pause { width: 30px !important; height: 30px !important; min-width: 0 !important; min-height: 0 !important; border-radius: 50% !important; border: 1px solid #ffffff66 !important; background: #ffffff1f !important; bottom: 12px !important; top: auto !important; }
+  html body:not(:has(.bo-shell)) #app .home .home-carousel .home-carousel-pause::after { content: ''; position: absolute; inset: -8px; }
+  html body:not(:has(.bo-shell)) #app .home .home-carousel .home-carousel-pause svg { width: 11px; height: 11px; }
+}
+/* Cabeceras de página: todas claras, como Contacto. Ficon conserva su azul (su logo es claro). */
+html body:not(:has(.bo-shell)) #app .page-hero:not(:has(.ficon-hero-brand)) { background: transparent !important; padding: 16px 0 0 !important; }
+html body:not(:has(.bo-shell)) #app .page-hero:not(:has(.ficon-hero-brand)) .container { background: #fff; border: 1px solid #dfe7f0; border-radius: 14px; padding: 18px 24px !important; box-sizing: border-box; }
+html body:not(:has(.bo-shell)) #app .page-hero:not(:has(.ficon-hero-brand)) h1 { color: #1b4486 !important; margin: 0 0 4px !important; font-size: clamp(22px, 2.4vw, 28px) !important; }
+html body:not(:has(.bo-shell)) #app .page-hero:not(:has(.ficon-hero-brand)) :is(p, span, li, a, strong, dt, dd) { color: #3d4a5c !important; }
+html body:not(:has(.bo-shell)) #app .page-hero:not(:has(.ficon-hero-brand)) p { margin-block: 0 !important; }
+@media (max-width: 900px) { html body:not(:has(.bo-shell)) #app .page-hero:not(:has(.ficon-hero-brand)) .container { width: calc(100% - 24px) !important; padding: 14px 16px !important; } }
+html body:not(:has(.bo-shell)) #app :is(.page-section, .page-section.is-soft) { background: transparent !important; }
+/* Nosotros: secciones más juntas, Misión y Visión compactas y los datos de la tienda sin un cuadro suelto. */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .about-page .about-band { padding-block: 28px !important; background: transparent !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-purpose { padding-block: 16px !important; margin-block: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-purpose > * { padding: 22px 26px !important; min-height: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-purpose > * :is(img, svg, [class*="icon"]) { display: none !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-purpose > * h2 { margin: 0 0 8px !important; font-size: 21px !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-purpose > * p { margin: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-visit { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important; }
+}
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .about-page .about-purpose article > i { display: none !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-band { margin-block: 0 !important; min-height: 0 !important; padding-block: 18px !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-band > .container { padding-block: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-center { margin-block: 0 14px !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-center h2 { margin: 0 !important; }
+}
+/* Contacto: tarjetas compactas, con el icono junto al título. */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three { margin-block: 14px !important; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li { display: grid !important; grid-template-columns: auto minmax(0, 1fr); grid-auto-rows: max-content; align-content: start; column-gap: 12px; row-gap: 4px; padding: 18px !important; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > * { grid-column: 1 / -1; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > i { grid-column: 1; grid-row: 1; width: 40px; height: 40px; margin: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > h2 { grid-column: 2; grid-row: 1; align-self: center; margin: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li p { margin-block: 4px !important; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > a:last-child { margin-top: 10px !important; align-self: end; width: 100%; box-sizing: border-box; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li { grid-template-rows: repeat(5, max-content) 1fr; }
+}
+@media (min-width: 901px) { html body:not(:has(.bo-shell)) #app .contact-channels.is-three li { grid-template-rows: repeat(5, max-content) 1fr max-content !important; row-gap: 3px !important; } html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > a:last-child { grid-row: 7 !important; } }
+/* Contacto: entrada suave de las tres tarjetas (una sola vez), leve elevación y preguntas que se abren sin salto. */
+@media (prefers-reduced-motion: no-preference) {
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li { animation: contact-in .5s ease-out backwards; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li:nth-child(2) { animation-delay: .12s; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li:nth-child(3) { animation-delay: .24s; }
+}
+@media (hover: hover) { html body:not(:has(.bo-shell)) #app .contact-channels.is-three li:hover { transform: translateY(-4px); border-color: #00a8ee !important; box-shadow: 0 10px 22px #00a8ee24 !important; } }
+@keyframes contact-in { from { opacity: 0; transform: translateY(12px); } }
+/* Página de Ficon: cabecera baja y planes sin fotos de relleno, para que los precios se vean al entrar. */
+html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card-media, html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card :is([class*="quick"], [class*="preview"], .catalog-card-brand-row) { display: none !important; }
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .ficon-plans { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 14px !important; }
+  html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card { padding: 16px !important; }
+  html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card-actions { grid-template-columns: 1fr !important; flex-direction: column; }
+  html body:not(:has(.bo-shell)) #app .page-hero:has(.ficon-hero-brand) { padding-block: 18px !important; }
+  html body:not(:has(.bo-shell)) #app .page-hero:has(.ficon-hero-brand) .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; }
+  html body:not(:has(.bo-shell)) #app .page-hero:has(.ficon-hero-brand) .container > * { grid-column: 1; margin-block: 2px !important; }
+  html body:not(:has(.bo-shell)) #app .page-hero:has(.ficon-hero-brand) h1 { font-size: 26px !important; }
+  html body:not(:has(.bo-shell)) #app .page-hero:has(.ficon-hero-brand) .ficon-hero-brand { grid-column: 2; grid-row: 1 / span 2; }
+}
+html body:not(:has(.bo-shell)) #app .ficon-plans :is(.catalog-card-plan-note, .catalog-card-actions > a:first-child:not(:only-child)) { display: none !important; }
+/* Detalle al estilo Emil Kowalski: respuesta al presionar, curvas ease-out y entrada escalonada corta. */
+html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card-price { font-size: 30px !important; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card-highlights * { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+html body:not(:has(.bo-shell)) #app :is(.catalog-card-actions > *, .store-nav-quote, .catalog-quick button, .button, .contact-channels li a:last-child) { transition: transform 160ms cubic-bezier(.23, 1, .32, 1), background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+html body:not(:has(.bo-shell)) #app :is(.catalog-card-actions > *, .store-nav-quote, .catalog-quick button:not(:disabled), .button, .contact-channels li a:last-child):active { transform: scale(.97) !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card { animation: plan-in 280ms cubic-bezier(.23, 1, .32, 1) backwards; transition: transform 200ms cubic-bezier(.23, 1, .32, 1), box-shadow 200ms cubic-bezier(.23, 1, .32, 1); }
+  html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card:nth-child(2) { animation-delay: 50ms; }
+  html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card:nth-child(3) { animation-delay: 95ms; }
+  html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card:nth-child(4) { animation-delay: 135ms; }
+  html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card:nth-child(5) { animation-delay: 170ms; }
+}
+@media (hover: hover) and (pointer: fine) { html body:not(:has(.bo-shell)) #app .ficon-plans .catalog-card:hover { transform: translateY(-4px) !important; box-shadow: 0 12px 24px #1b448624 !important; } }
+@keyframes plan-in { from { opacity: 0; transform: translateY(8px); } }
+/* Celular: Nosotros y Contacto igual de compactos que en computadora. */
+@media (max-width: 900px) {
+  html body:not(:has(.bo-shell)) #app .about-page .about-purpose article { padding: 18px !important; min-height: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-purpose article > i { display: none !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-purpose article h2 { margin: 0 0 8px !important; }
+  html body:not(:has(.bo-shell)) #app .about-page .about-purpose article p { margin: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li { display: grid !important; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 6px; padding: 18px !important; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > * { grid-column: 1 / -1; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > i { grid-column: 1; width: 40px; height: 40px; margin: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li > h2 { grid-column: 2; grid-row: 1; align-self: center; margin: 0 !important; }
+  html body:not(:has(.bo-shell)) #app .contact-channels.is-three li p { margin: 0 !important; }
+}
+/* Enlaces pequeños (miga de pan, pie de ingreso) con más área para el dedo. */
+html body:not(:has(.bo-shell)) #app :is([class*="crumb"] a, [class*="auth-footer"] a, a.section-link, a.product-info-link) { display: inline-flex; align-items: center; min-height: 28px; }
+.bo-shell :is(a.link-button, button.link-button, a.bo-report-link) { display: inline-block; min-height: 24px; line-height: 24px; }
+/* Finalizar compra: cabecera baja, botón de volver discreto y menos relleno, para ver el formulario al entrar. */
+html body:not(:has(.bo-shell)) #app :has(> .checkout-layout) > .page-hero { padding-block: 10px 0 !important; min-height: 0 !important; }
+html body:not(:has(.bo-shell)) #app :has(> .checkout-layout) > .page-hero .container { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html body:not(:has(.bo-shell)) #app :has(> .checkout-layout) > .page-hero h1 { margin: 0 !important; font-size: 24px !important; }
+html body:not(:has(.bo-shell)) #app :has(> .checkout-layout) > .page-hero p { margin: 2px 0 0 !important; }
+html body:not(:has(.bo-shell)) #app :has(> .checkout-layout) > .shopping-navigation { margin-block: 6px !important; padding-block: 0 !important; }
+html body:not(:has(.bo-shell)) #app .shopping-navigation + .checkout-layout a, html body:not(:has(.bo-shell)) #app .checkout-layout .page-section .container { max-width: none; }
+html body:not(:has(.bo-shell)) #app :has(> .checkout-layout) > .shopping-navigation a { min-height: 32px !important; padding: 4px 0 !important; border: 0 !important; background: transparent !important; font-size: 14px !important; }
+html body:not(:has(.bo-shell)) #app .checkout-layout { padding-block: 0 24px !important; margin-block: 0 !important; gap: 16px !important; align-items: start; }
+html body:not(:has(.bo-shell)) #app .checkout-layout .page-section { padding: 18px 20px !important; margin: 0 !important; }
+html body:not(:has(.bo-shell)) #app .checkout-layout .page-section .container { width: 100% !important; padding: 0 !important; margin: 0 !important; }
+html body:not(:has(.bo-shell)) #app .checkout-layout .section-heading, html body:not(:has(.bo-shell)) #app .checkout-layout .page-section h2 { margin: 0 0 10px !important; font-size: 19px !important; }
+html body:not(:has(.bo-shell)) #app .checkout-layout .checkout-identity { padding: 8px 0 !important; margin: 0 !important; }
+html body:not(:has(.bo-shell)) #app .checkout-layout .checkout-step-title { margin: 14px 0 8px !important; }
+html body:not(:has(.bo-shell)) #app .shopping-navigation a.button.button-secondary.shopping-back { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 2px 0 !important; min-height: 28px !important; height: auto !important; font-size: 14px !important; }
+html body:not(:has(.bo-shell)) #app .checkout-layout > .page-section, html body:not(:has(.bo-shell)) #app .checkout-layout .order-summary { position: static !important; }
+/* Detalle del pedido: misma compactación que al finalizar la compra, sin el código interno del pago. */
+html body:not(:has(.bo-shell)) #app .customer-order-page > .page-hero { padding-block: 10px 0 !important; min-height: 0 !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-page > .page-hero .container { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-page > .page-hero h1 { margin: 0 !important; font-size: 24px !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-page > .page-hero p { margin: 2px 0 0 !important; font-size: 14px !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-page > .shopping-navigation { display: flex; align-items: center; justify-content: space-between; margin-block: 8px !important; padding-block: 0 !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-page > .shopping-navigation .button { min-height: 34px !important; height: auto !important; padding: 4px 14px !important; margin: 0 !important; font-size: 13px !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout { padding-block: 0 24px !important; margin-block: 0 !important; gap: 16px !important; align-items: start; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout > .page-section { position: static !important; padding: 18px 20px !important; margin: 0 !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout > .page-section .container { width: 100% !important; padding: 0 !important; margin: 0 !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout > .page-section h2 { margin: 0 0 10px !important; font-size: 19px !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout .flow-subtitle { margin: 14px 0 8px !important; font-size: 15px !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout .detail-list > div:has(code) { display: none !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout .detail-list > div { padding-block: 4px !important; flex-wrap: wrap; gap: 4px 12px; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout .detail-list dd { overflow-wrap: normal; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout .detail-list [class*="status"], html body:not(:has(.bo-shell)) #app .customer-order-layout .detail-list [class*="badge"] { font-size: 11px !important; white-space: normal; max-width: 100%; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout .order-info { gap: 4px !important; row-gap: 4px !important; margin-block: 10px !important; } html body:not(:has(.bo-shell)) #app .customer-order-layout .order-info > * { padding-block: 3px !important; margin: 0 !important; min-height: 0 !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout .order-info .info-rows { gap: 2px 16px !important; margin: 0 !important; } html body:not(:has(.bo-shell)) #app .customer-order-layout .order-info .info-rows > div { padding: 5px 0 !important; margin: 0 !important; min-height: 0 !important; align-items: baseline; }
+/* Pedido: columnas mejor repartidas y enlaces del pago separados. */
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .customer-order-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important; }
+}
+html body:not(:has(.bo-shell)) #app .customer-order-layout > .page-section .link-button { display: flex; justify-content: center; width: 100%; margin-top: 8px !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout > .page-section .flow-button { min-height: 40px !important; margin-top: 8px !important; }
+/* Pedido: letra legible sin añadir texto. */
+html body:not(:has(.bo-shell)) #app .customer-order-layout :is(.info-rows dt, .info-rows dd, .info-rows span, .info-rows strong, .info-rows small, li, p, td, label, summary, .link-button, .field-note, small) { font-size: 14.5px !important; line-height: 1.45 !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout th { font-size: 12.5px !important; }
+html body:not(:has(.bo-shell)) #app .customer-order-layout ol[class*="progress"] *, html body:not(:has(.bo-shell)) #app .customer-order-layout [class*="timeline"] * { font-size: 13px !important; }
+/* Cambio de contraseña temporal: una sola tarjeta angosta, sin el panel azul. */
+html body:not(:has(.bo-shell)) #app .auth-card:has(input[autocomplete="current-password"]):has(input[autocomplete="new-password"]) { display: block !important; max-width: 440px; margin: 0 auto !important; min-height: 0 !important; }
+html body:not(:has(.bo-shell)) #app .auth-card:has(input[autocomplete="current-password"]):has(input[autocomplete="new-password"]) .auth-panel { display: none !important; }
+html body:not(:has(.bo-shell)) #app .auth-card:has(input[autocomplete="current-password"]):has(input[autocomplete="new-password"]) > * { width: 100% !important; box-sizing: border-box; padding: 20px 22px !important; }
+html body:not(:has(.bo-shell)) #app .auth-card:has(input[autocomplete="current-password"]):has(input[autocomplete="new-password"]) h2 { margin: 0 0 4px !important; font-size: 20px !important; }
+html body:not(:has(.bo-shell)) #app .auth-card:has(input[autocomplete="current-password"]):has(input[autocomplete="new-password"]) .auth-lead { margin: 0 0 10px !important; font-size: 13px !important; }
+html body:not(:has(.bo-shell)) #app .auth-card:has(input[autocomplete="current-password"]):has(input[autocomplete="new-password"]) .auth-fields { gap: 8px !important; }
+html body:not(:has(.bo-shell)) #app .auth-card:has(input[autocomplete="current-password"]):has(input[autocomplete="new-password"]) .auth-grid { grid-template-columns: 1fr !important; gap: 8px !important; }
+html body:not(:has(.bo-shell)) #app .auth-card:has(input[autocomplete="current-password"]):has(input[autocomplete="new-password"]) .auth-submit { min-height: 42px !important; }
+/* Panel: saludo y tareas del día más bajos, para ver más sin desplazar. */
+.bo-shell .bo-welcome { padding: 16px 24px !important; min-height: 0 !important; }
+.bo-shell .bo-welcome h1 { font-size: 22px !important; margin: 0 !important; }
+.bo-shell .bo-welcome p { margin: 2px 0 0 !important; }
+.bo-shell .bo-daily-tasks .bo-shortcuts { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important; gap: 14px !important; margin-top: 8px !important; }
+.bo-shell .bo-daily-tasks .bo-shortcut { padding: 14px 16px !important; min-height: 0 !important; }
+.bo-shell .bo-section-title { margin-block: 0 !important; }
+/* Barra del panel: logo sobre el menú y etiqueta alineada con el contenido. */
+.bo-shell .bo-topbar .bo-icon-button { background: transparent; }
+.bo-shell .bo-topbar .bo-icon-button:hover { background: var(--bo-button-hover); }
+.bo-shell .bo-topbar .brand img { mix-blend-mode: multiply; }
+@media (min-width: 1101px) {
+  .bo-shell:not(:has(.bo-body.is-collapsed)) .bo-topbar { padding-left: 14px; }
+  .bo-shell:not(:has(.bo-body.is-collapsed)) .bo-topbar .brand { display: flex; justify-content: flex-start; width: calc(var(--bo-sidebar-width, 232px) + var(--syscon-page-gutter) - 78px); padding-right: var(--syscon-page-gutter); box-sizing: border-box; }
+}
+/* Panel: páginas más compactas. */
+.bo-shell .bo-main { padding-block: 14px 32px !important; }
+.bo-shell .bo-main .bo-page-header { margin-bottom: 10px !important; }
+.bo-shell .bo-main .bo-page-header h1 { font-size: 22px !important; margin: 0 !important; }
+.bo-shell .bo-main .bo-page-header p { margin: 2px 0 0 !important; font-size: 13px !important; }
+.bo-shell .bo-main .bo-card { padding: 16px 20px !important; margin-block: 0 12px !important; }
+.bo-shell .bo-main .bo-card h2 { margin: 0 0 4px !important; font-size: 17px !important; }
+.bo-shell .bo-main .bo-card > form, .bo-shell .bo-main .form-stack { gap: 10px !important; }
+.bo-shell .bo-main .bo-card p.muted { margin: 0 !important; font-size: 13px !important; }
+.bo-shell .bo-main .bo-card :is(input:not([type=checkbox]):not([type=radio]), select) { min-height: 36px !important; height: 36px !important; }
+.bo-shell .bo-topbar .brand img { filter: brightness(1.07) contrast(1.04); }
+/* Panel: sin textos repetidos. */
+.bo-shell .bo-daily-tasks .bo-shortcut > span:not(.bo-shortcut-head, .bo-shortcut-go), .bo-shell .bo-daily-tasks .bo-shortcut > p:not([class*="count"], [class*="value"]) { display: none; }
+.bo-shell .bo-main .bo-stats { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important; }
+/* Panel (revisión impeccable): saludo como título, tarjetas en una línea y aviso vacío pequeño. */
+.bo-shell .bo-main .bo-welcome { padding: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; color: var(--c-ink) !important; }
+.bo-shell .bo-main .bo-welcome :is(h1, .bo-welcome-date) { color: var(--c-ink) !important; }
+.bo-shell .bo-main .bo-welcome .bo-welcome-date { color: var(--c-text) !important; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.bo-shell .bo-main .bo-welcome::before, .bo-shell .bo-main .bo-welcome::after { display: none; }
+.bo-shell .bo-daily-tasks .bo-shortcut { display: flex; flex-direction: column; gap: 6px; box-shadow: none !important; border: 1px solid var(--c-line-soft) !important; }
+.bo-shell .bo-daily-tasks .bo-shortcut .bo-shortcut-go { margin-top: auto; }
+.bo-shell .bo-main [aria-labelledby="exit-control-title"] :is(.empty, .empty-state, [class*="empty"]) { min-height: 0 !important; padding: 18px !important; border: 0 !important; }
+.bo-shell .bo-main [aria-labelledby="exit-control-title"] :is(.empty, .empty-state, [class*="empty"]) > :is(svg, i, span:first-child) { display: none; }
+.bo-shell .bo-main [aria-labelledby="exit-control-title"] :is(.empty, .empty-state, [class*="empty"]) :is(h2, h3) { margin: 0 !important; font-size: 15px !important; }
+.bo-shell .bo-main .bo-card { box-shadow: none !important; border: 1px solid var(--c-line-soft); }
+.bo-shell .bo-main .bo-welcome { overflow: visible !important; border-radius: 0 !important; }
+.bo-shell .bo-user-chip small, .bo-shell .bo-user-text small { color: #4d5766 !important; }
+.bo-shell .bo-sidebar a.active { box-shadow: none !important; }
+.bo-shell .bo-main [aria-labelledby="exit-control-title"] :is(.empty, .empty-state, [class*="empty"]) > :not(h2, h3, p, a, button) { display: none !important; }
+.bo-shell .bo-daily-tasks .bo-task-count span { color: #4d5766 !important; opacity: 1 !important; }
+.bo-shell .bo-topbar small { opacity: 1 !important; }
+.bo-shell .bo-exit-totals { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 10px 0 14px; }
+.bo-shell .bo-exit-totals dt { font-size: 12px; color: var(--c-text); }
+.bo-shell .bo-exit-totals dd { margin: 0; font-size: 22px; font-weight: 700; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.bo-shell td[data-label="Acciones"] .link-button + .link-button { margin-left: 14px; }
+.bo-shell .bo-record-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 16px; }
+.bo-shell .bo-state { display: inline-block; font-size: 12px; font-weight: 700; color: var(--c-navy); }
+.bo-shell .bo-state.is-alert { color: #b42318; }

@@ -29,7 +29,7 @@ export function Quote() {
     <>
       <PageHero
         title="Tu cotización"
-        text="Arma tu lista y envíala a un asesor para conocer el precio por volumen."
+        text="Revisa tu lista y envíala a un asesor: confirma precio, plazo y precio por volumen."
       />
       {!lines.length ? (
         <PageSection>

@@ -1,6 +1,6 @@
 import { CustomerPicker } from '../../components/backoffice/CustomerPicker';
 import { SaleResult } from '../../components/backoffice/SaleResult';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../../components/backoffice/PageHeader';
 import { BillingFields } from '../../components/checkout/BillingFields';
@@ -58,6 +58,42 @@ export function DirectSale() {
     invoiceError: string;
     change: number;
   } | null>(null);
+
+  // A quote brings its products and customer; the sale charges today's price.
+  const quoteId = params.get('cotizacion');
+  const [quoteNote, setQuoteNote] = useState('');
+  useEffect(() => {
+    const products = catalog.data;
+    if (!quoteId || !products) return;
+    let active = true;
+    api
+      .quote(quoteId)
+      .then((quote) => {
+        if (!active) return;
+        let next: CartLine[] = [];
+        let missing = 0;
+        for (const item of quote.items ?? []) {
+          const product = products.find((p) => p.id === item.productId);
+          if (!product || product.stock < item.quantity) missing++;
+          if (!product || product.stock < 1) continue;
+          next = setCartQuantity(addToCart(next, product), product.id, item.quantity);
+        }
+        setLines(next);
+        setBilling((current) => ({
+          ...current,
+          name: quote.customerName,
+          documentNumber: quote.customerDocument ?? '',
+        }));
+        setQuoteNote(
+          `${quote.code} por ${money(Number(quote.total))}. Se cobra el precio de hoy.` +
+            (missing ? ` Sin stock suficiente en ${missing} producto(s).` : ''),
+        );
+      })
+      .catch((e: Error) => active && setError(e.message));
+    return () => {
+      active = false;
+    };
+  }, [quoteId, catalog.data]);
 
   const total = cartTotal(lines);
   const cashOpen = cash.data?.status === 'OPEN';
@@ -158,6 +194,7 @@ export function DirectSale() {
           No tienes una caja abierta: ábrela en <Link to="/admin/caja">Caja</Link> antes de cobrar.
         </p>
       ) : null}
+      {quoteNote && <p className="notice">{quoteNote}</p>}
       <form onSubmit={submit} noValidate className="bo-detail-grid">
         <section className="bo-card form-stack" aria-labelledby="sale-products-title">
           <h2 id="sale-products-title">Productos</h2>

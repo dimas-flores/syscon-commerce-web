@@ -1,4 +1,9 @@
+import type { CostResult } from '../components/backoffice/PriceImport';
+import type { CostRow } from '../lib/priceImport';
 import type {
+  Quote,
+  ServiceOrder,
+  Warranty,
   AdminOrder,
   AdminProduct,
   AdminOrderList,
@@ -45,7 +50,7 @@ import type {
 } from '../types';
 import type { PriceRange } from '../components/backoffice/PriceRanges';
 import { inventoryListError } from '../lib/inventory';
-import type { ExitRow } from '../components/backoffice/ExitControl';
+import type { ExitRow, ExitTotals } from '../components/backoffice/ExitControl';
 
 type Envelope<T> = { success: boolean; message?: string; data: T };
 export class ApiError extends Error {
@@ -60,7 +65,21 @@ export class ApiError extends Error {
 /** Window event fired when the server reports that the session closed for inactivity. */
 export const SESSION_EXPIRED = 'syscon:session-expired';
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+/** Reads a fresh security token from the app page, for a tab whose session token changed. */
+async function renewCsrf(): Promise<boolean> {
+  const html = await fetch('/', { credentials: 'same-origin' })
+    .then((page) => page.text())
+    .catch(() => '');
+  const token = new DOMParser()
+    .parseFromString(html, 'text/html')
+    .querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]');
+  if (!token || !meta) return false;
+  meta.content = token;
+  return true;
+}
+
+async function request<T>(path: string, options: RequestInit = {}, retried = false): Promise<T> {
   const csrf = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
   let response: Response;
   try {
@@ -77,6 +96,9 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   } catch {
     throw new ApiError('No se pudo conectar. Comprueba tu conexión e inténtalo de nuevo.', 0);
   }
+  // 419: the token is stale and the server did nothing, so it is safe to send it again once.
+  if (response.status === 419 && !retried && (await renewCsrf()))
+    return request<T>(path, options, true);
   const result = (await response.json().catch(() => null)) as Envelope<T> | null;
   // The server closed the session for inactivity; IdleSession sends the visitor to sign in.
   if (response.headers.get('X-Session-Expired')) window.dispatchEvent(new Event(SESSION_EXPIRED));
@@ -182,7 +204,9 @@ export const api = {
   updateProfile: (profile: Omit<Profile, 'email'>) =>
     request<Profile>('/profile', { method: 'PATCH', body: json(profile) }),
   inventorySummary: (page: number) =>
-    request<AdminPage<ExitRow>>(`/admin/inventory/summary?page=${page}&perPage=20`),
+    request<AdminPage<ExitRow> & { totals?: ExitTotals }>(
+      `/admin/inventory/summary?page=${page}&perPage=20`,
+    ),
   cancelOrder: (id: string) =>
     request<Order>(`/orders/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
   deliveryOptions: () => request<DeliveryOptions>('/delivery-options'),
@@ -218,6 +242,28 @@ export const api = {
   adminOrder: (id: string) => request<AdminOrder>(`/admin/orders/${encodeURIComponent(id)}`),
   adminPayments: (filters: PaymentFilters) =>
     request<AdminPage<AdminPayment>>(`/admin/payments${query(filters)}`),
+  warranties: (page: number, q: string) =>
+    request<AdminPage<Warranty>>(`/admin/warranties?page=${page}&q=${encodeURIComponent(q)}`),
+  createWarranty: (values: Record<string, string>) =>
+    request('/admin/warranties', { method: 'POST', body: JSON.stringify(values) }),
+  services: (page: number, q: string) =>
+    request<AdminPage<ServiceOrder>>(`/admin/services?page=${page}&q=${encodeURIComponent(q)}`),
+  createService: (values: Record<string, string>) =>
+    request('/admin/services', { method: 'POST', body: JSON.stringify(values) }),
+  serviceStatus: (id: string, status: string) =>
+    request(`/admin/services/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }),
+  quotes: (page: number) => request<AdminPage<Quote>>(`/admin/quotes?page=${page}`),
+  quote: (id: string) => request<Quote>(`/admin/quotes/${encodeURIComponent(id)}`),
+  createQuote: (quote: {
+    customerName: string;
+    customerDocument: string;
+    customerPhone: string;
+    validDays: number;
+    items: { productId: string; quantity: number }[];
+  }) => request<Quote>('/admin/quotes', { method: 'POST', body: JSON.stringify(quote) }),
   createSale: (sale: {
     items: { productId: string; quantity: number }[];
     customerId: string | null;
@@ -310,6 +356,11 @@ export const api = {
     request<PriceReference>(`/admin/pricing/references/${id}/refresh`, { method: 'POST' }),
   deleteReference: (id: string) =>
     request<null>(`/admin/pricing/references/${id}`, { method: 'DELETE' }),
+  importCosts: (rows: CostRow[], apply: boolean) =>
+    request<CostResult>('/admin/pricing/import', {
+      method: 'POST',
+      body: JSON.stringify({ rows, apply }),
+    }),
   priceRanges: () => request<PriceRange[]>('/admin/pricing/ranges'),
   savePriceRanges: (ranges: PriceRange[]) =>
     request<PriceRange[]>('/admin/pricing/ranges', {
