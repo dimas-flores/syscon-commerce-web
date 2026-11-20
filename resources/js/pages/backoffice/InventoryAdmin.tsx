@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ExitControl } from '../../components/backoffice/ExitControl';
 import { PageHeader } from '../../components/backoffice/PageHeader';
 import { StatCard } from '../../components/backoffice/StatCard';
 import { StockBadge } from '../../components/product/StockBadge';
@@ -73,6 +74,7 @@ export function InventoryAdmin() {
           )
         }
       />
+      <ExitControl />
       {loading ? (
         <Loading />
       ) : error ? (

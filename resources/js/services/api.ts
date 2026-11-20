@@ -44,6 +44,7 @@ import type {
   User,
 } from '../types';
 import { inventoryListError } from '../lib/inventory';
+import type { ExitRow } from '../components/backoffice/ExitControl';
 
 type Envelope<T> = { success: boolean; message?: string; data: T };
 export class ApiError extends Error {
@@ -179,6 +180,8 @@ export const api = {
   profile: () => request<Profile>('/profile'),
   updateProfile: (profile: Omit<Profile, 'email'>) =>
     request<Profile>('/profile', { method: 'PATCH', body: json(profile) }),
+  inventorySummary: (page: number) =>
+    request<AdminPage<ExitRow>>(`/admin/inventory/summary?page=${page}&perPage=20`),
   cancelOrder: (id: string) =>
     request<Order>(`/orders/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
   deliveryOptions: () => request<DeliveryOptions>('/delivery-options'),

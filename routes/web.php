@@ -88,6 +88,7 @@ Route::prefix('web-api')->middleware(SessionIdleTimeout::class)->group(function 
     Route::match(['get', 'post'], '/admin/internal-uses', [InventoryGatewayController::class, 'internalUses']);
     Route::get('/admin/inventory/stock', [InventoryGatewayController::class, 'stock']);
     Route::post('/admin/inventory/transfers', [InventoryGatewayController::class, 'transfer']);
+    Route::get('/admin/inventory/summary', [InventoryGatewayController::class, 'summary']);
     Route::get('/admin/inventory/movements', [InventoryGatewayController::class, 'movements']);
     Route::match(['get', 'post'], '/admin/users', [UserGatewayController::class, 'users']);
     Route::post('/admin/users/{id}/{action}', [UserGatewayController::class, 'action'])->whereUuid('id')->whereIn('action', ['validate', 'suspend', 'reactivate', 'reset-password']);

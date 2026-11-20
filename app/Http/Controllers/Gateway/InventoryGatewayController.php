@@ -57,6 +57,14 @@ class InventoryGatewayController extends GatewayController
     }
 
     /** Moves units between destinations; only what is in sale can be bought. */
+    /** Bought, sold, invoiced, office and remaining units per product. */
+    public function summary(Request $request): JsonResponse
+    {
+        if ($error = $this->requirePermission('inventory:manage')) return $error;
+        $data = $request->validate(['q' => 'nullable|string|max:100', 'page' => 'nullable|integer|min:1', 'perPage' => 'nullable|integer|min:1|max:100']);
+        return $this->reply($this->api->authenticated('GET', '/api/admin/inventory/summary'.OrderGatewayController::query($data)));
+    }
+
     public function transfer(Request $request): JsonResponse
     {
         if ($error = $this->requirePermission('inventory:manage')) return $error;
