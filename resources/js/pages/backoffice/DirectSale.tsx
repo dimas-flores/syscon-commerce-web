@@ -36,7 +36,7 @@ export function DirectSale() {
   const catalog = useData(api.products);
   const cash = useData(api.cashCurrent);
   // Inventory links here with the product already searched.
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState(() => params.get('buscar') ?? '');
   const [lines, setLines] = useState<CartLine[]>([]);
   const [customer, setCustomer] = useState<CustomerMatch | null>(null);
@@ -79,10 +79,14 @@ export function DirectSale() {
           next = setCartQuantity(addToCart(next, product), product.id, item.quantity);
         }
         setLines(next);
+        const document = quote.customerDocument ?? '';
+        const ruc = document.length === 11;
         setBilling((current) => ({
           ...current,
+          type: ruc ? '01' : '03',
+          documentType: ruc ? '6' : '1',
           name: quote.customerName,
-          documentNumber: quote.customerDocument ?? '',
+          documentNumber: document,
         }));
         setQuoteNote(
           `${quote.code} por ${money(Number(quote.total))}. Se cobra el precio de hoy.` +
@@ -111,6 +115,9 @@ export function DirectSale() {
   };
 
   const reset = () => {
+    // Drop the quote from the address, or its products would be loaded again.
+    setParams({});
+    setQuoteNote('');
     setLines([]);
     setQuery('');
     pickCustomer(null);
