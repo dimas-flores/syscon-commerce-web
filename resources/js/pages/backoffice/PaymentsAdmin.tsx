@@ -159,6 +159,9 @@ export function PaymentsAdmin() {
             {methods.data.gateways.includes('MERCADOPAGO')
               ? 'Mercado Pago está habilitado para este entorno; sus pagos se confirman consultando al proveedor.'
               : 'Mercado Pago no está habilitado en este entorno.'}
+            {methods.data.yape
+              ? ` Yape directo habilitado al ${methods.data.yape.phone}: confirma cada pago con el número de operación que informa el cliente.`
+              : ' Yape directo no está habilitado (configura YAPE_PHONE en la plataforma).'}
             {methods.data.gateways.includes('SANDBOX') &&
               ' El simulador de pagos de prueba está habilitado; no realiza cobros reales.'}
           </p>

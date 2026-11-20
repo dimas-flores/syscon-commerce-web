@@ -116,6 +116,8 @@ export function OrderPage() {
   };
 
   const yape = methodsReady ? (methods.data?.yape ?? null) : null;
+  // Once the Yape operation is reported, the other options would only invite a double payment.
+  const yapeReported = pendingPayment?.provider === 'YAPE';
   const reportYape = async (operation: string) => {
     setPayError('');
     setPayment(await api.createPayment(id, 'YAPE', operation));
@@ -264,7 +266,7 @@ export function OrderPage() {
                       retry={methods.reload}
                     />
                   ) : null}
-                  {methodsReady && (methods.data?.manual || gateway) && (
+                  {methodsReady && (methods.data?.manual || gateway) && !yapeReported && (
                     <p className="flow-note">
                       {gateway
                         ? methods.data?.manual
@@ -277,7 +279,7 @@ export function OrderPage() {
                   )}
                   {payError && <ErrorBox message={payError} />}
                   {yape &&
-                    (pendingPayment?.provider === 'YAPE' ? (
+                    (yapeReported ? (
                       <p className="flow-note" role="status">
                         Recibimos tu número de operación. Confirmaremos el pago apenas verifiquemos
                         el abono en Yape; el estado del pedido se actualizará solo.
@@ -290,7 +292,7 @@ export function OrderPage() {
                         onReport={reportYape}
                       />
                     ))}
-                  {methodsReady && gateway && (
+                  {methodsReady && gateway && !yapeReported && (
                     <button
                       type="button"
                       className="flow-button"
