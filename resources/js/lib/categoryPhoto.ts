@@ -1,3 +1,4 @@
+import acceso from '../../images/photos/cat-acceso.webp';
 import accesorios from '../../images/photos/cat-accesorios.webp';
 import accessPoints from '../../images/photos/cat-access-points.webp';
 import almacenamiento from '../../images/photos/cat-almacenamiento.webp';
@@ -21,6 +22,7 @@ import { normalize } from './catalog';
  * the kind of product, not the exact item for sale. Order matters: the first match wins.
  */
 const categoryPhotos: [RegExp, string][] = [
+  [/control de acceso/, acceso],
   [/camara|vigilan|cctv/, camaras],
   [/antivirus|segur/, antivirus],
   [/licenc|software|office|windows/, licencias],

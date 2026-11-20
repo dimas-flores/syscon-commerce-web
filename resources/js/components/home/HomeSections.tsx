@@ -454,6 +454,7 @@ const categoryBlurbs: [RegExp, string][] = [
   [/camara|vigilan|segur/, 'Videovigilancia para tu casa o negocio.'],
   [/periferic/, 'Teclados, mouse y accesorios para tu escritorio.'],
   [/memoria|ram/, 'Más velocidad para tu computadora.'],
+  [/control de acceso/, 'Cerraduras, lectores biométricos y videoporteros.'],
   [/rack/, 'Orden y protección para tus equipos de red.'],
   [/router/, 'Conexión a internet rápida y segura.'],
   [/switch/, 'Más puertos para crecer tu red.'],
@@ -468,7 +469,7 @@ const categoryBlurbs: [RegExp, string][] = [
 
 const categoryBlurb = (name: string) =>
   categoryBlurbs.find(([pattern]) => pattern.test(normalize(name)))?.[1] ??
-  `Productos de ${name.toLowerCase()} disponibles para retiro en tienda.`;
+  `Productos de ${name.toLowerCase()} para retiro en tienda.`;
 
 /**
  * Category cards laid over the bottom of the hero banner (Mercado Libre style), in a row

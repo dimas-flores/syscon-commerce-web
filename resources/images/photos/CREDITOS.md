@@ -28,3 +28,5 @@ Son imágenes de ambiente: no muestran los productos que vende la tienda.
 | `cat-computacion.webp` | Ngital | [Laptop con gráficos junto a una ventana](https://unsplash.com/photos/8OYcY9CRP_0) |
 | `cat-energia.webp` | David Thielen | [Regleta de enchufes](https://unsplash.com/photos/Nw8bwn1Kd6o) |
 | `cat-fibra.webp` | Denny Müller | [Fibra óptica iluminada](https://unsplash.com/photos/JyRTi3LoQnc) |
+
+`cat-acceso.webp` no es de Unsplash: es la foto de un producto de Sego (ZKTeco SenseFace 3A).
