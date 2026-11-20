@@ -1,5 +1,3 @@
 # Idea inicial del proyecto
 
-El registro documental de la idea inicial tiene dos fechas: 28 y 31 de agosto de 2026, en las semanas 8 y 9.
-
-Resumen para la rama de práctica, basado en la cronología del informe.
+SYSCON se planteó como una tienda en línea donde el cliente pudiera consultar productos, comprar y revisar el estado de sus pedidos desde su cuenta.
