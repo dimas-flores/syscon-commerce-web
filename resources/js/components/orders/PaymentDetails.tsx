@@ -32,7 +32,7 @@ export function PaymentDetails({ payment }: { payment: Payment }) {
         </div>
         {payment.externalReference && (
           <div>
-            <dt>Referencia</dt>
+            <dt>{payment.provider === 'YAPE' ? 'N.° de operación Yape' : 'Referencia'}</dt>
             <dd>{payment.externalReference}</dd>
           </div>
         )}

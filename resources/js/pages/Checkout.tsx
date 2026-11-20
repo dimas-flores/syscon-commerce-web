@@ -44,13 +44,15 @@ export function Checkout() {
   const [error, setError] = useState('');
   const methods = useData(api.paymentMethods);
   const gateway = onlineGateway(methods.data?.gateways);
-  const [provider, setProvider] = useState<'MANUAL' | OnlineGateway>('MANUAL');
+  const [provider, setProvider] = useState<'MANUAL' | 'YAPE' | OnlineGateway>('MANUAL');
   const methodsReady = !methods.loading && !methods.error && Boolean(methods.data);
   const providerAvailable =
     methodsReady &&
     (provider === 'MANUAL'
       ? methods.data?.manual === true
-      : methods.data?.gateways.includes(provider) === true);
+      : provider === 'YAPE'
+        ? Boolean(methods.data?.yape)
+        : methods.data?.gateways.includes(provider) === true);
   // Online payment comes first, as the home promises; the visitor can still pick the other one.
   const choseProvider = useRef(false);
   useEffect(() => {
@@ -135,11 +137,14 @@ export function Checkout() {
       forgetCheckoutAttempt();
       clear();
       // The manual payment request is idempotent; if it fails the order page offers a retry.
+      // Yape: the order page asks for the operation number after the customer pays.
       let payment: Payment | null = null;
-      try {
-        payment = await api.createPayment(order.id, provider);
-      } catch {
-        payment = null;
+      if (provider !== 'YAPE') {
+        try {
+          payment = await api.createPayment(order.id, provider);
+        } catch {
+          payment = null;
+        }
       }
       if (provider !== 'MANUAL' && payment?.paymentUrl) {
         window.location.assign(payment.paymentUrl);
@@ -274,6 +279,24 @@ export function Checkout() {
               </span>
             </label>
           )}
+          {methodsReady && methods.data?.yape && (
+            <label className="payment-option">
+              <input
+                type="radio"
+                name="payment"
+                checked={provider === 'YAPE'}
+                onChange={() => {
+                  choseProvider.current = true;
+                  setProvider('YAPE');
+                }}
+              />
+              <span>
+                <strong>Yape</strong>
+                Registras el pedido, yapeas el total al número de la tienda y escribes el número de
+                operación. Preparamos tu pedido cuando verificamos el abono.
+              </span>
+            </label>
+          )}
           {methodsReady && methods.data?.manual && (
             <label className="payment-option">
               <input
@@ -347,9 +370,11 @@ export function Checkout() {
                         ? 'Elige una entrega con tarifa disponible'
                         : provider === 'MANUAL'
                           ? 'Confirmar pedido'
-                          : provider === 'MERCADOPAGO'
-                            ? 'Continuar a Mercado Pago'
-                            : 'Continuar al pago de prueba'}
+                          : provider === 'YAPE'
+                            ? 'Confirmar pedido y pagar con Yape'
+                            : provider === 'MERCADOPAGO'
+                              ? 'Continuar a Mercado Pago'
+                              : 'Continuar al pago de prueba'}
             </button>
             <p className="flow-note checkout-trust">
               {provider === 'MERCADOPAGO'

@@ -1,3 +1,4 @@
+import { money } from '../../state';
 import { useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../../components/backoffice/PageHeader';
@@ -52,7 +53,7 @@ function PaymentDetail({ id, onChanged }: { id: string; onChanged: () => void })
   if (error || !data) return <ErrorBox message={error || 'Pago no encontrado.'} retry={reload} />;
   const confirmable =
     data.status === 'PENDING' &&
-    data.provider === 'MANUAL' &&
+    (data.provider === 'MANUAL' || data.provider === 'YAPE') &&
     can(user, permissions.paymentsConfirm);
 
   return (
@@ -76,11 +77,12 @@ function PaymentDetail({ id, onChanged }: { id: string; onChanged: () => void })
         {confirmable ? (
           <form className="form-stack" onSubmit={confirm} noValidate>
             <p className="muted">
-              Confirma solo después de verificar el pago fuera de este sistema (por ejemplo, en el
-              estado de cuenta bancario).
+              {data.provider === 'YAPE'
+                ? `Busca en el historial de Yape de la tienda un abono de ${money(Number(data.amount))} con el número de operación que informó el cliente${data.externalReference ? ` (${data.externalReference})` : ''}. Confirma solo si coincide.`
+                : 'Confirma solo después de verificar el pago fuera de este sistema (por ejemplo, en el estado de cuenta bancario).'}
             </p>
             <label className="field">
-              Referencia verificada
+              {data.provider === 'YAPE' ? 'N.° de operación verificado' : 'Referencia verificada'}
               <input
                 value={reference}
                 onChange={(event) => setReference(event.target.value)}

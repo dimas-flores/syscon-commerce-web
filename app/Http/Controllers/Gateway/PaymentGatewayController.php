@@ -11,7 +11,9 @@ class PaymentGatewayController extends GatewayController
     {
         if ($error = $this->requireLogin()) return $error;
         // Online gateways (SANDBOX is simulated): the platform rejects any that is not enabled.
-        $data = $request->validate(['orderId' => 'required|uuid', 'provider' => 'required|in:MANUAL,SANDBOX,MERCADOPAGO']);
+        $data = $request->validate(['orderId' => 'required|uuid', 'provider' => 'required|in:MANUAL,YAPE,SANDBOX,MERCADOPAGO',
+            'operation' => 'required_if:provider,YAPE|nullable|regex:/^[0-9]{4,20}$/']);
+        $data = array_filter($data, fn ($v) => $v !== null);
         return $this->reply($this->api->authenticated('POST', '/api/payments', $data));
     }
 

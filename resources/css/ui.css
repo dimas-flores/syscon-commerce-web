@@ -213,3 +213,23 @@
 .login-expired {
   margin: 0;
 }
+
+.yape-payment {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.yape-payment ol {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.6;
+  color: var(--store-ink-soft);
+}
+.yape-payment .flow-button {
+  align-self: flex-start;
+}
+.yape-payment .field input {
+  width: 100%;
+  max-width: 280px;
+  min-height: var(--syscon-control-height);
+}

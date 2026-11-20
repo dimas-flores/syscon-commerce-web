@@ -6,6 +6,7 @@ import { BILLABLE, OrderDocuments } from '../components/orders/OrderDocuments';
 import { OrderLines } from '../components/orders/OrderLines';
 import { OrderTimeline } from '../components/orders/OrderTimeline';
 import { PaymentDetails } from '../components/orders/PaymentDetails';
+import { YapePayment } from '../components/orders/YapePayment';
 import { StatusBadge } from '../components/shared/StatusBadge';
 import { billingRows } from '../lib/billing';
 import { deliveryRows } from '../lib/delivery';
@@ -112,6 +113,12 @@ export function OrderPage() {
       setPayError((e as Error).message);
       setBusy(false);
     }
+  };
+
+  const yape = methodsReady ? (methods.data?.yape ?? null) : null;
+  const reportYape = async (operation: string) => {
+    setPayError('');
+    setPayment(await api.createPayment(id, 'YAPE', operation));
   };
 
   // POST /payments returns the existing MANUAL request for the order when there is one.
@@ -251,7 +258,7 @@ export function OrderPage() {
                       message={`No pudimos consultar los medios de pago. ${methods.error}`}
                       retry={methods.reload}
                     />
-                  ) : !methods.data?.manual && !gateway ? (
+                  ) : !methods.data?.manual && !gateway && !yape ? (
                     <ErrorBox
                       message="No hay medios de pago disponibles. Reintenta la consulta o contacta con SYSCON."
                       retry={methods.reload}
@@ -269,6 +276,20 @@ export function OrderPage() {
                     </p>
                   )}
                   {payError && <ErrorBox message={payError} />}
+                  {yape &&
+                    (pendingPayment?.provider === 'YAPE' ? (
+                      <p className="flow-note" role="status">
+                        Recibimos tu número de operación. Confirmaremos el pago apenas verifiquemos
+                        el abono en Yape; el estado del pedido se actualizará solo.
+                      </p>
+                    ) : (
+                      <YapePayment
+                        phone={yape.phone}
+                        holder={yape.holder}
+                        amount={Number(data.total)}
+                        onReport={reportYape}
+                      />
+                    ))}
                   {methodsReady && gateway && (
                     <button
                       type="button"

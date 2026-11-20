@@ -188,10 +188,23 @@ export const api = {
     idempotencyKey: string;
   }) => request<Order>('/orders', { method: 'POST', body: json(order) }),
   /** MANUAL returns the order's existing request; a gateway reuses its pending attempt or opens a new one. */
-  createPayment: (orderId: string, provider: 'MANUAL' | 'SANDBOX' | 'MERCADOPAGO' = 'MANUAL') =>
-    request<Payment>('/payments', { method: 'POST', body: json({ orderId, provider }) }),
+  createPayment: (
+    orderId: string,
+    provider: 'MANUAL' | 'YAPE' | 'SANDBOX' | 'MERCADOPAGO' = 'MANUAL',
+    operation?: string,
+  ) =>
+    request<Payment>('/payments', {
+      method: 'POST',
+      body: json(operation ? { orderId, provider, operation } : { orderId, provider }),
+    }),
   paymentMethods: () =>
-    request<{ manual: boolean; gateways: string[]; reservationHours?: number }>('/payment-methods'),
+    request<{
+      manual: boolean;
+      gateways: string[];
+      reservationHours?: number;
+      /** Yape directo de la tienda; null cuando no está configurado. */
+      yape?: { phone: string; holder: string } | null;
+    }>('/payment-methods'),
   payment: (id: string) => request<Payment>(`/payments/${encodeURIComponent(id)}`),
   saveProduct: (product: Omit<Product, 'id'>) =>
     request<Product>('/admin/products', { method: 'POST', body: json(product) }),
