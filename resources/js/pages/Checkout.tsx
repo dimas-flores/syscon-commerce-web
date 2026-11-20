@@ -53,17 +53,17 @@ export function Checkout() {
       : provider === 'YAPE'
         ? Boolean(methods.data?.yape)
         : methods.data?.gateways.includes(provider) === true);
-  // Online payment comes first, as the home promises; the visitor can still pick the other one.
+  // Yape and bank transfer come first (no gateway fee); card stays available for whoever wants it.
   const choseProvider = useRef(false);
   useEffect(() => {
-    if (!methodsReady) return;
-    if (!choseProvider.current && gateway && provider !== gateway.provider) {
-      setProvider(gateway.provider);
-      return;
-    }
-    if (providerAvailable) return;
-    if (gateway) setProvider(gateway.provider);
-    else if (methods.data?.manual) setProvider('MANUAL');
+    if (!methods.data || !methodsReady) return;
+    if (choseProvider.current && providerAvailable) return;
+    const preferred = methods.data.yape
+      ? 'YAPE'
+      : methods.data.manual
+        ? 'MANUAL'
+        : gateway?.provider;
+    if (preferred && provider !== preferred) setProvider(preferred);
   }, [methodsReady, providerAvailable, methods.data, gateway?.provider, provider]);
   const [forms, setForms] = useState(() => initialForms(user));
   const [type, setType] = useState<BillingForm['type']>('03');
@@ -261,24 +261,6 @@ export function Checkout() {
               </button>
             </p>
           ) : null}
-          {methodsReady && gateway && (
-            <label className="payment-option">
-              <input
-                type="radio"
-                name="payment"
-                checked={provider === gateway.provider}
-                onChange={() => {
-                  choseProvider.current = true;
-                  setProvider(gateway.provider);
-                }}
-              />
-              <span>
-                <strong>{gateway.label}</strong>
-                Pagas ahora, con tarjeta u otros medios de {gateway.name}: al registrar el pedido te
-                llevamos a su página de pago. Tus datos de tarjeta no pasan por la tienda.
-              </span>
-            </label>
-          )}
           {methodsReady && methods.data?.yape && (
             <label className="payment-option">
               <input
@@ -312,6 +294,24 @@ export function Checkout() {
                 <strong>Transferencia bancaria</strong>
                 Registras el pedido sin pagar ahora y coordinas la transferencia con SYSCON.
                 Preparamos tu pedido cuando el personal verifica el abono.
+              </span>
+            </label>
+          )}
+          {methodsReady && gateway && (
+            <label className="payment-option">
+              <input
+                type="radio"
+                name="payment"
+                checked={provider === gateway.provider}
+                onChange={() => {
+                  choseProvider.current = true;
+                  setProvider(gateway.provider);
+                }}
+              />
+              <span>
+                <strong>{gateway.label}</strong>
+                Pagas ahora, con tarjeta u otros medios de {gateway.name}: al registrar el pedido te
+                llevamos a su página de pago. Tus datos de tarjeta no pasan por la tienda.
               </span>
             </label>
           )}
