@@ -47,6 +47,13 @@ class OrderGatewayController extends GatewayController
         return $this->reply($this->api->authenticated('GET', "/api/orders/$id"));
     }
 
+    /** The customer cancels their own unpaid order; the platform checks owner and status. */
+    public function cancel(string $id): JsonResponse
+    {
+        if ($error = $this->requireLogin()) return $error;
+        return $this->reply($this->api->authenticated('POST', "/api/orders/$id/cancel"));
+    }
+
     /** Business name and status of a RUC for the billing form; the platform checks the format first. */
     public function ruc(string $ruc): JsonResponse
     {

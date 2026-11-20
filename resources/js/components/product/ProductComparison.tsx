@@ -34,8 +34,8 @@ export function ProductComparison({
     ['Código', publicProductCode(product), publicProductCode(other)],
     [
       'Disponibilidad',
-      product.stock > 0 ? 'Disponible' : 'Agotado',
-      other.stock > 0 ? 'Disponible' : 'Agotado',
+      product.stock > 0 ? 'Disponible' : 'No disponible',
+      other.stock > 0 ? 'Disponible' : 'No disponible',
     ],
     ...keys.map((key) => [
       left.get(key)?.label ?? right.get(key)!.label,

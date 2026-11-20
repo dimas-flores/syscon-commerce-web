@@ -179,6 +179,8 @@ export const api = {
   profile: () => request<Profile>('/profile'),
   updateProfile: (profile: Omit<Profile, 'email'>) =>
     request<Profile>('/profile', { method: 'PATCH', body: json(profile) }),
+  cancelOrder: (id: string) =>
+    request<Order>(`/orders/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
   deliveryOptions: () => request<DeliveryOptions>('/delivery-options'),
   /** Retrying with the same idempotencyKey returns the order already created. */
   createOrder: (order: {

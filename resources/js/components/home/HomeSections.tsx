@@ -754,15 +754,15 @@ export function StoreBenefits() {
   const manual = Boolean(methods.data?.manual);
   const paymentTitle = gateway
     ? manual
-      ? 'Pago en línea o con un asesor'
+      ? 'Pago en línea o por transferencia'
       : 'Pago en línea'
     : manual
-      ? 'Pago con un asesor'
+      ? 'Transferencia bancaria'
       : 'Medios de pago';
   const paymentText = gateway
-    ? `Paga en línea con ${gateway.name}, sin compartir los datos de tu tarjeta con la tienda.${manual ? ' También puedes pagar por transferencia, coordinada con un asesor.' : ''}`
+    ? `Paga en línea con ${gateway.name}, sin compartir los datos de tu tarjeta con la tienda.${manual ? ' También puedes pagar por transferencia bancaria.' : ''}`
     : manual
-      ? 'Registra tu pedido y coordina el pago con un asesor.'
+      ? 'Registra tu pedido y paga por transferencia bancaria.'
       : 'Consulta con SYSCON los medios de pago disponibles.';
   return (
     <section className="store-benefits" aria-label="Pagos y entregas">
@@ -838,9 +838,7 @@ export function StoreBenefits() {
         <p>
           Recoge tu pedido gratis en nuestra tienda de {company.city.split(',')[0]}, con cita
           previa: coordina el día y la hora con un asesor.{' '}
-          {canShip
-            ? 'El costo del envío lo ves antes de pagar.'
-            : 'Para envíos a otros destinos, consúltanos.'}
+          {canShip ? 'El costo del envío lo ves antes de pagar.' : ''}
         </p>
       </div>
       <Link className="store-benefits-complaints" to="/libro-de-reclamaciones">

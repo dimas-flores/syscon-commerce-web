@@ -210,7 +210,7 @@ export function ProductPage() {
                 </p>
                 {!plan && (
                   <p className={`product-detail-stock${data.stock < 1 ? ' out' : ''}`}>
-                    <i aria-hidden="true" /> {data.stock < 1 ? 'Agotado' : 'Disponible'}
+                    <i aria-hidden="true" /> {data.stock < 1 ? 'No disponible' : 'Disponible'}
                   </p>
                 )}
               </div>

@@ -40,13 +40,13 @@ export const infoPages: Record<string, Info> = {
       {
         title: 'Pagos',
         paragraphs: [
-          'Pagas en línea con Mercado Pago, o por transferencia coordinada con un asesor. Preparamos tu pedido cuando el pago se confirma.',
+          'Pagas en línea con Mercado Pago, o por transferencia bancaria. Preparamos tu pedido cuando el pago se confirma.',
         ],
       },
       {
         title: 'Entregas',
         paragraphs: [
-          'Retiro gratis en nuestra tienda de Juliaca, con cita previa: coordina el día y la hora con un asesor. El envío a domicilio se coordina aparte: consúltanos el costo y el plazo antes de pagar; un asesor te los confirma según tu dirección.',
+          'Retiro gratis en nuestra tienda de Juliaca, con cita previa: coordina el día y la hora con un asesor.',
         ],
       },
       {

@@ -65,7 +65,9 @@ export function ProductQuickView({ product, onClose }: { product: Product; onClo
           <h2 id="quick-view-title">{product.name}</h2>
           {brand && <p>{brand}</p>}
           <strong className="quick-view-price">{money(Number(product.price))}</strong>
-          <span className="quick-view-stock">{product.stock > 0 ? 'Disponible' : 'Agotado'}</span>
+          <span className="quick-view-stock">
+            {product.stock > 0 ? 'Disponible' : 'No disponible'}
+          </span>
           {highlights.length > 0 && (
             <ul className="quick-view-highlights">
               {highlights.map((text) => (

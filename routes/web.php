@@ -40,6 +40,7 @@ Route::prefix('web-api')->middleware(SessionIdleTimeout::class)->group(function 
     Route::get('/lookup/ruc/{ruc}', [OrderGatewayController::class, 'ruc'])->where('ruc', '[0-9]{11}');
     Route::match(['get', 'post'], '/orders', [OrderGatewayController::class, 'orders']);
     Route::get('/orders/{id}', [OrderGatewayController::class, 'order'])->whereUuid('id');
+    Route::post('/orders/{id}/cancel', [OrderGatewayController::class, 'cancel'])->whereUuid('id');
     Route::get('/orders/{id}/invoices', [OrderGatewayController::class, 'invoices'])->whereUuid('id');
     Route::get('/orders/{id}/invoices/{invoice}/{format}', [OrderGatewayController::class, 'invoiceFile'])->whereUuid(['id', 'invoice'])->whereIn('format', ['pdf', 'xml', 'cdr']);
     Route::get('/payment-methods', [PaymentGatewayController::class, 'methods']);

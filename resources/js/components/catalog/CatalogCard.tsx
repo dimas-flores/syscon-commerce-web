@@ -22,7 +22,6 @@ export function CatalogCard({ product }: { product: Product }) {
   const location = useLocation();
   const returnState = { from: location.pathname + location.search };
   const out = product.stock < 1;
-  const low = !out && product.stock <= 5;
   const origin = publicBrand(product) || product.category;
   const highlights = productHighlights(product);
   const length = cableLength(product);
@@ -72,17 +71,9 @@ export function CatalogCard({ product }: { product: Product }) {
           {origin}
         </span>
         <span
-          className={`catalog-card-chip${isServicePlan(product) ? '' : out ? ' is-out' : low ? ' is-low' : ' is-in'}`}
+          className={`catalog-card-chip${isServicePlan(product) ? '' : out ? ' is-out' : ' is-in'}`}
         >
-          {isServicePlan(product)
-            ? 'Según cobertura'
-            : out
-              ? 'Agotado'
-              : low
-                ? product.stock === 1
-                  ? 'Última unidad'
-                  : `Últimas ${product.stock}`
-                : 'En stock'}
+          {isServicePlan(product) ? 'Según cobertura' : out ? 'No disponible' : 'Disponible'}
         </span>
       </div>
       <Link className="catalog-card-title" to={url} state={returnState} title={product.name}>

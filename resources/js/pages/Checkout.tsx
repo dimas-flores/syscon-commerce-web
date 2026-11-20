@@ -309,7 +309,7 @@ export function Checkout() {
                 }}
               />
               <span>
-                <strong>Transferencia o pago con un asesor</strong>
+                <strong>Transferencia bancaria</strong>
                 Registras el pedido sin pagar ahora y coordinas la transferencia con SYSCON.
                 Preparamos tu pedido cuando el personal verifica el abono.
               </span>

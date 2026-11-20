@@ -123,6 +123,22 @@ export function OrderPage() {
     setPayment(await api.createPayment(id, 'YAPE', operation));
   };
 
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
+  const cancelOrder = async () => {
+    if (busy) return;
+    setBusy(true);
+    setPayError('');
+    try {
+      await api.cancelOrder(id);
+      setConfirmingCancel(false);
+      reload();
+    } catch (e) {
+      setPayError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   // POST /payments returns the existing MANUAL request for the order when there is one.
   const requestPayment = async () => {
     if (!methodsReady || !methods.data?.manual || busy) return;
@@ -270,9 +286,9 @@ export function OrderPage() {
                     <p className="flow-note">
                       {gateway
                         ? methods.data?.manual
-                          ? 'Paga en línea ahora o pide que un asesor te contacte para coordinar el pago.'
+                          ? 'Paga en línea con tarjeta, o elige transferencia bancaria.'
                           : 'Paga en línea. El estado de tu pedido se actualizará apenas se confirme el pago.'
-                        : 'Coordina el pago con un asesor. Conserva el identificador de tu solicitud.'}
+                        : 'Paga por transferencia bancaria. Conserva el identificador de tu solicitud.'}
                       {data.expiresAt &&
                         ` Reservamos tus productos hasta el ${formatDateTime(data.expiresAt)}; si el pago no se confirma antes, el pedido vence.`}
                     </p>
@@ -312,8 +328,8 @@ export function OrderPage() {
                       {busy
                         ? 'Procesando…'
                         : gateway
-                          ? 'Prefiero que un asesor me contacte'
-                          : 'Pagar con un asesor'}
+                          ? 'Pagar por transferencia bancaria'
+                          : 'Solicitar datos para transferencia'}
                     </button>
                   )}
                 </>
@@ -324,6 +340,40 @@ export function OrderPage() {
                   </p>
                 )
               )}
+              {data.status === 'PAYMENT_PENDING' &&
+                !yapeReported &&
+                (confirmingCancel ? (
+                  <div role="group" aria-label="Confirmar cancelación">
+                    <p className="flow-note">
+                      ¿Seguro que quieres cancelar este pedido? No se puede deshacer.
+                    </p>
+                    {payError && <ErrorBox message={payError} />}
+                    <button
+                      type="button"
+                      className="button button-secondary"
+                      disabled={busy}
+                      onClick={cancelOrder}
+                    >
+                      {busy ? 'Cancelando…' : 'Sí, cancelar pedido'}
+                    </button>{' '}
+                    <button
+                      type="button"
+                      className="link-button"
+                      disabled={busy}
+                      onClick={() => setConfirmingCancel(false)}
+                    >
+                      No, conservarlo
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="link-button"
+                    onClick={() => setConfirmingCancel(true)}
+                  >
+                    Cancelar pedido
+                  </button>
+                ))}
               <Link
                 className="link-button"
                 to={`/cuenta/soporte?${new URLSearchParams({ pedido: data.id })}#formulario`}

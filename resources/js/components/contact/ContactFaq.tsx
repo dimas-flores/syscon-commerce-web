@@ -5,11 +5,11 @@ const faqs: { q: string; a: ReactNode }[] = [
   // Most asked first: delivery, payment and order status; invoices and support after.
   {
     q: '¿Cómo y en cuánto tiempo recibo mi producto?',
-    a: 'El retiro en nuestra tienda de Juliaca es gratis y con cita previa. Preparamos tu pedido en cuanto se confirma el pago y un asesor te escribe por WhatsApp o correo para coordinar el día y la hora. Si prefieres envío a domicilio, consúltanos el costo y el plazo antes de pagar: un asesor te los confirma según tu dirección.',
+    a: 'El retiro en nuestra tienda de Juliaca es gratis y con cita previa. Preparamos tu pedido en cuanto se confirma el pago y un asesor te escribe por WhatsApp o correo para coordinar el día y la hora.',
   },
   {
     q: '¿Qué métodos de pago aceptan en la tienda virtual?',
-    a: 'En línea con Mercado Pago (tarjeta y otros medios de la pasarela), o por transferencia: registras el pedido y un asesor te envía los datos de pago.',
+    a: 'En línea con Mercado Pago (tarjeta y otros medios de la pasarela), con Yape o por transferencia bancaria: registras el pedido y te enviamos los datos de pago.',
   },
   {
     q: '¿Cómo consulto el estado de mi pedido?',

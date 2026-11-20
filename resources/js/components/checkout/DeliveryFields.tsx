@@ -1,6 +1,5 @@
 import { deliveryMethodLabels, deliveryCost, type DeliveryForm } from '../../lib/delivery';
 import { money } from '../../state';
-import { storefront } from '../../lib/storefront';
 import type { DeliveryMethod, DeliveryOptions } from '../../types';
 
 type Errors = Partial<Record<keyof DeliveryForm, string>>;
@@ -13,11 +12,6 @@ const costLabel = (cost: number | null, method: DeliveryMethod) =>
     : cost === 0
       ? 'Gratis'
       : money(cost);
-
-/** Home delivery the store does not sell online yet is still arranged by WhatsApp. */
-const shippingInquiry = `${storefront.company.whatsappHref}?text=${encodeURIComponent(
-  'Hola, quisiera consultar el costo de envío de mi pedido.',
-)}`;
 
 /** Pickup or home delivery, with the costs the platform publishes, and the contact who receives. */
 export function DeliveryFields({
@@ -56,16 +50,18 @@ export function DeliveryFields({
         ? options.delivery.areas
           ? 'Cobertura: ' + options.delivery.areas
           : 'Llevamos tu pedido a la dirección que indiques.'
-        : 'Envío a domicilio sujeto a coordinación: consúltanos el costo y el plazo antes de pagar.',
+        : '',
       enabled: Boolean(options?.delivery.enabled),
     },
   ];
+  // Con el envío desactivado, la tienda ofrece solo el recojo.
+  const visible = choices.filter((choice) => choice.value === 'PICKUP' || choice.enabled);
 
   return (
     <fieldset className="billing-fields">
       <legend>Modalidad de entrega</legend>
       <div className="billing-choice">
-        {choices.map((choice) => (
+        {visible.map((choice) => (
           <label
             key={choice.value}
             className={`billing-option${form.method === choice.value ? ' is-active' : ''}${
@@ -93,15 +89,11 @@ export function DeliveryFields({
           </label>
         ))}
       </div>
-      {options && !options.delivery.enabled && (
-        <a className="delivery-consult" href={shippingInquiry} target="_blank" rel="noopener">
-          Consultar envío
-          <span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
-        </a>
-      )}
       {fieldError('method')}
       <p className="flow-note">
-        Usaremos el celular para coordinar la entrega o el retiro de tu pedido.
+        {options?.delivery.enabled
+          ? 'Usaremos el celular para coordinar la entrega o el retiro de tu pedido.'
+          : 'Usaremos el celular para coordinar el retiro de tu pedido.'}
       </p>
       <div className="field-row">
         <label className="field">

@@ -61,10 +61,7 @@ export function DeliveryPreview({ showTitle = true }: { showTitle?: boolean }) {
                 <Link to="/contacto">consulta con nosotros</Link>.
               </p>
             ) : (
-              <p>
-                Al comprar eliges retiro en tienda. Si prefieres envío a domicilio, consúltanos el
-                costo y el plazo antes de pagar: un asesor te los confirma según tu dirección.
-              </p>
+              <p>Al comprar eliges retiro en tienda.</p>
             )}
           </details>
         </>
