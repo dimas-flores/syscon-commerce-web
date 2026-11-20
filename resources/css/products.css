@@ -591,6 +591,8 @@
   position: relative;
   height: 196px;
   display: grid;
+  /* Fixed track: without it a square photo grows past the box and gets cut off. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   border-radius: 4px;
   background: var(--c-bg);
