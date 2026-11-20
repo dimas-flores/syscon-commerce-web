@@ -137,7 +137,7 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
             {!product.active
               ? 'Este producto ya no está disponible.'
               : product.stock < 1
-                ? 'Este producto está agotado por ahora.'
+                ? 'Este producto no está disponible por ahora.'
                 : 'Alcanzaste la cantidad máxima disponible para este producto.'}
           </p>
         )}

@@ -87,7 +87,7 @@ export function ProductQuickView({ product, onClose }: { product: Product; onClo
               }}
             >
               <CartIcon size={18} />
-              {product.stock > 0 ? 'Agregar al carrito' : 'Agotado'}
+              {product.stock > 0 ? 'Agregar al carrito' : 'No disponible'}
             </button>
             <Link to={`/producto/${product.id}`} onClick={onClose}>
               Ver todas las características <ArrowRightIcon size={16} />

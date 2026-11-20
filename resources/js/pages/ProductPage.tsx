@@ -237,7 +237,7 @@ export function ProductPage() {
                         }`}
                         aria-current={product.id === data.id ? 'true' : undefined}
                         aria-label={`${metersLabel(meters)}, ${money(Number(product.price))}${
-                          product.stock < 1 ? ', agotado' : ''
+                          product.stock < 1 ? ', no disponible' : ''
                         }`}
                       >
                         <strong>{meters.toLocaleString('es-PE')} m</strong>
@@ -295,7 +295,7 @@ export function ProductPage() {
                   <>
                     <p className="notice">
                       {data.stock < 1
-                        ? 'Este producto está agotado por ahora.'
+                        ? 'Este producto no está disponible por ahora.'
                         : 'Alcanzaste la cantidad máxima disponible para este producto.'}
                     </p>
                     {/* Sold out: the way forward is a similar product in stock or asking for it. */}

@@ -16,11 +16,11 @@ export function PromoCard({ product }: { product: Product }) {
     <Link
       to={`/producto/${product.id}`}
       className={`promo-card${available ? '' : ' is-out'}`}
-      aria-label={`${product.name}, ${money(price)}${available ? '' : ', agotado'}. Ver producto`}
+      aria-label={`${product.name}, ${money(price)}${available ? '' : ', no disponible'}. Ver producto`}
     >
       <span className="promo-card-media">
         <ProductImage product={product} />
-        {!available && <span className="promo-card-badge">Agotado</span>}
+        {!available && <span className="promo-card-badge">No disponible</span>}
       </span>
       <span className="promo-card-body">
         <span className="promo-card-title">{product.name}</span>

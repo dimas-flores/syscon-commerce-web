@@ -115,9 +115,9 @@ export function CatalogCard({ product }: { product: Product }) {
               className="catalog-card-add"
               onClick={() => add(product)}
               disabled={out}
-              aria-label={out ? `${product.name}: agotado` : `Agregar ${product.name} al carrito`}
+              aria-label={out ? `${product.name}: no disponible` : `Agregar ${product.name} al carrito`}
             >
-              {!out && <img src={cartIcon} alt="" />} {out ? 'Agotado' : 'Agregar'}
+              {!out && <img src={cartIcon} alt="" />} {out ? 'No disponible' : 'Agregar'}
             </button>
           )}
         </div>
