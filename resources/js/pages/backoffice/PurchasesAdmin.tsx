@@ -9,7 +9,12 @@ import type { Product } from '../../types';
 import { useData, ErrorBox, Loading, Empty } from '../../ui';
 
 const PER_PAGE = 20;
-const emptyLine = (): PurchaseLine => ({ productId: '', quantity: '', unitCost: '' });
+const emptyLine = (): PurchaseLine => ({
+  productId: '',
+  quantity: '',
+  unitCost: '',
+  officeQuantity: '',
+});
 
 function PurchaseForm({ products, onSaved }: { products: Product[]; onSaved: () => void }) {
   const [supplierName, setSupplierName] = useState('');
@@ -42,6 +47,7 @@ function PurchaseForm({ products, onSaved }: { products: Product[]; onSaved: () 
           productId: line.productId,
           quantity: Number(line.quantity),
           unitCost: line.unitCost.trim(),
+          officeQuantity: Number(line.officeQuantity || 0),
         })),
       });
       setMessage(
@@ -71,7 +77,8 @@ function PurchaseForm({ products, onSaved }: { products: Product[]; onSaved: () 
         Registra únicamente mercadería que ya recibiste. Al guardar, las unidades se suman
         inmediatamente al stock y quedan disponibles para la venta al{' '}
         <strong>precio del catálogo</strong>; el costo unitario se guarda como último costo del
-        producto.
+        producto. Si algunas unidades son para la oficina, anótalas en <strong>Para oficina</strong>
+        : no se pondrán a la venta.
       </p>
       <div className="field-row">
         <label className="field">
@@ -103,6 +110,9 @@ function PurchaseForm({ products, onSaved }: { products: Product[]; onSaved: () 
               </th>
               <th scope="col" className="num">
                 Costo unitario (S/)
+              </th>
+              <th scope="col" className="num">
+                Para oficina
               </th>
               <th scope="col" className="num">
                 Subtotal
@@ -159,6 +169,17 @@ function PurchaseForm({ products, onSaved }: { products: Product[]; onSaved: () 
                     {product && Number(line.unitCost) >= Number(product.price) && (
                       <small className="field-error">Igual o mayor que el precio de venta</small>
                     )}
+                  </td>
+                  <td data-label="Para oficina" className="num">
+                    <input
+                      aria-label={`Unidades para oficina de la línea ${index + 1}`}
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={line.officeQuantity}
+                      onChange={(e) => setLine(index, { officeQuantity: e.target.value })}
+                      placeholder="0"
+                    />
                   </td>
                   <td data-label="Subtotal" className="num">
                     {Number.isFinite(subtotal) && subtotal > 0 ? money(subtotal) : '—'}

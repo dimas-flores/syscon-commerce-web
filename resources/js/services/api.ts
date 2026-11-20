@@ -362,7 +362,7 @@ export const api = {
     supplierName: string;
     documentRef: string | null;
     notes: string | null;
-    items: { productId: string; quantity: number; unitCost: string }[];
+    items: { productId: string; quantity: number; unitCost: string; officeQuantity: number }[];
   }) => request<Purchase>('/admin/purchases', { method: 'POST', body: json(purchase) }),
   internalUses: (page: number) =>
     request<AdminPage<InternalUse>>(`/admin/internal-uses${query({ page })}`),

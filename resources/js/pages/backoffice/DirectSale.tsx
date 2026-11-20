@@ -1,7 +1,7 @@
 import { CustomerPicker } from '../../components/backoffice/CustomerPicker';
 import { SaleResult } from '../../components/backoffice/SaleResult';
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '../../components/backoffice/PageHeader';
 import { BillingFields } from '../../components/checkout/BillingFields';
 import {
@@ -35,7 +35,9 @@ const emptyBilling: BillingForm = {
 export function DirectSale() {
   const catalog = useData(api.products);
   const cash = useData(api.cashCurrent);
-  const [query, setQuery] = useState('');
+  // Inventory links here with the product already searched.
+  const [params] = useSearchParams();
+  const [query, setQuery] = useState(() => params.get('buscar') ?? '');
   const [lines, setLines] = useState<CartLine[]>([]);
   const [customer, setCustomer] = useState<CustomerMatch | null>(null);
   const [billing, setBilling] = useState<BillingForm>(emptyBilling);
@@ -119,6 +121,11 @@ export function DirectSale() {
             referencedSerialNumber: null,
           });
           invoice = draft.status === 'ACCEPTED' ? draft : await api.submitInvoice(draft.id);
+          // APISUNAT answers after a few seconds: ask again before showing the result.
+          for (let tries = 0; tries < 3 && invoice.status === 'PENDING_CHECK'; tries++) {
+            await new Promise((resolve) => setTimeout(resolve, 4000));
+            invoice = await api.reconcileInvoice(invoice.id);
+          }
         } catch (e) {
           invoiceError = (e as Error).message;
         }

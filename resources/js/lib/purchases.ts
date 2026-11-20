@@ -1,5 +1,11 @@
 /** A purchase line as typed in the form; the platform receives integers and 2-decimal costs. */
-export type PurchaseLine = { productId: string; quantity: string; unitCost: string };
+export type PurchaseLine = {
+  productId: string;
+  quantity: string;
+  unitCost: string;
+  /** Units bought for the office: they never go on sale. Empty means none. */
+  officeQuantity?: string;
+};
 
 export function purchaseLineError(line: PurchaseLine): string | null {
   if (!line.productId) return 'Elige el producto de cada línea.';
@@ -7,6 +13,9 @@ export function purchaseLineError(line: PurchaseLine): string | null {
     return 'La cantidad debe ser un número entero mayor que cero.';
   if (!/^\d+(\.\d{1,2})?$/.test(line.unitCost.trim()) || Number(line.unitCost) <= 0)
     return 'El costo unitario debe ser mayor que cero, con hasta 2 decimales.';
+  const office = (line.officeQuantity ?? '').trim();
+  if (office && (!/^\d+$/.test(office) || Number(office) > Number(line.quantity)))
+    return 'Las unidades para oficina no pueden ser más que las compradas.';
   return null;
 }
 

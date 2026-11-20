@@ -27,6 +27,7 @@ class InventoryGatewayController extends GatewayController
             'items.*.productId' => 'required|uuid|distinct',
             'items.*.quantity' => 'required|integer|min:1|max:100000',
             'items.*.unitCost' => 'required|decimal:0,2|gt:0|max:999999999.99',
+            'items.*.officeQuantity' => 'nullable|integer|min:0|lte:items.*.quantity',
         ]);
         return $this->stockChanged($this->api->authenticated('POST', '/api/admin/purchases', $data));
     }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Pagination } from '../shared/Pagination';
 import { api } from '../../services/api';
 import { useData, ErrorBox, Loading, Empty } from '../../ui';
@@ -34,7 +35,7 @@ export function ExitControl() {
       <h2 id="exit-control-title">Control de salidas</h2>
       <p className="catalog-count">
         Productos con compras, ventas o unidades en oficina. “Con comprobante” cuenta solo boletas y
-        facturas aceptadas.
+        facturas aceptadas. Con “Dar salida” vendes el producto y emites su comprobante.
       </p>
       {loading ? (
         <Loading />
@@ -52,6 +53,9 @@ export function ExitControl() {
                       {label}
                     </th>
                   ))}
+                  <th scope="col">
+                    <span className="visually-hidden">Acciones</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -66,6 +70,18 @@ export function ExitControl() {
                         {row[key]}
                       </td>
                     ))}
+                    <td data-label="Salida" className="num">
+                      {row.remaining > 0 ? (
+                        <Link
+                          className="link-button"
+                          to={`/admin/venta-directa?buscar=${encodeURIComponent(row.sku)}`}
+                        >
+                          Dar salida<span className="visually-hidden"> de {row.name}</span>
+                        </Link>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
