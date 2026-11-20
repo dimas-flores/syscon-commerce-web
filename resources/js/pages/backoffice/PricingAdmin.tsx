@@ -1,3 +1,4 @@
+import { PriceRanges } from '../../components/backoffice/PriceRanges';
 import { useMemo, useState, type FormEvent } from 'react';
 import { PageHeader } from '../../components/backoffice/PageHeader';
 import { StatCard } from '../../components/backoffice/StatCard';
@@ -52,7 +53,12 @@ export function PricingAdmin() {
       {tab === 'suggestions' && <Suggestions state={suggestions} goTo={setTab} />}
       {tab === 'references' && <References onChange={suggestions.reload} />}
       {tab === 'sources' && <Sources />}
-      {tab === 'margins' && <Margins onChange={suggestions.reload} />}
+      {tab === 'margins' && (
+        <>
+          <PriceRanges onChange={suggestions.reload} />
+          <Margins onChange={suggestions.reload} />
+        </>
+      )}
     </>
   );
 }

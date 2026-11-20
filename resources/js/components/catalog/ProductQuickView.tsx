@@ -1,3 +1,4 @@
+import { isOnOrder, onOrderHref, ON_ORDER_LABEL } from '../../lib/onOrder';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
@@ -66,7 +67,11 @@ export function ProductQuickView({ product, onClose }: { product: Product; onClo
           {brand && <p>{brand}</p>}
           <strong className="quick-view-price">{money(Number(product.price))}</strong>
           <span className="quick-view-stock">
-            {product.stock > 0 ? 'Disponible' : 'No disponible'}
+            {isOnOrder(product)
+              ? `${ON_ORDER_LABEL} · precio referencial`
+              : product.stock > 0
+                ? 'Disponible'
+                : 'No disponible'}
           </span>
           {highlights.length > 0 && (
             <ul className="quick-view-highlights">
@@ -77,7 +82,18 @@ export function ProductQuickView({ product, onClose }: { product: Product; onClo
           )}
           {product.description && <p className="quick-view-description">{product.description}</p>}
           <div className="quick-view-purchase">
+            {isOnOrder(product) && (
+              <a
+                className="button button-primary accent-action"
+                href={onOrderHref(product)}
+                target="_blank"
+                rel="noopener"
+              >
+                Pedir por WhatsApp
+              </a>
+            )}
             <button
+              hidden={isOnOrder(product)}
               type="button"
               className="button button-primary accent-action"
               disabled={product.stock < 1}

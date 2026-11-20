@@ -1,3 +1,4 @@
+import { isOnOrder, onOrderHref, ON_ORDER_LABEL } from '../../lib/onOrder';
 import { useState } from 'react';
 import { EyeIcon } from '../icons';
 import { ProductQuickView } from './ProductQuickView';
@@ -21,7 +22,8 @@ export function CatalogCard({ product }: { product: Product }) {
   const url = `/producto/${product.id}`;
   const location = useLocation();
   const returnState = { from: location.pathname + location.search };
-  const out = product.stock < 1;
+  const onOrder = isOnOrder(product);
+  const out = product.stock < 1 && !onOrder;
   const origin = publicBrand(product) || product.category;
   const highlights = productHighlights(product);
   const length = cableLength(product);
@@ -73,7 +75,13 @@ export function CatalogCard({ product }: { product: Product }) {
         <span
           className={`catalog-card-chip${isServicePlan(product) ? '' : out ? ' is-out' : ' is-in'}`}
         >
-          {isServicePlan(product) ? 'Según cobertura' : out ? 'No disponible' : 'Disponible'}
+          {isServicePlan(product)
+            ? 'Según cobertura'
+            : onOrder
+              ? ON_ORDER_LABEL
+              : out
+                ? 'No disponible'
+                : 'Disponible'}
         </span>
       </div>
       <Link className="catalog-card-title" to={url} state={returnState} title={product.name}>
@@ -95,6 +103,7 @@ export function CatalogCard({ product }: { product: Product }) {
           {money(Number(product.price))}
           {planPriceSuffix(product) && <small>{planPriceSuffix(product)}</small>}
         </strong>
+        {onOrder && <small>Precio referencial</small>}
         {isServicePlan(product) && (
           <Link className="catalog-card-plan-note" to={planInquiryUrl(product)}>
             Velocidad y cobertura: consúltalas con nosotros
@@ -109,13 +118,25 @@ export function CatalogCard({ product }: { product: Product }) {
             <Link className="catalog-card-add" to={planInquiryUrl(product)}>
               Consultar
             </Link>
+          ) : onOrder ? (
+            <a
+              className="catalog-card-add"
+              href={onOrderHref(product)}
+              target="_blank"
+              rel="noopener"
+            >
+              Pedir
+              <span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
+            </a>
           ) : (
             <button
               type="button"
               className="catalog-card-add"
               onClick={() => add(product)}
               disabled={out}
-              aria-label={out ? `${product.name}: no disponible` : `Agregar ${product.name} al carrito`}
+              aria-label={
+                out ? `${product.name}: no disponible` : `Agregar ${product.name} al carrito`
+              }
             >
               {!out && <img src={cartIcon} alt="" />} {out ? 'No disponible' : 'Agregar'}
             </button>

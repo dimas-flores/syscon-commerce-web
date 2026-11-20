@@ -43,6 +43,7 @@ import type {
   SupplierJob,
   User,
 } from '../types';
+import type { PriceRange } from '../components/backoffice/PriceRanges';
 import { inventoryListError } from '../lib/inventory';
 import type { ExitRow } from '../components/backoffice/ExitControl';
 
@@ -309,6 +310,12 @@ export const api = {
     request<PriceReference>(`/admin/pricing/references/${id}/refresh`, { method: 'POST' }),
   deleteReference: (id: string) =>
     request<null>(`/admin/pricing/references/${id}`, { method: 'DELETE' }),
+  priceRanges: () => request<PriceRange[]>('/admin/pricing/ranges'),
+  savePriceRanges: (ranges: PriceRange[]) =>
+    request<PriceRange[]>('/admin/pricing/ranges', {
+      method: 'PUT',
+      body: JSON.stringify({ ranges }),
+    }),
   categoryMargins: () => request<CategoryMargin[]>('/admin/pricing/margins'),
   saveCategoryMargin: (categoryId: string, margin: string | null) =>
     request<CategoryMargin>(`/admin/pricing/margins/${categoryId}`, {

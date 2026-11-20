@@ -1,3 +1,4 @@
+import { isOnOrder, onOrderHref, ON_ORDER_LABEL } from '../lib/onOrder';
 import { company } from '../components/layout/Header';
 import { publicBrand, publicProductCode } from '../lib/productPresentation';
 import { setPageMeta } from '../lib/pageMeta';
@@ -209,8 +210,15 @@ export function ProductPage() {
                   {plan && <small> /mes</small>}
                 </p>
                 {!plan && (
-                  <p className={`product-detail-stock${data.stock < 1 ? ' out' : ''}`}>
-                    <i aria-hidden="true" /> {data.stock < 1 ? 'No disponible' : 'Disponible'}
+                  <p
+                    className={`product-detail-stock${data.stock < 1 && !isOnOrder(data) ? ' out' : ''}`}
+                  >
+                    <i aria-hidden="true" />{' '}
+                    {isOnOrder(data)
+                      ? ON_ORDER_LABEL
+                      : data.stock < 1
+                        ? 'No disponible'
+                        : 'Disponible'}
                   </p>
                 )}
               </div>
@@ -255,6 +263,21 @@ export function ProductPage() {
                   <Link className="flow-button" to={inquiryUrl}>
                     Consultar cobertura
                   </Link>
+                ) : isOnOrder(data) ? (
+                  <>
+                    <p className="notice">
+                      Lo pedimos para ti: llega en 2 a 3 días. El precio es referencial y te lo
+                      confirmamos antes de pagar.
+                    </p>
+                    <a
+                      className="flow-button"
+                      href={onOrderHref(data)}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      Pedir por WhatsApp
+                    </a>
+                  </>
                 ) : remaining > 0 ? (
                   <>
                     {/* Order: quantity, then "Comprar ahora" and "Agregar al carrito" below it. */}

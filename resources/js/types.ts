@@ -9,6 +9,8 @@ export type Product = {
   category: string | null;
   brand: string | null;
   active: boolean;
+  /** Sold on request: brought from the supplier when asked for. */
+  onOrder?: boolean;
   description?: string | null;
   specifications?: string | null;
 };

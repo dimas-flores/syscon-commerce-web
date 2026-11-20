@@ -74,11 +74,11 @@ Route::prefix('web-api')->middleware(SessionIdleTimeout::class)->group(function 
     Route::get('/admin/reports/summary', [ReportGatewayController::class, 'summary']);
     Route::get('/admin/reports/sales', [ReportGatewayController::class, 'sales']);
     // Reference prices: only these platform paths are reachable through the gateway.
-    Route::get('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->whereIn('path', ['suggestions', 'sources', 'references', 'margins']);
+    Route::get('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->whereIn('path', ['suggestions', 'sources', 'references', 'margins', 'ranges']);
     Route::post('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])
         ->where('path', 'sources|references|products/[0-9a-f-]{36}/(approve|dismiss)|references/[0-9a-f-]{36}/(price|refresh)');
     Route::patch('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->where('path', 'sources/[0-9a-f-]{36}');
-    Route::put('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->where('path', 'margins/[0-9a-f-]{36}');
+    Route::put('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->where('path', 'ranges|margins/[0-9a-f-]{36}');
     Route::delete('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->where('path', 'references/[0-9a-f-]{36}');
     Route::match(['get', 'post'], '/admin/suppliers', [SupplierGatewayController::class, 'suppliers']);
     Route::post('/admin/suppliers/{id}/run', [SupplierGatewayController::class, 'run'])->whereUuid('id');
