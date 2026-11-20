@@ -3307,7 +3307,7 @@ html body:not(:has(.bo-shell)) #app .home .ficon-strip .ficon-strip-plans a * { 
 html body:not(:has(.bo-shell)) #app .home .ficon-strip .ficon-strip-plans a:hover { border-color: #00a8ee !important; transform: translateY(-2px); }
 /* Escritorio: más aire a los costados; encabezado, contenido y pie comparten los mismos bordes. */
 @media (min-width: 901px) {
-  html body:not(:has(.bo-shell)) #app .container { width: min(1152px, calc(100% - 112px)) !important; max-width: none !important; margin-inline: auto !important; }
+  html body:not(:has(.bo-shell)) #app .container { width: min(1440px, calc(100% - 64px)) !important; max-width: none !important; margin-inline: auto !important; }
   html body:not(:has(.bo-shell)) #app .home :is(.home-category-rail, .home-block, .business-security, .ficon-strip),
   html body:not(:has(.bo-shell)) #app .home .home-top .home-carousel { width: 100% !important; max-width: none !important; margin-inline: auto !important; }
 }
