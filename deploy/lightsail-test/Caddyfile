@@ -1,4 +1,4 @@
-tienda.dimasflores.me {
+dimasflores.me, www.dimasflores.me, tienda.dimasflores.me {
     # Comprime texto (JS, CSS, HTML, JSON): el JavaScript baja de ~334 KB a ~100 KB por el aire.
     encode zstd gzip
 
