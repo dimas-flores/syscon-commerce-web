@@ -1,4 +1,4 @@
-3-148-233-186.sslip.io {
+tienda.dimasflores.me {
     # Comprime texto (JS, CSS, HTML, JSON): el JavaScript baja de ~334 KB a ~100 KB por el aire.
     encode zstd gzip
 
