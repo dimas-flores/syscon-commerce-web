@@ -53,7 +53,7 @@ const reference = (amount: number) =>
 export function quoteMessage(lines: QuoteLine[], note = ''): string {
   const items = lines.map(
     (line) =>
-      `• ${line.quantity} × ${line.name} (código ${publicProductCode(line)}) — referencia ${reference(line.price)} c/u`,
+      `• ${line.quantity} × ${line.name} (código ${publicProductCode(line)}) — ${line.price > 0 ? `referencia ${reference(line.price)} c/u` : 'precio por cotizar'}`,
   );
   return [
     'Hola, quisiera una cotización de estos productos:',
@@ -61,7 +61,7 @@ export function quoteMessage(lines: QuoteLine[], note = ''): string {
     ...items,
     '',
     `Total de unidades: ${quoteUnits(lines)}.`,
-    'Los precios indicados son los publicados en la tienda; quisiera conocer el precio por volumen y la disponibilidad.',
+    'Quisiera confirmar el precio, la disponibilidad y el plazo de entrega de cada producto.',
     ...(note.trim() ? ['', `Comentario: ${note.trim()}`] : []),
   ].join('\n');
 }

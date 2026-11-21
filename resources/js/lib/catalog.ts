@@ -1,4 +1,5 @@
 import { isServicePlan } from './servicePlans';
+import { isPricePending } from './onOrder';
 import { publicProductCode } from './productPresentation';
 import type { Product } from '../types';
 
@@ -178,10 +179,12 @@ export function filterProducts(products: Product[], filters: CatalogFilters): Pr
       (!filters.brand || product.brand === filters.brand) &&
       (!filters.onlyAvailable || product.stock > 0) &&
       (!filters.feature || hasFeature(product.name, filters.feature)) &&
-      (filters.minPrice === null || Number(product.price) >= filters.minPrice) &&
-      (filters.maxPrice === null || Number(product.price) <= filters.maxPrice),
+      (filters.minPrice === null || (!isPricePending(product) && Number(product.price) >= filters.minPrice)) &&
+      (filters.maxPrice === null || (!isPricePending(product) && Number(product.price) <= filters.maxPrice)),
   );
-  const byPrice = (a: Product, b: Product) => Number(a.price) - Number(b.price);
+  const byPrice = (a: Product, b: Product, descending = false) =>
+    Number(isPricePending(a)) - Number(isPricePending(b)) ||
+    (descending ? Number(b.price) - Number(a.price) : Number(a.price) - Number(b.price));
   if (filters.sort === 'relevancia') {
     // Equipment first (cameras ahead); the monthly internet plans close the list.
     const rank = (p: Product) =>
@@ -189,7 +192,7 @@ export function filterProducts(products: Product[], filters: CatalogFilters): Pr
     result.sort((a, b) => rank(a) - rank(b));
   }
   if (filters.sort === 'precio-asc') result.sort(byPrice);
-  if (filters.sort === 'precio-desc') result.sort((a, b) => byPrice(b, a));
+  if (filters.sort === 'precio-desc') result.sort((a, b) => byPrice(a, b, true));
   if (filters.sort === 'nombre') result.sort((a, b) => a.name.localeCompare(b.name, 'es'));
   return result;
 }
@@ -198,7 +201,7 @@ export function filterProducts(products: Product[], filters: CatalogFilters): Pr
 export function catalogPriceBounds(products: Product[], filters: CatalogFilters): [number, number] {
   const prices = filterProducts(products, { ...filters, minPrice: null, maxPrice: null })
     .map((product) => Number(product.price))
-    .filter(Number.isFinite);
+    .filter((price) => Number.isFinite(price) && price > 0);
   return prices.length ? [Math.floor(Math.min(...prices)), Math.ceil(Math.max(...prices))] : [0, 0];
 }
 

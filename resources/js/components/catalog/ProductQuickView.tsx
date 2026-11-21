@@ -1,9 +1,8 @@
-import { isOnOrder, onOrderHref, ON_ORDER_LABEL } from '../../lib/onOrder';
+import { isOnOrder, isPricePending, onOrderHref, onOrderLabel, productPriceLabel } from '../../lib/onOrder';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import type { Product } from '../../types';
-import { money } from '../../state';
 import { publicBrand, productHighlights } from '../../lib/productPresentation';
 import { productGalleryPhotos } from '../../lib/productGallery';
 import { ProductGalleryThumbs } from '../product/ProductGalleryThumbs';
@@ -65,10 +64,10 @@ export function ProductQuickView({ product, onClose }: { product: Product; onClo
           <p className="quick-view-category">{product.category}</p>
           <h2 id="quick-view-title">{product.name}</h2>
           {brand && <p>{brand}</p>}
-          <strong className="quick-view-price">{money(Number(product.price))}</strong>
+          <strong className="quick-view-price">{productPriceLabel(product)}</strong>
           <span className="quick-view-stock">
             {isOnOrder(product)
-              ? `${ON_ORDER_LABEL} · precio referencial`
+              ? isPricePending(product) ? `${onOrderLabel(product)} · precio por cotizar` : `${onOrderLabel(product)} · precio referencial`
               : product.stock > 0
                 ? 'Disponible'
                 : 'No disponible'}
@@ -89,7 +88,7 @@ export function ProductQuickView({ product, onClose }: { product: Product; onClo
                 target="_blank"
                 rel="noopener"
               >
-                Pedir por WhatsApp
+                {isPricePending(product) ? 'Cotizar por WhatsApp' : 'Pedir por WhatsApp'}
               </a>
             )}
             <button

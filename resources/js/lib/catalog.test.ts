@@ -132,6 +132,13 @@ describe('catalog filters', () => {
     expect(filterProducts(catalog, { ...base, sort: 'nombre' })[0].id).toBe('1');
     expect(catalog.map((p) => p.id)).toEqual(['1', '2', '3']);
   });
+  it('keeps products without a published price after priced items in both price sorts', () => {
+    const pending = { ...catalog[0], id: 'pending', price: 0, stock: 0, onOrder: true };
+    const products = [pending, ...catalog];
+    expect(filterProducts(products, { ...base, sort: 'precio-asc' }).at(-1)?.id).toBe('pending');
+    expect(filterProducts(products, { ...base, sort: 'precio-desc' }).at(-1)?.id).toBe('pending');
+    expect(catalogPriceBounds(products, base)[0]).toBeGreaterThan(0);
+  });
   it('clamps pagination', () => {
     const items = Array.from({ length: 25 }, (_, i) => i);
     expect(paginate(items, 3, 12)).toEqual({ items: [24], page: 3, pages: 3 });

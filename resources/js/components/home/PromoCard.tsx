@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ProductImage } from '../ProductImage';
 import { isServicePlan, planPriceSuffix } from '../../lib/servicePlans';
-import { isOnOrder, ON_ORDER_LABEL } from '../../lib/onOrder';
-import { money } from '../../state';
+import { isOnOrder, onOrderLabel, productPriceLabel } from '../../lib/onOrder';
 import type { Product } from '../../types';
 
 /**
@@ -12,24 +11,23 @@ import type { Product } from '../../types';
 export function PromoCard({ product }: { product: Product }) {
   const onOrder = isOnOrder(product);
   const available = product.stock > 0 || onOrder;
-  const price = Number(product.price);
   const plan = isServicePlan(product);
   return (
     <Link
       to={`/producto/${product.id}`}
       className={`promo-card${available ? '' : ' is-out'}`}
-      aria-label={`${product.name}, ${money(price)}${onOrder ? `, ${ON_ORDER_LABEL}` : available ? '' : ', no disponible'}. Ver producto`}
+      aria-label={`${product.name}, ${productPriceLabel(product)}${onOrder ? `, ${onOrderLabel(product)}` : available ? '' : ', no disponible'}. Ver producto`}
     >
       <span className="promo-card-media">
         <ProductImage product={product} />
         {!available && <span className="promo-card-badge">No disponible</span>}
-        {onOrder && <span className="promo-card-badge is-on-order">{ON_ORDER_LABEL}</span>}
+        {onOrder && <span className="promo-card-badge is-on-order">{onOrderLabel(product)}</span>}
       </span>
       <span className="promo-card-body">
         <span className="promo-card-title">{product.name}</span>
         {!plan && <span className="promo-card-sku">SKU {product.sku}</span>}
         <span className="promo-card-price" aria-hidden="true">
-          {money(price)}
+          {productPriceLabel(product)}
           {plan && planPriceSuffix(product) && (
             <span className="promo-card-suffix">{planPriceSuffix(product)}</span>
           )}

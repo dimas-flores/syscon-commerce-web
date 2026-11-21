@@ -1,4 +1,4 @@
-import { isOnOrder, onOrderHref, ON_ORDER_LABEL } from '../lib/onOrder';
+import { isOnOrder, isPricePending, onOrderHref, onOrderLabel, productPriceLabel } from '../lib/onOrder';
 import { company } from '../components/layout/Header';
 import { publicBrand, publicProductCode } from '../lib/productPresentation';
 import { setPageMeta } from '../lib/pageMeta';
@@ -209,7 +209,7 @@ export function ProductPage() {
             <div className="product-detail-info">
               <div className="product-price-row">
                 <p className="product-detail-price">
-                  {money(Number(data.price))}
+                  {productPriceLabel(data)}
                   {plan && <small> /mes</small>}
                 </p>
                 {!plan && (
@@ -218,7 +218,7 @@ export function ProductPage() {
                   >
                     <i aria-hidden="true" />{' '}
                     {isOnOrder(data)
-                      ? ON_ORDER_LABEL
+                      ? onOrderLabel(data)
                       : data.stock < 1
                         ? 'No disponible'
                         : 'Disponible'}
@@ -228,8 +228,10 @@ export function ProductPage() {
               <p className="product-price-note">
                 {plan
                   ? 'Precio mensual. El servicio lo brinda Ficon, empresa aliada.'
-                  : isOnOrder(data)
-                    ? 'Precio por unidad, IGV incluido.'
+                  : isPricePending(data)
+                    ? 'Consulta el precio y la disponibilidad con un asesor antes de comprar.'
+                    : isOnOrder(data)
+                      ? 'Precio por unidad, IGV incluido.'
                     : currentMeters
                       ? `Precio por presentación de ${metersLabel(currentMeters)}, IGV incluido. La entrega se elige al finalizar la compra.`
                       : 'Precio por unidad, IGV incluido. La entrega se elige al finalizar la compra.'}
@@ -249,12 +251,12 @@ export function ProductPage() {
                           product.stock < 1 ? ' is-out' : ''
                         }`}
                         aria-current={product.id === data.id ? 'true' : undefined}
-                        aria-label={`${metersLabel(meters)}, ${money(Number(product.price))}${
+                        aria-label={`${metersLabel(meters)}, ${productPriceLabel(product)}${
                           product.stock < 1 ? ', no disponible' : ''
                         }`}
                       >
                         <strong>{meters.toLocaleString('es-PE')} m</strong>
-                        <small>{money(Number(product.price))}</small>
+                        <small>{productPriceLabel(product)}</small>
                       </Link>
                     ))}
                   </div>
@@ -265,7 +267,7 @@ export function ProductPage() {
               )}
               {!plan && (isOnOrder(data) || remaining > 0) && (
                 <div className="product-buybar">
-                  <strong>{money(Number(data.price))}</strong>
+                  <strong>{productPriceLabel(data)}</strong>
                   {isOnOrder(data) ? (
                     <a
                       className="button button-primary"
@@ -273,7 +275,7 @@ export function ProductPage() {
                       target="_blank"
                       rel="noopener"
                     >
-                      Pedir por WhatsApp
+                      {isPricePending(data) ? 'Cotizar por WhatsApp' : 'Pedir por WhatsApp'}
                     </a>
                   ) : (
                     <button type="button" className="button button-primary" onClick={addToCart}>
@@ -290,8 +292,9 @@ export function ProductPage() {
                 ) : isOnOrder(data) ? (
                   <>
                     <p className="notice">
-                      Lo pedimos para ti: llega en 2 a 3 días. El precio es referencial y te lo
-                      confirmamos antes de pagar.
+                      {isPricePending(data)
+                        ? 'Consulta precio, disponibilidad y plazo con un asesor antes de pagar.'
+                        : 'Lo pedimos para ti: llega en 2 a 3 días. El precio es referencial y te lo confirmamos antes de pagar.'}
                     </p>
                     <a
                       className="flow-button"
@@ -299,7 +302,7 @@ export function ProductPage() {
                       target="_blank"
                       rel="noopener"
                     >
-                      Pedir por WhatsApp
+                      {isPricePending(data) ? 'Cotizar por WhatsApp' : 'Pedir por WhatsApp'}
                     </a>
                   </>
                 ) : remaining > 0 ? (

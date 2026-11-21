@@ -1,4 +1,4 @@
-import { isOnOrder, ON_ORDER_LABEL } from '../../lib/onOrder';
+import { isOnOrder, onOrderLabel, productPriceLabel } from '../../lib/onOrder';
 import { useQuote } from '../../lib/quote';
 import { useState } from 'react';
 import { EyeIcon } from '../icons';
@@ -6,7 +6,7 @@ import { ProductQuickView } from './ProductQuickView';
 import { publicBrand, productHighlights } from '../../lib/productPresentation';
 import { Link, useLocation } from 'react-router-dom';
 import cartIcon from '../../../images/catalog/cart.svg';
-import { money, useShop } from '../../state';
+import { useShop } from '../../state';
 import { useConfirmAdd } from '../cart/AddToCartDialog';
 import type { Product } from '../../types';
 import { ProductImage } from '../ProductImage';
@@ -81,7 +81,7 @@ export function CatalogCard({ product }: { product: Product }) {
           {isServicePlan(product)
             ? 'Según cobertura'
             : onOrder
-              ? ON_ORDER_LABEL
+              ? onOrderLabel(product)
               : out
                 ? 'No disponible'
                 : 'Disponible'}
@@ -102,9 +102,9 @@ export function CatalogCard({ product }: { product: Product }) {
       )}
       <div className="catalog-card-foot">
         <strong
-          className={`catalog-card-price${money(Number(product.price)).length > 11 ? ' is-long' : ''}`}
+          className={`catalog-card-price${productPriceLabel(product).length > 11 ? ' is-long' : ''}`}
         >
-          {money(Number(product.price))}
+          {productPriceLabel(product)}
           {planPriceSuffix(product) && <small>{planPriceSuffix(product)}</small>}
         </strong>
         {isServicePlan(product) && (
@@ -129,7 +129,7 @@ export function CatalogCard({ product }: { product: Product }) {
               </Link>
             ) : (
               <button type="button" className="catalog-card-add" onClick={() => quote.add(product)}>
-                Pedir
+                {Number(product.price) === 0 ? 'Cotizar' : 'Pedir'}
                 <span className="visually-hidden"> {product.name}: agregar a tu cotización</span>
               </button>
             )

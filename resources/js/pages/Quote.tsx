@@ -83,7 +83,8 @@ export function Quote() {
                     <div className="quote-line-info">
                       <Link to={`/producto/${line.id}`}>{line.name}</Link>
                       <span>
-                        Código {publicProductCode(line)} · Precio publicado {money(line.price)} c/u
+                        Código {publicProductCode(line)} ·{' '}
+                        {line.price > 0 ? `Precio publicado ${money(line.price)} c/u` : 'Precio por cotizar'}
                       </span>
                     </div>
                     <QuantityStepper

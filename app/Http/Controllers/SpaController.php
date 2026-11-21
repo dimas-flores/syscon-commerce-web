@@ -85,7 +85,7 @@ class SpaController extends Controller
         $price = number_format((float) $product['price'], 2, '.', '');
         $title = trim(($brand ? "$brand " : '').$product['name']).' | SYSCON';
         $description = trim($product['name'].($product['category'] ? ' en '.$product['category'] : '')
-            .". Precio S/ $price, retiro en tienda gratis en Juliaca. ".$specs);
+            .($price === '0.00' && ! empty($product['onOrder']) ? '. Precio y disponibilidad por cotizar.' : ". Precio S/ $price, retiro en tienda gratis en Juliaca.").' '.$specs);
         $image = $product['imageUrl'] ?? null;
         if ($image && ! preg_match('#^https?://#', $image)) {
             $image = $base.'/'.ltrim($image, '/');
@@ -99,7 +99,7 @@ class SpaController extends Controller
             'brand' => $brand ? ['@type' => 'Brand', 'name' => $brand] : null,
             'image' => $image,
             'description' => $description,
-            'offers' => [
+            'offers' => $price === '0.00' && ! empty($product['onOrder']) ? null : [
                 '@type' => 'Offer',
                 'url' => $base.$path,
                 'priceCurrency' => 'PEN',

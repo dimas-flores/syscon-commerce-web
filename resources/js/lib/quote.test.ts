@@ -39,6 +39,11 @@ describe('quote list', () => {
     expect(addToQuote([], product('a'), 0)).toEqual([]);
     expect(addToQuote([], product('a'), Number.NaN)).toEqual([]);
   });
+  it('asks for a price when a supplier product has no published price', () => {
+    const lines = addToQuote([], product('a', { price: 0, stock: 0, onOrder: true }));
+    expect(quoteMessage(lines)).toContain('precio por cotizar');
+    expect(quoteMessage(lines)).not.toContain('S/ 0.00');
+  });
   it('removes a line when its quantity reaches zero', () => {
     const lines = addToQuote(addToQuote([], product('a')), product('b'));
     expect(setQuoteQuantity(lines, 'a', 0).map((line) => line.id)).toEqual(['b']);

@@ -1,8 +1,7 @@
-import { isOnOrder, ON_ORDER_LABEL } from '../../lib/onOrder';
+import { isOnOrder, onOrderLabel, productPriceLabel } from '../../lib/onOrder';
 import { publicBrand, publicProductCode } from '../../lib/productPresentation';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { money } from '../../state';
 import type { Product } from '../../types';
 import { productSpecifications } from '../../lib/catalog';
 
@@ -30,13 +29,13 @@ export function ProductComparison({
   const right = specs(other);
   const keys = [...new Set([...left.keys(), ...right.keys()])];
   const rows = [
-    ['Precio por unidad', money(Number(product.price)), money(Number(other.price))],
+    ['Precio por unidad', productPriceLabel(product), productPriceLabel(other)],
     ['Marca', publicBrand(product) || 'No publicada', publicBrand(other) || 'No publicada'],
     ['Código', publicProductCode(product), publicProductCode(other)],
     [
       'Disponibilidad',
-      product.stock > 0 ? 'Disponible' : isOnOrder(product) ? ON_ORDER_LABEL : 'No disponible',
-      other.stock > 0 ? 'Disponible' : isOnOrder(other) ? ON_ORDER_LABEL : 'No disponible',
+      product.stock > 0 ? 'Disponible' : isOnOrder(product) ? onOrderLabel(product) : 'No disponible',
+      other.stock > 0 ? 'Disponible' : isOnOrder(other) ? onOrderLabel(other) : 'No disponible',
     ],
     ...keys.map((key) => [
       left.get(key)?.label ?? right.get(key)!.label,
