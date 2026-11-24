@@ -219,14 +219,6 @@ input:focus-visible {
   gap: 12px;
   padding: 44px 0;
 }
-.page-hero-eyebrow {
-  margin: 0;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 16px;
-  letter-spacing: 0.02em;
-  color: #b8e0ff;
-}
 .page-hero h1 {
   max-width: 720px;
   margin: 0;
@@ -277,7 +269,7 @@ input:focus-visible {
   margin: 0;
   font-size: 24px;
   line-height: 30px;
-  color: #111c2d;
+  color: var(--syscon-text-primary);
 }
 
 /* Sign in and sign up: form on a white section, aligned with the hero text */
@@ -318,7 +310,7 @@ textarea::placeholder {
   left: 12px;
   top: 14px;
   color: #fff;
-  font: 700 11px/1 sans-serif;
+  font: 700 12px/1 sans-serif;
 }
 .notice.success::before { content: '✓'; }
 .notice.error::before { content: '!'; border-radius: 3px; }

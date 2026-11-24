@@ -54,7 +54,6 @@ type HeroAction = { to: string; label: string; icon?: string };
 
 const heroSlides: {
   tone: string;
-  label: string;
   title: string;
   text: string;
   primary: HeroAction;
@@ -62,7 +61,6 @@ const heroSlides: {
 }[] = [
   {
     tone: '',
-    label: 'Tecnología para personas y empresas',
     title: 'Equipa tu trabajo y tu negocio',
     text: 'Cómputo, redes y seguridad. Encuentra lo que necesitas en SYSCON.',
     primary: { to: '/catalogo', label: 'Ver productos', icon: heroBagIcon },
@@ -70,7 +68,6 @@ const heroSlides: {
   },
   {
     tone: 'is-offers',
-    label: 'Selección por precio',
     title: 'Encuentra productos a tu precio',
     text: 'Explora los productos disponibles, ordenados de menor a mayor precio.',
     primary: { to: lowPriceCatalog, label: 'Explorar por precio', icon: heroFireIcon },
@@ -78,7 +75,6 @@ const heroSlides: {
   },
   {
     tone: 'is-business',
-    label: 'Empresas y profesionales',
     title: 'Tecnología para tu empresa',
     text: 'Consulta disponibilidad y cotizaciones para tu institución o negocio.',
     primary: { to: '/contacto', label: 'Solicitar cotización' },
@@ -86,7 +82,6 @@ const heroSlides: {
   },
   {
     tone: 'is-payment',
-    label: 'Compra en línea',
     title: 'Compra y sigue tu pedido',
     text: 'Elige entrega y pago. Consulta el avance desde tu cuenta.',
     primary: { to: '/catalogo', label: 'Comprar ahora', icon: heroBagIcon },
@@ -157,9 +152,6 @@ export function HomeHero({
               inert={i !== index}
             >
               <div className="home-hero-copy">
-                <span className="home-hero-label">
-                  <i aria-hidden="true" /> {slide.label}
-                </span>
                 <h2>{slide.title}</h2>
                 <p>{slide.text}</p>
                 <div className="home-hero-actions">
@@ -181,7 +173,6 @@ export function HomeHero({
                       <ProductImage product={product} loading="eager" />
                     </span>
                     <span className="home-feature-details">
-                      <small>DEL CATÁLOGO</small>
                       <strong>{product.name}</strong>
                       <b>{money(Number(product.price))}</b>
                       <span>Ver producto →</span>
@@ -239,7 +230,6 @@ export function CategoryShowcase({ categories }: { categories: CatalogGroup[] })
     <section className="home-block" aria-labelledby="home-categories">
       <div className="section-head">
         <div className="section-title">
-          <p className="section-eyebrow">Catálogo segmentado</p>
           <h2 id="home-categories">Explora nuestras categorías</h2>
         </div>
         <Link className="section-link" to="/categorias">
@@ -273,7 +263,6 @@ export function FeaturedProducts({
     <section className="home-block" aria-labelledby="home-featured">
       <div className="section-head">
         <div className="section-title">
-          <p className="section-eyebrow">Precios actuales del catálogo</p>
           <h2 id="home-featured">Explora productos y precios</h2>
         </div>
         <Link
@@ -301,7 +290,6 @@ export function PromoBanner() {
   return (
     <section className="promo-banner" aria-labelledby="home-promo">
       <div>
-        <span className="promo-banner-tag">Selección por precio</span>
         <h2 id="home-promo">Tecnología para tus proyectos</h2>
         <p>
           Equipa a tu empresa con soluciones de ciberseguridad y discos de alta capacidad para

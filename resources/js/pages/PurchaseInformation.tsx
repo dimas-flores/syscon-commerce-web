@@ -28,11 +28,7 @@ export function PurchaseInformation() {
         ].join(' · ');
   return (
     <>
-      <PageHero
-        eyebrow="ANTES DE COMPRAR"
-        title="Información de compra"
-        text="Abre el tema que necesitas consultar."
-      />
+      <PageHero title="Información de compra" text="Abre el tema que necesitas consultar." />
       <div className="container shopping-navigation">
         <ShoppingBackLink to={accountPath('/catalogo')}>Volver a productos</ShoppingBackLink>
       </div>

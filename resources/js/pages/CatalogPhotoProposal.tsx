@@ -34,7 +34,6 @@ export function CatalogPhotoProposal() {
   return (
     <>
       <PageHero
-        eyebrow="FOTOGRAFÍA DE PRODUCTO"
         title="Así se vería tu catálogo"
         text="Tres modelos reales para comparar la presentación de las fotos."
       />

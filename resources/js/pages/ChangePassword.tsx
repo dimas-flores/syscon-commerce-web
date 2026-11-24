@@ -44,7 +44,6 @@ export function ChangePassword() {
 
   return (
     <AuthLayout
-      eyebrow="Primer ingreso"
       title="Protege tu cuenta de administrador"
       text="Tu cuenta fue creada por el superadministrador con una contraseña temporal."
       features={[

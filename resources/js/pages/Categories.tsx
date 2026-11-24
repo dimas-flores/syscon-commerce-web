@@ -190,7 +190,6 @@ export function Categories() {
             <div className="container">
               <div className="categories-heading">
                 <div>
-                  <p className="categories-eyebrow">01 / UNIDADES DE NEGOCIO</p>
                   <h2>Categorías Principales</h2>
                 </div>
                 <p>
@@ -237,7 +236,6 @@ export function Categories() {
               <div className="container">
                 <div className="categories-heading">
                   <div>
-                    <p className="categories-eyebrow">02 / CAMPAÑAS ESPECIALIZADAS</p>
                     <h2>Categorías Destacadas</h2>
                   </div>
                 </div>
@@ -265,7 +263,6 @@ export function Categories() {
               <div className="container">
                 <div className="categories-heading">
                   <div>
-                    <p className="categories-eyebrow">03 / CATEGORÍAS Y MARCAS</p>
                     <h2>Explora por categorías y marcas</h2>
                   </div>
                   <Link className="categories-more" to="/catalogo">
@@ -302,7 +299,6 @@ export function Categories() {
                 <div className="container">
                   <div className="categories-heading">
                     <div>
-                      <p className="categories-eyebrow">SELECCIÓN DEL CATÁLOGO</p>
                       <h2>{category.name}</h2>
                     </div>
                     <Link className="categories-more" to={byCategory(category.name)}>
@@ -346,7 +342,6 @@ export function Categories() {
               <div className="container">
                 <div className="categories-heading">
                   <div>
-                    <p className="categories-eyebrow">04 / PARTNERS &amp; FABRICANTES</p>
                     <h2>Explora por Marcas Destacadas</h2>
                   </div>
                   <p>Marcas tecnológicas disponibles en nuestro catálogo.</p>

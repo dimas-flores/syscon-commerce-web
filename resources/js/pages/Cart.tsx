@@ -11,11 +11,7 @@ import { useAccountPath } from '../hooks/useAccountPath';
 import { ShoppingBackLink } from '../components/shared/ShoppingBackLink';
 
 const hero = (
-  <PageHero
-    eyebrow="TU COMPRA"
-    title="Carrito de compras"
-    text="Revisa tus productos antes de continuar al pago."
-  />
+  <PageHero title="Carrito de compras" text="Revisa tus productos antes de continuar al pago." />
 );
 
 export function AccountCart() {

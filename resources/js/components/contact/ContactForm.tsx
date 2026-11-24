@@ -54,7 +54,6 @@ export function ContactForm() {
 
   return (
     <section id="formulario" className="contact-form" aria-labelledby="contact-form-title">
-      <p className="contact-eyebrow">FORMULARIO DE CONTACTO</p>
       <h2 id="contact-form-title">Prepara tu consulta por correo</h2>
       {!storefront.contactsVerified && (
         <p className="flow-note">

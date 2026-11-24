@@ -9,7 +9,7 @@ import {
   type CatalogGroup,
 } from '../../lib/catalog';
 import { money } from '../../state';
-import { ArrowRightIcon, CloseIcon, HeadsetIcon, SearchIcon } from '../icons';
+import { ArrowRightIcon, CloseIcon, SearchIcon } from '../icons';
 import '../../../css/products.css';
 import { useAccountPath } from '../../hooks/useAccountPath';
 
@@ -262,9 +262,6 @@ export function CatalogSidebar({
         </Block>
       </div>
       <div className="side-desk">
-        <p>
-          <HeadsetIcon size={14} /> MESA CORPORATIVA
-        </p>
         <h2>¿Compras por volumen?</h2>
         <span>Consulta disponibilidad y condiciones para las compras de tu empresa.</span>
         <Link to={accountPath('/contacto')}>
