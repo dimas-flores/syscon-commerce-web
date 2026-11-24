@@ -98,7 +98,7 @@ input:focus-visible {
   min-width: 0;
   padding-left: 12px;
   border-radius: 8px;
-  background: #f0f3ff;
+  background: #f0f4f8;
 }
 .store-search > img {
   width: 14px;
@@ -148,7 +148,7 @@ input:focus-visible {
   border-radius: 4px;
 }
 .store-cart:hover {
-  background: #f0f3ff;
+  background: #f0f4f8;
 }
 .store-cart-icon {
   position: relative;
@@ -219,7 +219,7 @@ input:focus-visible {
   color: #00265d;
 }
 .store-navbar {
-  background: #f0f3ff;
+  background: #f0f4f8;
 }
 .store-navbar-row {
   display: flex;
@@ -244,10 +244,10 @@ input:focus-visible {
 }
 .store-nav a:hover {
   color: #00265d;
-  background: #e7eeff;
+  background: #e6edf5;
 }
 .store-nav a.active {
-  background: #dee8ff;
+  background: #dbe5f0;
   color: #00265d;
 }
 .store-menu {
@@ -511,11 +511,11 @@ input:focus-visible {
   letter-spacing: 0.02em;
 }
 .card-product-view {
-  background: #e7eeff;
+  background: #e6edf5;
   color: #00265d;
 }
 .card-product-view:hover {
-  background: #dee8ff;
+  background: #dbe5f0;
 }
 .card-product-add {
   background: #0d3b82;
@@ -546,7 +546,7 @@ input:focus-visible {
   align-self: flex-start;
   padding: 2px 6px;
   border-radius: 2px;
-  background: #e7eeff;
+  background: #e6edf5;
   font-size: 12px;
 }
 .card-product.is-compact .card-product-title {

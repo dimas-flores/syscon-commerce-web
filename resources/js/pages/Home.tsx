@@ -76,7 +76,8 @@ export function Home() {
         cameras: inCategories(data, /camara/),
         rails: homeRails
           .map((rail) => ({ ...rail, products: inCategories(data, rail.pattern) }))
-          .filter((rail) => rail.products.length > 0),
+          // A single product leaves most of the row empty; the catalog still lists it.
+          .filter((rail) => rail.products.length >= 2),
       },
     [data],
   );

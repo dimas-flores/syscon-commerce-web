@@ -1,10 +1,10 @@
 /* Figma "Client / Categorías": hero with search, category tiles, campaigns, map and brands. */
 .categories-page {
-  background: #f9f9ff;
+  background: #f7f9fb;
 }
 .categories-crumb {
   background: #fff;
-  border-bottom: 1px solid #e7eeff;
+  border-bottom: 1px solid #e6edf5;
 }
 .categories-crumb .container {
   display: flex;
@@ -41,7 +41,7 @@
   gap: 8px;
   padding: 4px 10px;
   border-radius: 4px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   font-family: inherit;
   font-variant-numeric: tabular-nums;
   font-size: 12px;
@@ -56,7 +56,7 @@
 
 /* Hero */
 .categories-hero {
-  background: linear-gradient(180deg, #eef3ff 0%, #f9f9ff 100%);
+  background: linear-gradient(180deg, #eef3ff 0%, #f7f9fb 100%);
   text-align: center;
 }
 .categories-hero .container {
@@ -69,7 +69,7 @@
 .categories-hero-pill {
   padding: 4px 14px;
   border-radius: 999px;
-  background: #e7eeff;
+  background: #e6edf5;
   color: #00265d;
   font-size: 12px;
   font-weight: 600;
@@ -151,7 +151,7 @@
   gap: 4px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #e7eeff;
+  background: #e6edf5;
   color: #00265d;
   font-size: 12px;
   font-weight: 600;
@@ -161,7 +161,7 @@
   height: 12px;
 }
 .categories-quick a:hover {
-  background: #dee8ff;
+  background: #dbe5f0;
 }
 
 /* Bands and headings */
@@ -169,7 +169,7 @@
   padding: 48px 0;
 }
 .categories-band.is-soft {
-  background: #f0f3ff;
+  background: #f0f4f8;
 }
 .categories-heading {
   display: flex;
@@ -235,7 +235,7 @@
   display: grid;
   place-items: center;
   border-radius: 4px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   overflow: hidden;
 }
 .category-tile-media img {
@@ -362,7 +362,7 @@
   margin-bottom: 12px;
   padding: 12px;
   border-radius: 4px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   font-size: 16px;
   font-weight: 700;
   line-height: 22px;
@@ -389,7 +389,7 @@
   color: #434751;
 }
 .category-map ul a:hover {
-  background: #f0f3ff;
+  background: #f0f4f8;
   color: #00265d;
 }
 
@@ -443,7 +443,7 @@
   display: grid;
   place-items: center;
   border-radius: 4px;
-  background: #f9f9ff;
+  background: #f7f9fb;
   overflow: hidden;
 }
 .showcase-card-media img {
@@ -494,7 +494,7 @@
   font-weight: 600;
 }
 .showcase-card-actions a {
-  background: #e7eeff;
+  background: #e6edf5;
   color: #00265d;
 }
 .showcase-card-actions button {
@@ -592,7 +592,7 @@
   width: 44px;
   height: 44px;
   border-radius: 6px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   color: #00265d;
 }
 .brand-tiles span {
@@ -617,7 +617,7 @@
   gap: 16px;
   padding: 22px;
   border-radius: 8px;
-  background: #f0f3ff;
+  background: #f0f4f8;
   font-size: 12px;
   line-height: 17px;
   color: #434751;
@@ -650,7 +650,7 @@
   margin-bottom: 48px;
   padding: 14px;
   border-radius: 8px;
-  background: #e7eeff;
+  background: #e6edf5;
   font-size: 13px;
   color: var(--syscon-text-primary);
 }

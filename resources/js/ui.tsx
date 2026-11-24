@@ -6,6 +6,7 @@ import type { Product } from './types';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { PageMain } from './components/layout/PageMain';
+import { BoxIcon } from './components/icons';
 
 export function useData<T>(
   load: () => Promise<T>,
@@ -77,7 +78,9 @@ export function Empty({
 }) {
   return (
     <div className="empty">
-      <div className="empty-mark">◇</div>
+      <div className="empty-mark" aria-hidden="true">
+        <BoxIcon size={28} />
+      </div>
       <h2>{title}</h2>
       <p>{text}</p>
       {action}

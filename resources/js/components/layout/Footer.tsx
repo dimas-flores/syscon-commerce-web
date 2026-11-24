@@ -48,7 +48,7 @@ export function Footer() {
             y Puno.
           </p>
           <Link className="store-footer-about-link" to="/nosotros">
-            Conoce SYSCON →
+            Conoce SYSCON
           </Link>
         </div>
         <nav aria-label="Tienda">
