@@ -1,0 +1,138 @@
+/* Quote list: one row per product (name and code, quantity, remove), then the send panel. */
+.quote-lines {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--syscon-border-default);
+  border-radius: var(--syscon-radius-md);
+  background: #fff;
+}
+.quote-lines > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--syscon-space-4);
+  padding: var(--syscon-space-4);
+}
+.quote-lines > li + li {
+  border-top: 1px solid var(--syscon-border-default);
+}
+.quote-line-info {
+  display: grid;
+  gap: var(--syscon-space-1);
+  min-width: 0;
+}
+.quote-line-info a {
+  color: var(--syscon-brand-primary);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.quote-line-info a:hover {
+  text-decoration: underline;
+}
+.quote-line-info span {
+  color: var(--syscon-text-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.quote-send {
+  display: grid;
+  gap: var(--syscon-space-3);
+}
+.quote-count {
+  margin: 0;
+  color: var(--syscon-brand-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.quote-note {
+  display: grid;
+  gap: var(--syscon-space-2);
+}
+.quote-note span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--syscon-text-primary);
+}
+.quote-note textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--syscon-border-default);
+  border-radius: var(--syscon-radius-sm);
+  background: #fff;
+  color: var(--syscon-text-primary);
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+.quote-note textarea:focus-visible {
+  outline: 0;
+  border-color: #00658d;
+  box-shadow: 0 0 0 3px #00658d26;
+}
+.quote-note textarea::placeholder {
+  color: var(--syscon-text-secondary);
+  opacity: 1;
+}
+.quote-send .flow-button,
+.quote-send .quote-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--syscon-space-2);
+  min-height: 44px;
+}
+.quote-send .flow-note {
+  margin: 0;
+}
+
+/* Product page entry point: a quiet secondary action under the purchase controls. */
+.product-quote {
+  display: grid;
+  gap: var(--syscon-space-2);
+  margin-top: var(--syscon-space-3);
+}
+.product-quote button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--syscon-space-2);
+  min-height: 44px;
+  padding: 0 var(--syscon-space-4);
+  border: 1px solid var(--syscon-brand-primary);
+  border-radius: var(--syscon-radius-sm);
+  background: #fff;
+  color: var(--syscon-brand-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.product-quote button:hover {
+  background: #f0f5fb;
+}
+.product-quote button:focus-visible {
+  outline: 3px solid #00a6d2;
+  outline-offset: 2px;
+}
+.product-quote p {
+  margin: 0;
+  color: var(--syscon-text-secondary);
+  font-size: 13px;
+}
+.product-quote p a {
+  color: var(--syscon-brand-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .quote-lines > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .quote-line-info {
+    grid-column: 1 / -1;
+  }
+}

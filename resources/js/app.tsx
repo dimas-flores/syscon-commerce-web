@@ -54,6 +54,7 @@ const CatalogPhotoProposal = lazy(() =>
 const ChangePassword = lazy(() =>
   import('./pages/ChangePassword').then((module) => ({ default: module.ChangePassword })),
 );
+const Quote = lazy(() => import('./pages/Quote').then((module) => ({ default: module.Quote })));
 const NotFound = lazy(() =>
   import('./pages/NotFound').then((module) => ({ default: module.NotFound })),
 );
@@ -89,6 +90,7 @@ function StoreRoutes() {
           <Route path="/contacto" element={<Contact />} />
           <Route path="/informacion-de-compra" element={<PurchaseInformation />} />
           <Route path="/propuesta-fotos" element={<CatalogPhotoProposal />} />
+          <Route path="/cotizacion" element={<Quote />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

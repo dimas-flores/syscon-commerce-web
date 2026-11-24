@@ -202,3 +202,10 @@ main p {
     text-align: right;
   }
 }
+
+/* Cart: the volume-quote link sits centered under the main action with a full touch target. */
+.order-summary > .cart-quote {
+  align-self: center;
+  min-height: 44px;
+  padding-inline: var(--syscon-space-2);
+}
