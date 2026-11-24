@@ -1927,8 +1927,8 @@ html {
   padding: 4px 10px;
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
-  background: #007a3d;
+  color: var(--syscon-brand-primary);
+  background: #00a6d2;
   border-radius: 999px;
 }
 .ficon-banner-copy p {
@@ -2090,12 +2090,12 @@ html {
 .complaint-proof dl .is-wide { grid-column: 1 / -1; }
 .complaint-proof dt { font-size: 13px; color: var(--syscon-text-secondary); }
 .complaint-proof dd { margin: 2px 0 0; }
-.complaint-proof-ok { padding: 12px 16px; background: #e8f6ee; border-radius: 8px; color: #1f7340; }
+.complaint-proof-ok { padding: 12px 16px; background: #e6f7fc; border-radius: 8px; color: #00658d; }
 .complaints-admin { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .complaints-admin-head { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; width: 100%; padding: 0; font: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
 .complaints-admin-head .is-late { color: #b42318; font-weight: 700; }
 .complaints-admin-status { margin-left: auto; padding: 2px 10px; font-size: 12px; font-weight: 700; border-radius: 999px; background: #fff4e5; color: #9a6700; }
-.complaints-admin-status.is-answered { background: #e8f6ee; color: #1f7340; }
+.complaints-admin-status.is-answered { background: #e6f7fc; color: #00658d; }
 .complaints-admin-body dl { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 16px; margin: 16px 0; }
 .complaints-admin-body dt { color: var(--syscon-text-secondary); }
 .complaints-admin-body dd { margin: 0; white-space: pre-wrap; }
@@ -2340,7 +2340,7 @@ html {
 .promo-card-perk {
   font-size: 14px;
   font-weight: 600;
-  color: #15803d;
+  color: #00658d;
 }
 .promo-card.is-out .promo-card-media img {
   opacity: 0.55;
