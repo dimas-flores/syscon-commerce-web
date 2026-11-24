@@ -4,11 +4,20 @@ import { ShieldIcon } from '../icons';
 import { Link } from 'react-router-dom';
 import { accountHome, can, canUseBackoffice } from '../../lib/auth';
 import { useShop } from '../../state';
-import chipIcon from '../../../images/footer/chip.svg';
 import mailIcon from '../../../images/footer/mail.svg';
 import phoneIcon from '../../../images/footer/phone.svg';
 import whatsappIcon from '../../../images/footer/whatsapp.svg';
-import { company } from './Header';
+import { Brand, company } from './Header';
+
+/** Legal and help links of the footer's bottom bar. */
+const legalLinks = [
+  { to: '/trabaja-con-nosotros', label: 'Trabaja con nosotros' },
+  { to: '/terminos-y-condiciones', label: 'Términos y condiciones' },
+  { to: '/privacidad', label: 'Cómo cuidamos tu privacidad' },
+  { to: '/libro-de-reclamaciones', label: 'Libro de Reclamaciones' },
+  { to: '/accesibilidad', label: 'Accesibilidad' },
+  { to: '/contacto', label: 'Ayuda' },
+];
 
 export function Footer() {
   const { user } = useShop();
@@ -31,15 +40,12 @@ export function Footer() {
     <footer className="store-footer">
       <div className="container store-footer-grid">
         <div className="store-footer-about">
-          <Link to="/" className="store-footer-brand" aria-label="SYSCON Tecnología, ir al inicio">
-            <img src={chipIcon} alt="" />
-            <span>
-              SYSCON<small>TECNOLOGÍA</small>
-            </span>
-          </Link>
+          <div className="store-footer-logo">
+            <Brand clear />
+          </div>
           <p>
-            Redes, cómputo, seguridad y licencias. Asesoría, instalación y mantenimiento en Juliaca y
-            Puno.
+            Redes, cómputo, seguridad y licencias. Asesoría, instalación y mantenimiento en Juliaca
+            y Puno.
           </p>
           <Link className="store-footer-about-link" to="/nosotros">
             Conoce SYSCON →
@@ -91,10 +97,18 @@ export function Footer() {
         </div>
       </div>
       <div className="store-footer-bottom">
-        <div className="container">
-          © {new Date().getFullYear()} Grupo SYSCON Tecnología Informática. Todos los derechos
-          reservados.
-          <Link to="/informacion-de-compra">Información de compra</Link>
+        <div className="container store-footer-bottom-row">
+          <nav className="store-footer-legal" aria-label="Información legal">
+            {legalLinks.map((link) => (
+              <Link key={link.to} to={link.to}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <p>
+            © {new Date().getFullYear()} Grupo SYSCON Tecnología Informática · {company.city}. Todos
+            los derechos reservados.
+          </p>
         </div>
       </div>
     </footer>

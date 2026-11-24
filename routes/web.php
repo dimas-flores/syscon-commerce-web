@@ -3,26 +3,34 @@
 use App\Http\Controllers\Gateway\AuthGatewayController;
 use App\Http\Controllers\Gateway\CashGatewayController;
 use App\Http\Controllers\Gateway\CatalogGatewayController;
+use App\Http\Controllers\Gateway\ComplaintGatewayController;
 use App\Http\Controllers\Gateway\InventoryGatewayController;
 use App\Http\Controllers\Gateway\InvoiceGatewayController;
 use App\Http\Controllers\Gateway\OrderGatewayController;
 use App\Http\Controllers\Gateway\PaymentGatewayController;
 use App\Http\Controllers\Gateway\ReportGatewayController;
 use App\Http\Controllers\Gateway\SaleGatewayController;
+use App\Http\Controllers\Gateway\PricingGatewayController;
 use App\Http\Controllers\Gateway\SupplierGatewayController;
 use App\Http\Controllers\Gateway\UserGatewayController;
+use App\Http\Middleware\SessionIdleTimeout;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('web-api')->group(function () {
+Route::prefix('web-api')->middleware(SessionIdleTimeout::class)->group(function () {
     Route::get('/catalog/{kind}', [CatalogGatewayController::class, 'catalog'])->whereIn('kind', ['products', 'categories', 'brands']);
     Route::get('/product/{id}', [CatalogGatewayController::class, 'product'])->whereUuid('id');
     Route::post('/register', [AuthGatewayController::class, 'register']);
+    Route::post('/session/ping', [AuthGatewayController::class, 'ping'])->middleware('throttle:30,1');
+    Route::post('/captcha', [AuthGatewayController::class, 'captcha'])->middleware('throttle:20,1');
     Route::post('/login', [AuthGatewayController::class, 'login']);
     Route::post('/login/google', [AuthGatewayController::class, 'google']);
     Route::post('/logout', [AuthGatewayController::class, 'logout']);
     Route::get('/me', [AuthGatewayController::class, 'me']);
     Route::get('/profile', [AuthGatewayController::class, 'profile']);
     Route::post('/password', [AuthGatewayController::class, 'password'])->middleware('throttle:10,1');
+    Route::post('/complaints', [ComplaintGatewayController::class, 'store'])->middleware('throttle:5,1');
+    Route::get('/admin/complaints', [ComplaintGatewayController::class, 'index']);
+    Route::post('/admin/complaints/{id}/respond', [ComplaintGatewayController::class, 'respond'])->whereUuid('id');
     Route::get('/delivery-options', [OrderGatewayController::class, 'deliveryOptions']);
     Route::get('/lookup/ruc/{ruc}', [OrderGatewayController::class, 'ruc'])->where('ruc', '[0-9]{11}');
     Route::match(['get', 'post'], '/orders', [OrderGatewayController::class, 'orders']);
@@ -59,6 +67,13 @@ Route::prefix('web-api')->group(function () {
     Route::get('/admin/customers', [SaleGatewayController::class, 'customers']);
     Route::get('/admin/reports/summary', [ReportGatewayController::class, 'summary']);
     Route::get('/admin/reports/sales', [ReportGatewayController::class, 'sales']);
+    // Reference prices: only these platform paths are reachable through the gateway.
+    Route::get('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->whereIn('path', ['suggestions', 'sources', 'references', 'margins']);
+    Route::post('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])
+        ->where('path', 'sources|references|products/[0-9a-f-]{36}/(approve|dismiss)|references/[0-9a-f-]{36}/(price|refresh)');
+    Route::patch('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->where('path', 'sources/[0-9a-f-]{36}');
+    Route::put('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->where('path', 'margins/[0-9a-f-]{36}');
+    Route::delete('/admin/pricing/{path}', [PricingGatewayController::class, 'forward'])->where('path', 'references/[0-9a-f-]{36}');
     Route::match(['get', 'post'], '/admin/suppliers', [SupplierGatewayController::class, 'suppliers']);
     Route::post('/admin/suppliers/{id}/run', [SupplierGatewayController::class, 'run'])->whereUuid('id');
     Route::get('/admin/supplier-jobs', [SupplierGatewayController::class, 'jobs']);
@@ -67,6 +82,8 @@ Route::prefix('web-api')->group(function () {
     Route::match(['get', 'post'], '/admin/internal-uses', [InventoryGatewayController::class, 'internalUses']);
     Route::match(['get', 'post'], '/admin/users', [UserGatewayController::class, 'users']);
     Route::post('/admin/users/{id}/{action}', [UserGatewayController::class, 'action'])->whereUuid('id')->whereIn('action', ['validate', 'suspend', 'reactivate', 'reset-password']);
+    Route::post('/admin/users/{id}/role', [UserGatewayController::class, 'role'])->whereUuid('id');
+    Route::put('/admin/users/{id}/permissions', [UserGatewayController::class, 'permissions'])->whereUuid('id');
     Route::get('/admin/audit', [UserGatewayController::class, 'audit']);
 });
 

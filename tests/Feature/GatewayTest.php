@@ -12,7 +12,7 @@ class GatewayTest extends TestCase
     {
         parent::setUp();
         $this->withoutVite();
-        config(['services.java.url' => 'http://java.test', 'services.java.jwt_secret' => str_repeat('a', 40)]);
+        config(['services.java.url' => 'http://java.test', 'services.java.jwt_secret' => str_repeat('a', 40), 'services.recaptcha.secret' => null]);
         Cache::flush();
     }
 
@@ -59,6 +59,44 @@ class GatewayTest extends TestCase
         $this->getJson('/web-api/me')->assertOk()->assertJsonPath('data.email', 'cliente@example.com')->assertJsonPath('data.roles.0', 'ROLE_CUSTOMER');
     }
 
+    public function test_login_requires_a_recaptcha_check_when_configured(): void
+    {
+        config(['services.recaptcha.secret' => 'recaptcha-secret']);
+        Http::fake([
+            'www.google.com/recaptcha/api/siteverify' => Http::sequence()->push(['success' => false])->push(['success' => true]),
+            'java.test/api/auth/login' => Http::response(['success' => false, 'message' => 'Credenciales inválidas', 'data' => null], 401),
+        ]);
+        $credentials = ['login' => 'ana@mail.com', 'password' => 'very-long-password'];
+        $this->postJson('/web-api/login', $credentials)->assertStatus(428);
+        $this->postJson('/web-api/captcha', ['token' => 'rejected'])->assertUnprocessable();
+        $this->postJson('/web-api/login', $credentials)->assertStatus(428);
+        $this->postJson('/web-api/captcha', ['token' => 'accepted'])->assertOk();
+        Http::assertSent(fn ($request) => str_contains($request->url(), 'siteverify') && $request['secret'] === 'recaptcha-secret' && $request['response'] === 'accepted');
+        // One check allows five password tries, then the box must be checked again.
+        for ($i = 0; $i < 5; $i++) $this->postJson('/web-api/login', $credentials)->assertUnauthorized();
+        $this->postJson('/web-api/login', $credentials)->assertStatus(428);
+        Http::assertSentCount(7);
+    }
+
+    public function test_captcha_is_a_no_op_without_keys(): void
+    {
+        Http::fake();
+        $this->postJson('/web-api/captcha', ['token' => 'anything'])->assertOk();
+        Http::assertNothingSent();
+    }
+
+    public function test_login_with_the_mobile_number_forwards_it_and_reads_the_email_from_the_token(): void
+    {
+        Http::fake([
+            'java.test/api/auth/login' => Http::response(['success' => true, 'data' => ['accessToken' => $this->token(['ROLE_CUSTOMER'], ['email' => 'cliente@example.com']), 'refreshToken' => 'refresh-secret']], 200),
+            'java.test/api/auth/me' => Http::response(['success' => true, 'data' => '00000000-0000-0000-0000-000000000001'], 200),
+        ]);
+        $this->postJson('/web-api/login', ['password' => 'very-long-password'])->assertUnprocessable();
+        $this->postJson('/web-api/login', ['login' => '987654321', 'password' => 'very-long-password'])->assertOk();
+        Http::assertSent(fn ($request) => $request->url() === 'http://java.test/api/auth/login' && $request['login'] === '987654321');
+        $this->getJson('/web-api/me')->assertOk()->assertJsonPath('data.email', 'cliente@example.com');
+    }
+
     public function test_google_sign_in_opens_a_session_with_the_token_identity(): void
     {
         $token = $this->token(['ROLE_CUSTOMER'], ['email' => 'ana@gmail.com', 'given_name' => 'Ana', 'family_name' => 'Pérez']);
@@ -75,12 +113,91 @@ class GatewayTest extends TestCase
     public function test_register_requires_the_full_profile(): void
     {
         Http::fake(['java.test/api/auth/register' => Http::response(['success' => true, 'data' => 'id'], 201)]);
-        $profile = ['email' => 'ana@mail.com', 'password' => 'very-long-password', 'password_confirmation' => 'very-long-password', 'firstName' => 'Ana', 'lastName' => 'Pérez', 'documentType' => 'DNI', 'documentNumber' => '12345678', 'phone' => '987654321'];
+        $profile = ['email' => 'ana@mail.com', 'password' => 'very-long-password', 'firstName' => 'Ana', 'lastName' => 'Pérez', 'phone' => '987654321', 'contactConsent' => true, 'termsAccepted' => true];
         $this->postJson('/web-api/register', ['email' => 'ana@mail.com', 'password' => 'very-long-password'])->assertUnprocessable();
         $this->postJson('/web-api/register', ['phone' => '12345'] + $profile)->assertUnprocessable();
-        $this->postJson('/web-api/register', ['password_confirmation' => 'otra-cosa-distinta'] + $profile)->assertUnprocessable();
+        $this->postJson('/web-api/register', ['termsAccepted' => false] + $profile)->assertUnprocessable();
         $this->postJson('/web-api/register', $profile)->assertStatus(201);
-        Http::assertSent(fn ($request) => $request->url() === 'http://java.test/api/auth/register' && $request['documentNumber'] === '12345678' && ! isset($request['password_confirmation']));
+        Http::assertSent(fn ($request) => $request->url() === 'http://java.test/api/auth/register' && $request['contactConsent'] === true && $request['termsAccepted'] === true);
+    }
+
+    public function test_pricing_gateway_needs_catalog_write_and_only_known_paths(): void
+    {
+        $id = '11111111-2222-3333-4444-555555555555';
+        Http::fake([
+            'java.test/api/auth/me' => Http::response(['success' => true, 'data' => 'id'], 200),
+            'java.test/api/admin/pricing/*' => Http::response(['success' => true, 'data' => []], 200),
+        ]);
+        // A customer token is turned away before reaching the platform.
+        $this->withSession(['syscon.access' => $this->token(['ROLE_CUSTOMER']), 'syscon.refresh' => 'r'])
+            ->getJson('/web-api/admin/pricing/suggestions')->assertForbidden();
+        Http::assertNotSent(fn ($request) => str_contains($request->url(), '/api/admin/pricing/'));
+
+        $staff = ['syscon.access' => $this->token(['ROLE_ADMIN', 'catalog:write']), 'syscon.refresh' => 'r'];
+        $this->withSession($staff)->getJson('/web-api/admin/pricing/suggestions')->assertOk();
+        $this->withSession($staff)->putJson("/web-api/admin/pricing/margins/$id", ['margin' => 25])->assertOk();
+        Http::assertSent(fn ($request) => $request->method() === 'PUT' && $request->url() === "http://java.test/api/admin/pricing/margins/$id" && $request['margin'] === 25);
+        // Paths outside the list do not exist on the gateway.
+        $this->withSession($staff)->getJson('/web-api/admin/pricing/../users')->assertNotFound();
+        $this->withSession($staff)->postJson('/web-api/admin/pricing/margins')->assertStatus(405);
+
+        // Approving a price drops the cached catalog so the store shows it at once.
+        Cache::put('catalog.products', ['status' => 200, 'body' => []], 60);
+        $this->withSession($staff)->postJson("/web-api/admin/pricing/products/$id/approve", ['price' => '99.90'])->assertOk();
+        $this->assertNull(Cache::get('catalog.products'));
+    }
+
+    public function test_idle_session_is_closed_and_revoked_but_public_pages_keep_working(): void
+    {
+        config(['session.idle_minutes' => 15]);
+        Http::fake([
+            'java.test/api/auth/me' => Http::response(['success' => true, 'data' => 'id'], 200),
+            'java.test/api/auth/logout' => Http::response(['success' => true, 'data' => null], 200),
+            'java.test/api/catalog/products' => Http::response(['success' => true, 'data' => [['id' => '1']]], 200),
+        ]);
+        $signedIn = ['syscon.access' => $this->token(['ROLE_CUSTOMER'], ['email' => 'ana@mail.com']), 'syscon.refresh' => 'refresh-secret'];
+
+        // Active 5 minutes ago: still signed in, and the activity time moves forward.
+        $this->withSession($signedIn + ['syscon.seen' => now()->subMinutes(5)->timestamp])
+            ->getJson('/web-api/me')->assertOk()->assertHeaderMissing('X-Session-Expired');
+        $this->assertGreaterThanOrEqual(now()->subSeconds(5)->timestamp, session('syscon.seen'));
+        Http::assertNotSent(fn ($request) => str_ends_with($request->url(), '/api/auth/logout'));
+
+        // 16 minutes idle: the refresh token is revoked and the page is told why.
+        $this->withSession($signedIn + ['syscon.seen' => now()->subMinutes(16)->timestamp])
+            ->getJson('/web-api/me')->assertUnauthorized()->assertHeader('X-Session-Expired', '1');
+        Http::assertSent(fn ($request) => str_ends_with($request->url(), '/api/auth/logout') && $request['refreshToken'] === 'refresh-secret');
+        $this->assertNull(session('syscon.refresh'));
+
+        // A public page opened after the idle time still loads, as a guest.
+        $this->withSession($signedIn + ['syscon.seen' => now()->subMinutes(30)->timestamp])
+            ->getJson('/web-api/catalog/products')->assertOk()->assertHeader('X-Session-Expired', '1');
+
+        // The page's ping keeps an active visitor signed in; guests get 401.
+        $this->withSession($signedIn + ['syscon.seen' => now()->subMinutes(14)->timestamp])
+            ->postJson('/web-api/session/ping')->assertOk();
+        $this->flushSession();
+        $this->postJson('/web-api/session/ping')->assertUnauthorized();
+    }
+
+    public function test_superadmin_changes_roles_and_admin_permissions_through_the_gateway(): void
+    {
+        $id = '00000000-0000-0000-0000-0000000000cc';
+        Http::fake([
+            'java.test/api/auth/me' => Http::response(['success' => true, 'data' => 'id'], 200),
+            "java.test/api/admin/users/$id/*" => Http::response(['success' => true, 'data' => ['id' => $id]], 200),
+        ]);
+        $super = ['syscon.access' => $this->token(['ROLE_SUPERADMIN', 'users:manage']), 'syscon.refresh' => 'r'];
+        $admin = ['syscon.access' => $this->token(['ROLE_ADMIN', 'orders:manage']), 'syscon.refresh' => 'r'];
+
+        $this->withSession($admin)->postJson("/web-api/admin/users/$id/role", ['role' => 'ADMIN'])->assertForbidden();
+        $this->withSession($super)->postJson("/web-api/admin/users/$id/role", ['role' => 'SUPERADMIN'])->assertUnprocessable();
+        $this->withSession($super)->postJson("/web-api/admin/users/$id/role", ['role' => 'ADMIN'])->assertOk();
+        $this->withSession($super)->putJson("/web-api/admin/users/$id/permissions", ['permissions' => ['reports:view', 'sales:create']])->assertOk();
+        $this->withSession($super)->putJson("/web-api/admin/users/$id/permissions", ['default' => true])->assertOk();
+        Http::assertSent(fn ($request) => $request->method() === 'POST' && $request->url() === "http://java.test/api/admin/users/$id/role" && $request['role'] === 'ADMIN');
+        Http::assertSent(fn ($request) => $request->method() === 'PUT' && $request->url() === "http://java.test/api/admin/users/$id/permissions" && ($request->data()['permissions'] ?? null) === ['reports:view', 'sales:create']);
+        Http::assertSent(fn ($request) => $request->method() === 'PUT' && ($request->data()['default'] ?? false) === true);
     }
 
     public function test_me_separates_roles_from_permissions(): void
@@ -385,7 +502,8 @@ class GatewayTest extends TestCase
         $this->withSession($session)->postJson('/web-api/password', ['currentPassword' => 'Temporal-123456', 'newPassword' => 'Nueva-clave-2026', 'newPassword_confirmation' => 'Nueva-clave-2026'])
             ->assertOk()->assertDontSee('new-refresh');
         Http::assertSent(fn ($request) => $request->url() === 'http://java.test/api/auth/password' && ! isset($request['newPassword_confirmation']));
-        $this->assertSame(['access' => $fresh, 'refresh' => 'new-refresh'], session('syscon'));
+        // The session also keeps the last activity time (SessionIdleTimeout).
+        $this->assertSame(['access' => $fresh, 'refresh' => 'new-refresh'], array_intersect_key(session('syscon'), ['access' => 1, 'refresh' => 1]));
     }
 
     public function test_user_management_and_audit_are_superadmin_permissions(): void

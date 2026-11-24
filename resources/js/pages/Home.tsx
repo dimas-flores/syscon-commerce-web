@@ -1,24 +1,68 @@
-import { categoryIcon } from '../lib/categoryIcon';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  B2BBanner,
-  FeaturedProducts,
+  BusinessSecurity,
+  CameraCarousel,
+  CategoryCarousel,
   HomeHero,
-  PromoBanner,
-  TrustStrip,
+  ProductRail,
+  StoreBenefits,
 } from '../components/home/HomeSections';
 import { ArrowRightIcon } from '../components/icons';
-import { groupProducts, lowestAvailablePrice, pickFeatured } from '../lib/catalog';
+import { FiconBanner } from '../components/home/FiconBanner';
+import { groupProducts, normalize, pickFeatured } from '../lib/catalog';
 import { api } from '../services/api';
+import type { Product } from '../types';
 import { useData, ErrorBox, Loading, Empty } from '../ui';
+
+/** In stock first, then from the lowest price. */
+const inCategories = (products: Product[], pattern: RegExp) =>
+  products
+    .filter((product) => pattern.test(normalize(product.category ?? '')))
+    .sort((a, b) => Number(b.stock > 0) - Number(a.stock > 0) || Number(a.price) - Number(b.price));
+
+/** Product carousels shown before the Ficon banner; categories match by name. */
+const homeRails = [
+  {
+    id: 'home-network',
+    eyebrow: 'Redes',
+    title: 'Switches, routers y Wi-Fi para tu red',
+    pattern: /switch|router|access|conect/,
+    linkLabel: 'Ver productos de redes',
+    noun: 'productos de redes',
+  },
+  {
+    id: 'home-cabling',
+    eyebrow: 'Cableado',
+    title: 'Cables y accesorios para tu instalación',
+    pattern: /cable|accesorio|rack/,
+    linkLabel: 'Ver cables y accesorios',
+    noun: 'cables y accesorios',
+  },
+  {
+    id: 'home-software',
+    eyebrow: 'Software',
+    title: 'Licencias originales y antivirus',
+    pattern: /licenc|software|antivirus/,
+    linkLabel: 'Ver licencias y antivirus',
+    noun: 'licencias',
+  },
+  {
+    id: 'home-computing',
+    eyebrow: 'Computación',
+    title: 'Computación y accesorios para tu equipo',
+    pattern: /comput|laptop|memoria|almacen|disco|periferic|energ|ups/,
+    linkLabel: 'Ver computación',
+    noun: 'productos de computación',
+  },
+];
 
 export function Home() {
   const { data, loading, error, reload } = useData(api.products);
   const summary = useMemo(
     () =>
       data && {
-        categories: groupProducts(data, 'category').slice(0, 8),
+        categories: groupProducts(data, 'category'),
         featured: pickFeatured(data, 4),
         heroProducts: ['Routers', 'Cámaras IP', 'Periféricos', 'Almacenamiento']
           .map((category) =>
@@ -32,49 +76,62 @@ export function Home() {
               lowest === null || Number(product.price) < Number(lowest.price) ? product : lowest,
             null,
           ),
-        availableFrom: lowestAvailablePrice(data),
+        // Security cameras, in stock first and then from the lowest price.
+        cameras: inCategories(data, /camara/),
+        rails: homeRails
+          .map((rail) => ({ ...rail, products: inCategories(data, rail.pattern) }))
+          .filter((rail) => rail.products.length > 0),
       },
     [data],
   );
 
   return (
     <div className="container home">
-      <HomeHero
-        products={summary?.heroProducts.length ? summary.heroProducts : summary?.featured}
-        lowestProduct={summary?.lowestProduct}
-      />
+      <div className="home-top">
+        <HomeHero
+          products={summary?.heroProducts.length ? summary.heroProducts : summary?.featured}
+          lowestProduct={summary?.lowestProduct}
+        />
+        {summary && summary.categories.length > 0 && (
+          <CategoryCarousel categories={summary.categories} />
+        )}
+      </div>
       {loading ? (
         <Loading />
       ) : error ? (
         <ErrorBox message={error} retry={reload} />
       ) : summary && data?.length ? (
         <>
-          <nav className="home-category-shortcuts" aria-label="Comprar por categoría">
-            {summary.categories.slice(0, 6).map((category) => (
-              <Link
-                key={category.name}
-                to={`/catalogo?categoria=${encodeURIComponent(category.name)}`}
-              >
-                <span>
-                  <img src={categoryIcon(category.name)} alt="" />
-                </span>
-                <strong>{category.name}</strong>
-              </Link>
-            ))}
-            <Link className="home-category-all" to="/categorias">
-              <span>
-                <ArrowRightIcon size={24} />
-              </span>
-              <strong>Ver categorías</strong>
-            </Link>
-          </nav>
-          <FeaturedProducts products={summary.featured} availableFrom={summary.availableFrom} />
+          {summary.cameras.length > 0 && (
+            <CameraCarousel
+              products={summary.cameras}
+              category={summary.cameras[0].category ?? 'Cámaras IP'}
+            />
+          )}
           <div className="home-catalog-cta">
             <Link to="/catalogo">
               Ver todo el catálogo <ArrowRightIcon size={16} />
             </Link>
           </div>
-          <PromoBanner />
+          <BusinessSecurity cameraCategory={summary.cameras[0]?.category ?? 'Cámaras IP'} />
+          {summary.rails.map((rail) => (
+            <ProductRail
+              key={rail.id}
+              id={rail.id}
+              eyebrow={rail.eyebrow}
+              title={rail.title}
+              products={rail.products}
+              // A family spans several categories: one category opens the filtered catalog.
+              link={
+                new Set(rail.products.map((product) => product.category)).size === 1
+                  ? `/catalogo?categoria=${encodeURIComponent(rail.products[0].category ?? '')}`
+                  : '/categorias'
+              }
+              linkLabel={rail.linkLabel}
+              noun={rail.noun}
+            />
+          ))}
+          <FiconBanner />
         </>
       ) : (
         <Empty
@@ -82,8 +139,7 @@ export function Home() {
           text="El catálogo estará disponible cuando se publiquen productos desde administración."
         />
       )}
-      <TrustStrip />
-      <B2BBanner />
+      <StoreBenefits />
     </div>
   );
 }

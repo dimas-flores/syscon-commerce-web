@@ -29,6 +29,12 @@ import type {
   SalesSummary,
   Profile,
   Supplier,
+  CategoryMargin,
+  PriceReference,
+  PriceSource,
+  PriceSuggestion,
+  Complaint,
+  ComplaintInput,
   SupplierHistory,
   SignUp,
   SupplierJob,
@@ -44,6 +50,9 @@ export class ApiError extends Error {
     super(message);
   }
 }
+
+/** Window event fired when the server reports that the session closed for inactivity. */
+export const SESSION_EXPIRED = 'syscon:session-expired';
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const csrf = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
@@ -63,6 +72,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     throw new ApiError('No se pudo conectar. Comprueba tu conexión e inténtalo de nuevo.', 0);
   }
   const result = (await response.json().catch(() => null)) as Envelope<T> | null;
+  // The server closed the session for inactivity; IdleSession sends the visitor to sign in.
+  if (response.headers.get('X-Session-Expired')) window.dispatchEvent(new Event(SESSION_EXPIRED));
   const nextCsrf = response.headers.get('X-CSRF-TOKEN');
   const csrfMeta = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]');
   if (nextCsrf && csrfMeta) csrfMeta.content = nextCsrf;
@@ -117,9 +128,14 @@ export const api = {
     request<string>('/register', { method: 'POST', body: json(profile) }),
   googleLogin: (credential: string) =>
     request<{ created: boolean }>('/login/google', { method: 'POST', body: json({ credential }) }),
-  login: (email: string, password: string) =>
-    request<unknown>('/login', { method: 'POST', body: json({ email, password }) }),
+  /** Sends the "No soy un robot" token; the session then allows a few sign-in tries. */
+  captcha: (token: string) => request<null>('/captcha', { method: 'POST', body: json({ token }) }),
+  /** `login` is the account e-mail or its mobile number. */
+  login: (login: string, password: string) =>
+    request<unknown>('/login', { method: 'POST', body: json({ login, password }) }),
   logout: () => request<null>('/logout', { method: 'POST' }),
+  /** Tells the server the visitor is still active on an open page. */
+  pingSession: () => request<null>('/session/ping', { method: 'POST' }),
   me: () => request<User>('/me'),
   changePassword: (passwords: {
     currentPassword: string;
@@ -193,6 +209,55 @@ export const api = {
       method: 'POST',
       body: json({ reference }),
     }),
+  submitComplaint: (sheet: ComplaintInput) =>
+    request<Complaint>('/complaints', { method: 'POST', body: json(sheet) }),
+  complaints: (status?: Complaint['status']) =>
+    request<Complaint[]>(`/admin/complaints${query({ status })}`),
+  respondComplaint: (id: string, response: string) =>
+    request<Complaint>(`/admin/complaints/${encodeURIComponent(id)}/respond`, {
+      method: 'POST',
+      body: json({ response }),
+    }),
+  priceSuggestions: () => request<PriceSuggestion[]>('/admin/pricing/suggestions'),
+  approvePrice: (productId: string, price: string) =>
+    request<{ productId: string; price: string }>(`/admin/pricing/products/${productId}/approve`, {
+      method: 'POST',
+      body: json({ price }),
+    }),
+  dismissPrice: (productId: string) =>
+    request<null>(`/admin/pricing/products/${productId}/dismiss`, { method: 'POST' }),
+  priceSources: () => request<PriceSource[]>('/admin/pricing/sources'),
+  savePriceSource: (source: { name: string; website: string; active?: boolean }, id?: string) =>
+    request<PriceSource>(id ? `/admin/pricing/sources/${id}` : '/admin/pricing/sources', {
+      method: id ? 'PATCH' : 'POST',
+      body: json(source),
+    }),
+  priceReferences: () => request<PriceReference[]>('/admin/pricing/references'),
+  savePriceReference: (reference: {
+    productId: string;
+    sourceId: string;
+    url: string;
+    price?: string;
+  }) =>
+    request<PriceReference>('/admin/pricing/references', {
+      method: 'POST',
+      body: json(reference),
+    }),
+  manualReferencePrice: (id: string, price: string) =>
+    request<PriceReference>(`/admin/pricing/references/${id}/price`, {
+      method: 'POST',
+      body: json({ price }),
+    }),
+  refreshReference: (id: string) =>
+    request<PriceReference>(`/admin/pricing/references/${id}/refresh`, { method: 'POST' }),
+  deleteReference: (id: string) =>
+    request<null>(`/admin/pricing/references/${id}`, { method: 'DELETE' }),
+  categoryMargins: () => request<CategoryMargin[]>('/admin/pricing/margins'),
+  saveCategoryMargin: (categoryId: string, margin: string | null) =>
+    request<CategoryMargin>(`/admin/pricing/margins/${categoryId}`, {
+      method: 'PUT',
+      body: json({ margin }),
+    }),
   suppliers: () => request<Supplier[]>('/admin/suppliers'),
   createSupplier: (supplier: { name: string; feedUrl: string; minIntervalMinutes: number }) =>
     request<Supplier>('/admin/suppliers', { method: 'POST', body: json(supplier) }),
@@ -211,6 +276,17 @@ export const api = {
     request<StaffAccount>(`/admin/users/${encodeURIComponent(id)}/suspend`, { method: 'POST' }),
   reactivateUser: (id: string) =>
     request<StaffAccount>(`/admin/users/${encodeURIComponent(id)}/reactivate`, { method: 'POST' }),
+  changeUserRole: (id: string, role: 'ADMIN' | 'CUSTOMER') =>
+    request<StaffAccount>(`/admin/users/${encodeURIComponent(id)}/role`, {
+      method: 'POST',
+      body: json({ role }),
+    }),
+  /** `null` goes back to the standard admin permissions. */
+  setUserPermissions: (id: string, permissions: string[] | null) =>
+    request<StaffAccount>(`/admin/users/${encodeURIComponent(id)}/permissions`, {
+      method: 'PUT',
+      body: json(permissions === null ? { default: true } : { permissions }),
+    }),
   resetUserPassword: (id: string) =>
     request<IssuedPassword>(`/admin/users/${encodeURIComponent(id)}/reset-password`, {
       method: 'POST',
