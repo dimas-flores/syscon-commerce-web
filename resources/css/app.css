@@ -17,9 +17,9 @@
   clip-path: inset(0 1%);
 }
 :root {
-  font-family: Inter, sans-serif;
+  font-family: 'Nunito Sans', sans-serif;
   color: var(--syscon-text-primary);
-  background: #f6faff;
+  background: var(--c-bg-soft);
 }
 * {
   box-sizing: border-box;
@@ -54,7 +54,7 @@ h1,
 h2,
 h3,
 strong {
-  font-family: Inter, sans-serif;
+  font-family: 'Nunito Sans', sans-serif;
 }
 .container {
   width: min(1200px, calc(100% - 2 * var(--syscon-page-gutter)));
@@ -72,7 +72,7 @@ strong {
 .arrow-link {
   font-size: 13px;
   font-weight: 800;
-  color: #00265d;
+  color: var(--c-navy);
 }
 .product-grid {
   display: grid;
@@ -121,21 +121,21 @@ span.image-fallback img {
 .link-button {
   background: none;
   border: 0;
-  color: #00265d;
+  color: var(--c-navy);
   padding: 0;
   font-size: 13px;
   font-weight: 700;
 }
 .empty {
   background: #fff;
-  border: 1px dashed #d8dde9;
+  border: 1px dashed var(--c-line);
   border-radius: var(--syscon-radius-md);
   text-align: center;
   padding: var(--syscon-space-16) var(--syscon-card-padding);
 }
 .empty-mark {
   font-size: 40px;
-  color: #00265d;
+  color: var(--c-navy);
 }
 .empty h2 {
   font-size: 22px;
@@ -152,14 +152,14 @@ span.image-fallback img {
 .loading {
   text-align: center;
   padding: 64px;
-  color: #6e7891;
+  color: var(--c-text);
 }
 .checkout-line {
   display: flex;
   justify-content: space-between;
   gap: 20px;
   padding: 13px 0;
-  border-bottom: 1px solid #edeff3;
+  border-bottom: 1px solid var(--c-line-soft);
   font-size: 14px;
 }
 .checkout-line:last-child {
@@ -195,3 +195,109 @@ span.image-fallback img {
     padding-bottom: var(--syscon-space-12);
   }
 }
+
+/* Prueba "ligera": secciones que eran bloques azul oscuro pasan a superficies claras con borde. */
+.side-desk { background: var(--c-bg-soft); color: var(--c-navy); border: 1px solid var(--c-line); box-shadow: none; }
+.side-desk > span { color: var(--c-text); }
+.side-desk a { background: var(--c-navy); color: #fff; }
+.side-desk a:hover { background: var(--c-navy); }
+main .home .business-security {
+  color: var(--c-navy);
+  background: linear-gradient(120deg, var(--c-bg-soft), var(--c-sky-soft) 70%, var(--c-sky-soft));
+  border: 1px solid var(--c-line);
+  box-shadow: 0 8px 24px #1a448814;
+}
+main .home .business-security h2 { color: var(--c-navy); }
+main .home .business-security-intro p { color: var(--c-text); }
+main .home .business-security-steps li { color: var(--c-navy); }
+main .home .business-security-primary { color: #fff; background: var(--c-navy); }
+main .home .business-security-primary:hover { background: var(--c-navy); }
+main .home .business-security-secondary { color: var(--c-navy); border: 1px solid #1a448866; }
+main .home .business-security-secondary:hover { background: #1a448814; }
+main .home .business-security-sectors li { background: #fff; border: 1px solid var(--c-line); color: var(--c-navy); }
+main .home .business-security-sectors p { color: var(--c-text); }
+
+/* Prueba "cabecera blanca": la cabecera pasa de bloque azul a superficie blanca con texto azul marino. */
+.store-header, .store-header .store-mainbar, .store-header .store-navbar { background: #fff; }
+.store-header { box-shadow: 0 1px 0 var(--c-line), 0 4px 14px #1a448810; }
+.store-header .store-navbar { border-top: 1px solid var(--c-line-soft); }
+.brand.is-clear .brand-lockup { color: var(--c-navy); }
+.brand.is-clear .brand-lockup-bottom b { color: var(--c-sky-text); }
+.store-header .store-search { background: var(--c-bg-soft); border: 1px solid var(--c-line); box-shadow: none; }
+.store-header .store-search:focus-within { box-shadow: 0 0 0 3px #00a8ee66; border-color: var(--c-sky); }
+.store-header .store-search button { background: var(--c-navy); color: #fff; }
+.store-header .store-search button:hover { background: var(--c-navy); }
+.store-header .store-account a, .store-header .store-account button,
+.store-header .store-cart-text small, .store-header .store-cart-text strong, .store-header .menu-toggle { color: var(--c-navy); }
+.store-header .store-account a:hover, .store-header .store-account button:hover { color: var(--c-sky-text); }
+.store-header .store-cart:hover { background: #1a448812; }
+.store-header .store-cart-icon img { filter: none; }
+.store-header .store-nav a { color: var(--c-navy); }
+.store-header .store-nav a:hover { background: var(--c-sky-soft); }
+.store-header .store-nav a.active, .store-header .store-nav a[aria-current='page'] { color: var(--c-navy); background: var(--c-sky-soft); box-shadow: inset 0 -3px 0 var(--c-sky); }
+.store-header .brand-image { width: 170px; height: auto; max-height: 60px; object-fit: contain; }
+.store-header .category-menu-toggle { color: var(--c-navy); }
+.store-header .category-menu-toggle:hover, .store-header .category-menu-toggle.active { background: var(--c-sky-soft); }
+
+/* Hero más ligero y botones de acento menos saturados */
+.home-carousel .home-hero::before { background: #0f1c33b8 !important; }
+html body .home-catalog-cta a { background: var(--c-navy) !important; color: #fff !important; }
+html body .home-hero-primary { background: #fff !important; color: var(--c-navy) !important; }
+html body main .home .business-security-secondary { color: var(--c-navy) !important; background: #fff !important; border: 1px solid var(--c-navy) !important; }
+html body main .home .business-security-primary { background: var(--c-navy) !important; color: #fff !important; }
+
+/* Accesibilidad (Lighthouse): contraste del logo en el pie y de la etiqueta del banner */
+.site-footer .brand-lockup, .site-footer .brand-lockup small, footer .brand.is-clear .brand-lockup { color: #fff !important; }
+footer .brand.is-clear .brand-lockup-bottom b { color: #7fd4f7 !important; }
+html body .ficon-banner-tag { color: #0f1c33 !important; }
+
+/* Skill UI/UX Pro Max sobre la marca azul: acento naranja para la compra, Rubik + Nunito Sans y checklist */
+body, button, input, select, textarea { font-family: 'Nunito Sans', Inter, sans-serif; }
+h1, h2, h3, [class*='title'] { font-family: Rubik, 'Nunito Sans', sans-serif; }
+:root { --c-accent: #ea580c; --c-accent-dark: #c2410c; }
+html body .catalog-card-add, html body main .home .business-security-primary, html body .home-catalog-cta a {
+  background: var(--c-accent) !important; color: #0f1c33 !important; }
+html body .catalog-card-add:hover, html body .home-catalog-cta a:hover, html body main .home .business-security-primary:hover { background: var(--c-accent-dark) !important; color: #fff !important; }
+button, a, [role='button'] { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; } }
+h1, h2, h3 { text-wrap: balance; }
+
+/* Taste: bordes alineados (sin recortar sombras) y un solo estilo de botón en el hero */
+html body .home-category-rail { margin-inline: 0; }
+html body .home-category-rail ul { margin-inline: -4px; padding-inline: 4px; }
+html body .home-hero-secondary { background: transparent !important; border: 0 !important; color: #fff !important; text-decoration: underline; text-underline-offset: 4px; padding-inline: 8px; }
+
+/* Motion (skill design-motion-principles): respuesta clara pero sobria; solo transform/opacity, ease-out */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Entrada del hero: título, texto y botones entran en cascada */
+  @keyframes hero-copy-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes hero-card-in { from { opacity: 0; transform: translateX(28px) scale(.97); } to { opacity: 1; transform: none; } }
+  .home-carousel .home-hero-copy h2 { animation: hero-copy-in .6s cubic-bezier(.22,1,.36,1) both; }
+  .home-carousel .home-hero-copy p { animation: hero-copy-in .6s .12s cubic-bezier(.22,1,.36,1) both; }
+  .home-carousel .home-hero-actions { animation: hero-copy-in .6s .24s cubic-bezier(.22,1,.36,1) both; }
+  .home-carousel .home-hero-feature { animation: hero-card-in .7s .2s cubic-bezier(.22,1,.36,1) both; }
+
+  /* 2. Botones de compra: suben al pasar el cursor y se hunden al pulsar */
+  .catalog-card-add, .home-catalog-cta a, .business-security-primary { transition: transform .18s ease-out, background-color .18s ease-out, box-shadow .18s ease-out; }
+  .catalog-card-add:hover, .home-catalog-cta a:hover, .business-security-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 18px #ea580c40; }
+  .catalog-card-add:active, .home-catalog-cta a:active, .business-security-primary:active { transform: scale(.94); box-shadow: none; }
+
+  /* 3. Tarjetas de producto y de categoría: levante de 5 px con sombra */
+  .catalog-card, .home-category-rail a { transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease-out; }
+  .catalog-card:hover, .home-category-rail a:hover { transform: translateY(-5px); box-shadow: 0 16px 32px #0f1c3326; }
+
+  /* 4. Vista rápida y visor de fotos: entran con escala y salen con desvanecido */
+  .product-quick-view, .photo-viewer {
+    opacity: 0; transform: translateY(18px) scale(.94);
+    transition: opacity .28s ease-out, transform .28s cubic-bezier(.22,1,.36,1), overlay .28s allow-discrete, display .28s allow-discrete;
+  }
+  .product-quick-view[open], .photo-viewer[open] { opacity: 1; transform: none; }
+  @starting-style { .product-quick-view[open], .photo-viewer[open] { opacity: 0; transform: translateY(18px) scale(.94); } }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html body .catalog-card:hover, html body .home-category-rail a:hover { box-shadow: 0 16px 32px #0f1c3326 !important; }
+}
+
+/* Break-UI: «Agotado» legible, línea de marca/categoría reservada siempre */
+html body .catalog-card-add:disabled { opacity: 1 !important; background: #e5eef7 !important; color: #475569 !important; border: 1px solid #c9d6e4 !important; box-shadow: none !important; transform: none !important; }
+html body .catalog-card-meta { min-height: 22px; }

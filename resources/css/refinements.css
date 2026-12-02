@@ -47,7 +47,7 @@
   min-height: 44px;
   padding: 8px 12px;
   color: #fff;
-  background: #00265d;
+  background: var(--c-navy);
   border: 1px solid #ffffff80;
   border-radius: 8px;
   font-size: 12px;
@@ -220,7 +220,7 @@ main p {
   height: 56px;
   margin: 0 auto 4px;
   border-radius: 50%;
-  background: #e6edf5;
+  background: var(--c-line-soft);
   color: var(--syscon-brand-primary);
   font-size: 0;
 }
@@ -240,10 +240,10 @@ main .home .home-top .home-carousel .home-hero::before {
   opacity: 1;
   background: linear-gradient(
     90deg,
-    #001a42f2 0%,
-    #001a42e6 40%,
-    #001a42a3 66%,
-    #001a4240 100%
+    #0f1c33f2 0%,
+    #0f1c33e6 40%,
+    #0f1c33a3 66%,
+    #0f1c3340 100%
   );
 }
 
@@ -273,7 +273,7 @@ main .home :is(.home-carousel .home-hero-primary, .business-security-primary) {
   color: var(--syscon-brand-primary);
 }
 main .home :is(.home-carousel .home-hero-primary, .business-security-primary):hover {
-  background: #33b8db;
+  background: var(--c-sky);
 }
 main .home .home-carousel .home-hero-primary img {
   filter: brightness(0);
@@ -294,7 +294,7 @@ main .home .home-catalog-cta a {
   color: var(--syscon-brand-primary);
 }
 main .home .home-catalog-cta a:hover {
-  background: #33b8db;
+  background: var(--c-sky);
 }
 main .home :is(.home-hero-primary, .home-hero-secondary, .business-security-primary, .business-security-secondary, .ficon-banner-cta, .home-catalog-cta a):active {
   transform: scale(0.97);
@@ -328,6 +328,6 @@ main .home .home-catalog-cta a:focus-visible {
 /* On narrow screens the copy spans the whole hero, so the scrim stays even instead of opening. */
 @media (max-width: 760px) {
   main .home .home-top .home-carousel .home-hero::before {
-    background: linear-gradient(180deg, #001a42eb 0%, #001a42e0 70%, #001a42cc 100%);
+    background: linear-gradient(180deg, #0f1c33eb 0%, #0f1c33e0 70%, #0f1c33cc 100%);
   }
 }

@@ -68,8 +68,8 @@
 }
 .quote-note textarea:focus-visible {
   outline: 0;
-  border-color: #00658d;
-  box-shadow: 0 0 0 3px #00658d26;
+  border-color: var(--c-sky-text);
+  box-shadow: 0 0 0 3px #0a6fb026;
 }
 .quote-note textarea::placeholder {
   color: var(--syscon-text-secondary);
@@ -111,10 +111,10 @@
   transition: background-color 150ms ease-out;
 }
 .product-quote button:hover {
-  background: #f0f5fb;
+  background: var(--c-bg);
 }
 .product-quote button:focus-visible {
-  outline: 3px solid #00a6d2;
+  outline: 3px solid var(--c-sky);
   outline-offset: 2px;
 }
 .product-quote p {

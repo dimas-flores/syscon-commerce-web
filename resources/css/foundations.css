@@ -1,13 +1,20 @@
+:root {
+  /* Paleta 60-30-10 tomada del logo: 60 % neutros claros, 30 % azul #1a4488, 10 % celeste #00a8ee */
+  --c-white:#ffffff; --c-bg:#f1f6fb; --c-bg-soft:#f8fbfe; --c-line:#d9e5f1; --c-line-soft:#e5eef7;
+  --c-ink:#0f1c33; --c-text:#434751;
+  --c-navy:#1a4488; --c-navy-dark:#12306b;
+  --c-sky:#00a8ee; --c-sky-text:#0a6fb0; --c-sky-soft:#e6f5fd; --c-sky-mid:#c9e9fa;
+}
 /* SYSCON foundations: loaded once before shared components and page styles. */
 :root {
   /* SYSCON design system (Figma "01 — Design System" · Foundations). */
-  --syscon-brand-primary: #00265d;
-  --syscon-brand-cyan: #00a6d2;
-  --syscon-brand-cyan-soft: #e6f7fc;
+  --syscon-brand-primary: #1a4488;
+  --syscon-brand-cyan: #00a8ee;
+  --syscon-brand-cyan-soft: #e6f5fd;
   --syscon-brand-dark: #0c131f;
   --syscon-surface-default: #ffffff;
-  --syscon-surface-soft: #f6faff;
-  --syscon-border-default: #e0e8f0;
+  --syscon-surface-soft: #f8fbfe;
+  --syscon-border-default: #d9e5f1;
   --syscon-text-primary: #111827;
   --syscon-text-secondary: #59616c;
   /* Corporate palette; labels, icons and borders distinguish operational states. */
@@ -37,15 +44,15 @@
   --store-surface: var(--syscon-surface-default);
   --store-soft: var(--syscon-surface-soft);
   --store-brand: var(--syscon-brand-primary);
-  --store-brand-strong: #001a42;
+  --store-brand-strong: #12306b;
   --store-navy: var(--syscon-brand-dark);
   --store-header: var(--syscon-surface-default);
   --store-radius: var(--syscon-radius-md);
   /* Catalog banner: navy band under the white header. */
   /* Large brand surfaces (header, banners, auth bands): a softer navy than the brand primary. */
-  --syscon-surface-brand: #1b4279;
-  --syscon-surface-brand-gradient: linear-gradient(160deg, #1a3d6f 0%, #22508c 55%, #1b4279 100%);
-  --store-banner: linear-gradient(90deg, #1a3d6f 0%, #1b4279 60%, #2a5a96 100%);
+  --syscon-surface-brand: #1a4488;
+  --syscon-surface-brand-gradient: linear-gradient(160deg, #1a4488 0%, #2f4f9c 55%, #1a4488 100%);
+  --store-banner: linear-gradient(90deg, #1a4488 0%, #1a4488 60%, #3a62b0 100%);
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 

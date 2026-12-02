@@ -7,8 +7,8 @@
   background:
     linear-gradient(to right, #fff 30%, #fff0) left / 32px 100% no-repeat local,
     linear-gradient(to left, #fff 30%, #fff0) right / 32px 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, #00265d26, #00265d00) left / 12px 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, #00265d26, #00265d00) right / 12px 100% no-repeat
+    radial-gradient(farthest-side at 0 50%, #12306b26, #12306b00) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, #12306b26, #12306b00) right / 12px 100% no-repeat
       scroll;
 }
 .data-table {
@@ -52,7 +52,7 @@
   white-space: nowrap;
 }
 .data-table tbody tr:hover {
-  background: #fafbfd;
+  background: var(--c-bg-soft);
 }
 
 .detail-list {
@@ -144,14 +144,14 @@
   color: var(--syscon-warning);
 }
 .field input[aria-invalid='true'] {
-  border-color: #123e73;
+  border-color: var(--c-navy);
 }
 .button-danger {
   background: var(--syscon-brand-primary);
   color: #fff;
 }
 .button-danger:hover:not(:disabled) {
-  background: #001a42;
+  background: var(--c-navy-dark);
 }
 
 .bo-card.form-stack > h2 {
@@ -166,7 +166,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: #0f172a8c;
+  background: #0f1c338c;
   backdrop-filter: blur(2px);
 }
 .idle-dialog {
@@ -175,7 +175,7 @@
   border-radius: 16px;
   background: #fff;
   text-align: center;
-  box-shadow: 0 24px 60px -20px #0f172a80;
+  box-shadow: 0 24px 60px -20px #0f1c3380;
 }
 .idle-clock {
   display: inline-grid;
@@ -193,13 +193,13 @@
 .idle-dialog h2 {
   margin: 0 0 8px;
   font-size: 21px;
-  color: #0f172a;
+  color: var(--c-ink);
 }
 .idle-dialog p {
   margin: 0 0 20px;
   font-size: 14px;
   line-height: 1.55;
-  color: #475569;
+  color: var(--c-text);
 }
 .idle-actions {
   display: flex;
