@@ -115,7 +115,7 @@
   left: 4px;
   right: 4px;
   color: var(--c-text);
-  font: 400 12px/1.2 Inter, sans-serif;
+  font: 400 12px/1.2 'Nunito Sans', sans-serif;
   text-align: center;
 }
 .product-detail-media .product-reference-photo {
@@ -1952,7 +1952,7 @@ html {
   position: relative;
   min-height: 300px;
   overflow: hidden;
-  background: var(--c-ink);
+  background: var(--c-dark);
   border-radius: 8px;
 }
 .ficon-banner-media video,
@@ -1998,11 +1998,11 @@ html {
   animation: ficon-light 3.2s linear infinite;
 }
 .ficon-fibre-speed {
-  font: 800 54px Inter, Arial, sans-serif;
+  font: 800 54px 'Nunito Sans', Arial, sans-serif;
   fill: #fff;
 }
 .ficon-fibre-note {
-  font: 600 18px Inter, Arial, sans-serif;
+  font: 600 18px 'Nunito Sans', Arial, sans-serif;
   fill: var(--c-sky-mid);
 }
 @keyframes ficon-light {
@@ -2718,20 +2718,4 @@ img.is-reference-photo {
 }
 .product-detail-media img.is-reference-photo {
   border-radius: inherit;
-}
-.reference-badge {
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  z-index: 1;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #ffffffe6;
-  color: var(--c-text);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.01em;
-  pointer-events: none;
-  box-shadow: 0 1px 3px #0f1c3326;
 }

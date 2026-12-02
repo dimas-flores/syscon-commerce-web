@@ -301,7 +301,7 @@ input:focus-visible {
 /* Footer · company description, three link groups and contact data */
 .store-footer {
   margin-top: 64px;
-  background: var(--c-ink);
+  background: var(--c-dark);
   color: #e6f5fdbf;
 }
 .store-footer-grid {

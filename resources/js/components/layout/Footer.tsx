@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { hasWhatsapp } from '../../lib/storefront';
 import { api } from '../../services/api';
 import { ShieldIcon } from '../icons';
 import { Link } from 'react-router-dom';
@@ -77,12 +78,14 @@ export function Footer() {
               <img src={phoneIcon} alt="" />
               <a href={company.phoneHref}>Central: {company.phone}</a>
             </li>
-            <li>
-              <img src={whatsappIcon} alt="" />
-              <a href={company.whatsappHref} target="_blank" rel="noreferrer">
-                WhatsApp: {company.whatsappLabel}
-              </a>
-            </li>
+            {hasWhatsapp && (
+              <li>
+                <img src={whatsappIcon} alt="" />
+                <a href={company.whatsappHref} target="_blank" rel="noreferrer">
+                  WhatsApp: {company.whatsappLabel}
+                </a>
+              </li>
+            )}
           </ul>
           {mercadoPago && (
             <div className="store-footer-payments">
@@ -106,8 +109,8 @@ export function Footer() {
             ))}
           </nav>
           <p>
-            © {new Date().getFullYear()} Grupo SYSCON Tecnología Informática · {company.city}. Todos
-            los derechos reservados.
+            © {new Date().getFullYear()} {company.legalName} · RUC {company.ruc} · {company.city}.
+            Todos los derechos reservados.
           </p>
         </div>
       </div>

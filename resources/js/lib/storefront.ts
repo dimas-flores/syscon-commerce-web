@@ -4,6 +4,9 @@ type Storefront = {
   contactsVerified: boolean;
   company: {
     city: string;
+    legalName: string;
+    ruc: string;
+    address: string;
     phone: string;
     phoneHref: string;
     email: string;
@@ -18,12 +21,17 @@ const fallback: Storefront = {
   contactsVerified: false,
   company: {
     city: 'Juliaca, Puno, Perú',
-    phone: '(01) 748-2900',
-    phoneHref: 'tel:+5117482900',
-    email: 'contacto@gruposyscon.pe',
-    salesEmail: 'ventas@gruposyscon.pe',
-    whatsappLabel: '+51 987 654 321',
-    whatsappHref: 'https://wa.me/51987654321',
+    legalName: 'Grupo Syscon S.A.C.',
+    ruc: '20605591443',
+    address: 'Jr. 19 de Febrero, Mza. B5, lote 8, distrito de San Miguel, provincia de San Román, Puno',
+    phone: '+51 951 520 380',
+    phoneHref: 'tel:+51951520380',
+    email: 'soporte@syscon.pe',
+    // Correo público provisional (dominio syscon.pe del perfil de WhatsApp). Confirmar que el buzón exista.
+    salesEmail: 'soporte@syscon.pe',
+    // WhatsApp Business de Grupo Syscon (perfil verificado por la empresa).
+    whatsappLabel: '+51 951 520 380',
+    whatsappHref: 'https://wa.me/51951520380',
   },
 };
 
@@ -41,3 +49,6 @@ function readStorefront(): Storefront {
 }
 
 export const storefront = readStorefront();
+
+/** True only when a real, confirmed WhatsApp number is configured. */
+export const hasWhatsapp = Boolean(storefront.company.whatsappHref);

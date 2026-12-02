@@ -142,7 +142,7 @@ export function AccountLayout({ title, children }: { title: string; children: Re
             </div>
           </div>
         )}
-        <nav onClick={() => setOpen(false)}>
+        <nav aria-label="Cuenta" onClick={() => setOpen(false)}>
           <p>{staff ? 'Compras personales' : 'Mi cuenta'}</p>
           <NavLink to="/cuenta" end>
             <GridIcon size={18} /> Resumen

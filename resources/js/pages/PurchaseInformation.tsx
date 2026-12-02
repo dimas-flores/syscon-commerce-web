@@ -23,8 +23,8 @@ export function PurchaseInformation() {
     : delivery.error
       ? 'Consulta las opciones y tarifas'
       : [
-          pickupCost !== null ? `Retiro ${price(pickupCost)}` : 'Retiro no disponible',
-          shippingCost !== null ? `Envío ${price(shippingCost)}` : 'Envío no disponible',
+          pickupCost !== null ? `Retiro ${price(pickupCost)}` : 'Retiro no disponible por ahora',
+          shippingCost !== null ? `Envío ${price(shippingCost)}` : 'Envío no disponible por ahora',
         ].join(' · ');
   return (
     <>

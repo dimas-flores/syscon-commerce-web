@@ -47,12 +47,22 @@ export function Ficon() {
             ))}
           </div>
         ) : (
-          <Empty title="Pronto habrá planes" text="Los planes de Ficon se publicarán aquí." />
+          <Empty
+            title="Planes en preparación"
+            text="Aún no publicamos los planes de Ficon. Consulta cobertura y precios con nosotros."
+            action={
+              <Link className="button button-primary" to={coverageUrl}>
+                Consultar cobertura
+              </Link>
+            }
+          />
         )}
-        <p className="flow-note">
-          Precios mensuales referenciales. El servicio lo brinda Ficon; la cobertura y la fecha de
-          instalación se confirman antes de contratar.
-        </p>
+        {plans.length > 0 && (
+          <p className="flow-note">
+            Precios mensuales. El servicio lo brinda Ficon; la cobertura y la fecha de
+            instalación se confirman antes de contratar.
+          </p>
+        )}
       </PageSection>
       <PageSection soft title="¿Por qué fibra óptica?">
         <ul className="ficon-perks">

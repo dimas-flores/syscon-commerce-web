@@ -28,6 +28,24 @@ class AuthGatewayController extends GatewayController
         return $this->reply($this->api->request('POST', '/api/auth/register', $data));
     }
 
+    /** Compra sin registro: el Auth Service crea la cuenta del cliente y la web abre su sesión. */
+    public function guest(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'email' => 'required|email|max:255',
+            'firstName' => 'required|string|max:80',
+            'lastName' => 'required|string|max:80',
+            'phone' => ['required', 'regex:/^9\d{8}$/'],
+            'termsAccepted' => 'accepted',
+        ]);
+        if ($error = $this->requireIdentityConfig()) return $error;
+        $data['termsAccepted'] = true;
+        $result = $this->api->request('POST', '/api/auth/guest', $data);
+        // El Auth Service responde 201 al crear la cuenta; para abrir la sesión basta con un éxito.
+        if ($result['status'] === 201) $result['status'] = 200;
+        return $this->startSession($request, $result, $data['email']);
+    }
+
     public function login(Request $request): JsonResponse
     {
         // "login" is the e-mail or the mobile number; "email" stays accepted for older clients.

@@ -76,7 +76,7 @@ export function ProductQuickView({ product, onClose }: { product: Product; onClo
           <div className="quick-view-purchase">
             <button
               type="button"
-              className="button button-primary"
+              className="button button-primary accent-action"
               disabled={product.stock < 1}
               onClick={() => {
                 onClose();

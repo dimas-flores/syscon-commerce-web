@@ -13,6 +13,7 @@ use App\Http\Controllers\Gateway\SaleGatewayController;
 use App\Http\Controllers\Gateway\PricingGatewayController;
 use App\Http\Controllers\Gateway\SupplierGatewayController;
 use App\Http\Controllers\Gateway\UserGatewayController;
+use App\Http\Controllers\SpaController;
 use App\Http\Middleware\SessionIdleTimeout;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,7 @@ Route::prefix('web-api')->middleware(SessionIdleTimeout::class)->group(function 
     Route::post('/register', [AuthGatewayController::class, 'register']);
     Route::post('/session/ping', [AuthGatewayController::class, 'ping'])->middleware('throttle:30,1');
     Route::post('/captcha', [AuthGatewayController::class, 'captcha'])->middleware('throttle:20,1');
+    Route::post('/guest', [AuthGatewayController::class, 'guest'])->middleware('throttle:10,1');
     Route::post('/login', [AuthGatewayController::class, 'login']);
     Route::post('/login/google', [AuthGatewayController::class, 'google']);
     Route::post('/logout', [AuthGatewayController::class, 'logout']);
@@ -87,4 +89,5 @@ Route::prefix('web-api')->middleware(SessionIdleTimeout::class)->group(function 
     Route::get('/admin/audit', [UserGatewayController::class, 'audit']);
 });
 
-Route::get('/{any?}', fn () => view('app'))->where('any', '^(?!web-api|up).*$');
+Route::get('/sitemap.xml', [SpaController::class, 'sitemap']);
+Route::get('/{any?}', [SpaController::class, 'show'])->where('any', '^(?!web-api|up).*$');

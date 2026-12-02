@@ -20,6 +20,8 @@ COPY --from=vendor /app/vendor ./vendor
 COPY --from=assets /app/public/build ./public/build
 RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache
+# No revelar la versión de PHP en la cabecera X-Powered-By.
+RUN echo 'expose_php=Off' > /usr/local/etc/php/conf.d/zz-hardening.ini
 USER www-data
 EXPOSE 9000
 CMD ["php-fpm"]

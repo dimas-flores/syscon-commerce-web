@@ -30,7 +30,7 @@ export function CartLineItem({
         tabIndex={-1}
         aria-hidden="true"
       >
-        <ProductImage product={product} badge={false} />
+        <ProductImage product={product} />
       </Link>
       <div className="cart-line-info">
         {publicBrand(product) && <span className="card-product-brand">{publicBrand(product)}</span>}

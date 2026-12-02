@@ -177,7 +177,8 @@ export function Catalog() {
                 className={`catalog-total${loading ? ' is-loading' : ''}`}
                 aria-hidden={loading}
               >
-                {data ? count.format(data.length) : '00'} productos
+                {data ? count.format(facets.results.length) : '00'}{' '}
+                {facets.results.length === 1 ? 'producto' : 'productos'}
               </span>
             )}
           </h1>

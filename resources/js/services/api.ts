@@ -130,6 +130,14 @@ export const api = {
     request<{ created: boolean }>('/login/google', { method: 'POST', body: json({ credential }) }),
   /** Sends the "No soy un robot" token; the session then allows a few sign-in tries. */
   captcha: (token: string) => request<null>('/captcha', { method: 'POST', body: json({ token }) }),
+  /** Purchase without registering: the server creates the account and opens the session. */
+  guest: (profile: {
+    email: string;
+    firstName: string;
+    lastName: string;
+    phone: string;
+    termsAccepted: boolean;
+  }) => request<unknown>('/guest', { method: 'POST', body: json(profile) }),
   /** `login` is the account e-mail or its mobile number. */
   login: (login: string, password: string) =>
     request<unknown>('/login', { method: 'POST', body: json({ login, password }) }),

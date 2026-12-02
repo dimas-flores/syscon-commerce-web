@@ -1,0 +1,135 @@
+import { useState, type FormEvent, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { PageHero, PageSection } from '../layout/PageHero';
+import { api } from '../../services/api';
+import { useShop } from '../../state';
+import { Loading } from '../../ui';
+
+/**
+ * The checkout does not require an account: without a session it asks for the contact details
+ * and the server creates the customer behind the scenes. Someone who already has an account
+ * can sign in instead.
+ */
+export function GuestCheckout({ children }: { children: ReactNode }) {
+  const { user, loadingUser, reloadUser } = useShop();
+  const location = useLocation();
+  const [form, setForm] = useState({
+    email: '',
+    firstName: '',
+    lastName: '',
+    phone: '',
+    termsAccepted: false,
+  });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  if (loadingUser)
+    return (
+      <div className="container page">
+        <Loading />
+      </div>
+    );
+  if (user) return children;
+
+  const set = (key: keyof typeof form, value: string | boolean) =>
+    setForm((current) => ({ ...current, [key]: value }));
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    setError('');
+    setBusy(true);
+    try {
+      await api.guest({ ...form, email: form.email.trim() });
+      await api.me();
+      await reloadUser();
+    } catch (e) {
+      setError((e as Error).message);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <PageHero
+        title="Finaliza tu compra"
+        text="Déjanos tus datos de contacto para registrar tu pedido. No necesitas crear una cuenta."
+      />
+      <div className="container">
+        <PageSection title="Tus datos de contacto">
+          <form className="guest-form" onSubmit={submit}>
+            <label>
+              Nombres
+              <input
+                required
+                autoComplete="given-name"
+                value={form.firstName}
+                onChange={(event) => set('firstName', event.target.value)}
+              />
+            </label>
+            <label>
+              Apellidos
+              <input
+                required
+                autoComplete="family-name"
+                value={form.lastName}
+                onChange={(event) => set('lastName', event.target.value)}
+              />
+            </label>
+            <label>
+              Correo electrónico
+              <input
+                required
+                type="email"
+                autoComplete="email"
+                value={form.email}
+                onChange={(event) => set('email', event.target.value)}
+              />
+            </label>
+            <label>
+              Celular
+              <input
+                required
+                inputMode="numeric"
+                autoComplete="tel-national"
+                pattern="9[0-9]{8}"
+                title="9 dígitos, empezando con 9"
+                value={form.phone}
+                onChange={(event) =>
+                  set('phone', event.target.value.replace(/\D/g, '').slice(0, 9))
+                }
+              />
+            </label>
+            <label className="guest-terms">
+              <input
+                required
+                type="checkbox"
+                checked={form.termsAccepted}
+                onChange={(event) => set('termsAccepted', event.target.checked)}
+              />
+              <span>
+                Acepto los <Link to="/terminos-y-condiciones">Términos y condiciones</Link> y la{' '}
+                <Link to="/privacidad">Política de privacidad</Link>.
+              </span>
+            </label>
+            {error && (
+              <p className="notice" role="alert">
+                {error}
+              </p>
+            )}
+            <button type="submit" className="flow-button" disabled={busy}>
+              {busy ? 'Un momento…' : 'Continuar con mi compra'}
+            </button>
+            <p className="guest-alt">
+              ¿Ya tienes cuenta?{' '}
+              <Link
+                to="/ingresar"
+                state={{ from: location.pathname + location.search, cartPath: '/carrito' }}
+              >
+                Inicia sesión
+              </Link>
+            </p>
+          </form>
+        </PageSection>
+      </div>
+    </>
+  );
+}

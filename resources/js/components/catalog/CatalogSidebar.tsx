@@ -15,9 +15,17 @@ import { useAccountPath } from '../../hooks/useAccountPath';
 
 type Change = (changes: Record<string, string>, replace?: boolean) => void;
 
-function Block({ title, children }: { title: string; children: ReactNode }) {
+function Block({
+  title,
+  children,
+  open = false,
+}: {
+  title: string;
+  children: ReactNode;
+  open?: boolean;
+}) {
   return (
-    <details className="side-block" open>
+    <details className="side-block" open={open}>
       <summary>{title}</summary>
       {children}
     </details>
@@ -108,7 +116,7 @@ export function CatalogSidebar({
             <CloseIcon />
           </button>
         </div>
-        <Block title="Categorías">
+        <Block title="Categorías" open>
           <Option
             label="Todos"
             checked={!filters.category}
@@ -140,7 +148,7 @@ export function CatalogSidebar({
             </button>
           )}
         </Block>
-        <Block title="Precio">
+        <Block title="Precio" open={filters.minPrice !== null || filters.maxPrice !== null}>
           <p className="side-price-summary">
             {money(filters.minPrice ?? min)} – {money(filters.maxPrice ?? max)}
           </p>
@@ -209,7 +217,7 @@ export function CatalogSidebar({
           </details>
         </Block>
         {(brands.length > 0 || filters.brand) && (
-          <Block title="Marca">
+          <Block title="Marca" open={Boolean(filters.brand)}>
             <label className="side-search">
               <SearchIcon size={14} />
               <span className="visually-hidden">Buscar marca</span>
@@ -236,7 +244,7 @@ export function CatalogSidebar({
             </div>
           </Block>
         )}
-        <Block title="Disponibilidad">
+        <Block title="Disponibilidad" open={filters.onlyAvailable}>
           <Option
             label={
               <>

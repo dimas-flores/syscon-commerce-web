@@ -193,7 +193,7 @@ input:focus-visible {
 }
 .bo-topbar .brand {
   font:
-    700 18px/1 Inter,
+    700 18px/1 'Nunito Sans',
     sans-serif;
   letter-spacing: 0;
   color: var(--syscon-brand-primary);
