@@ -2794,3 +2794,5 @@ html body main .home .business-security-sectors li {
   box-shadow: none;
   padding-inline: 0;
 }
+
+.checkout-trust { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--c-text); text-align: center; }
