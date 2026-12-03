@@ -2825,7 +2825,7 @@ html body .home-category-rail-cta { display: none; }
 
 /* Paleta «azul + naranja»: el azul del logo es la marca; el naranja se reserva para la acción principal de cada pantalla
    (comprar, cotizar, pagar). Texto oscuro sobre naranja = 7,1:1; el blanco no pasaría. */
-:root { --c-cta: #ff5a1f; --c-cta-dark: #e64a10; --c-cta-ink: #1a1208; }
+:root { --c-cta: #a21caf; --c-cta-dark: #86198f; --c-cta-ink: #ffffff; }
 html body :is(.catalog-card-add, .home-carousel .home-hero .home-hero-primary, .business-security-primary):not(:disabled),
 html body main .flow-button:not(.is-secondary):not(.is-soft):not(:disabled),
 html body .button-primary.accent-action:not(:disabled) {
@@ -2872,3 +2872,5 @@ html body main .flow-button:not(.is-secondary):not(.is-soft):not(:disabled) {
 }
 /* Carruseles de producto: mismo margen a ambos lados para que no se recorten los bordes de las tarjetas. */
 html body .home-product-rail ul { margin-inline: -4px; padding-inline: 4px; }
+/* El morado sobre el azul oscuro del hero contrasta 2,1:1: un borde claro delimita el botón (control ≥3:1). */
+html body .home-carousel .home-hero .home-hero-primary:not(:disabled) { border: 2px solid rgba(255, 255, 255, 0.92) !important; }
