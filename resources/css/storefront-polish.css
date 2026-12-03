@@ -3209,5 +3209,5 @@ html body .contact-hero.is-compact { padding-block: 24px; min-height: 0; }
 /* Enlace secundario dentro de la tarjeta de WhatsApp: texto, no un segundo botón. */
 html body .contact-channels li a.contact-channel-alt { justify-content: flex-start; width: auto; min-height: 44px; margin-top: 4px; padding: 0; background: none; border: 0; box-shadow: none; color: var(--c-sky-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 /* Nosotros: botones finales en una fila, debajo de los datos de la tienda. */
-html body .about-visit + .about-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+html body .about-visit + .about-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; max-width: none; margin-top: 24px; }
 html body .about-visit + .about-cta-actions a { flex: 0 0 auto; width: auto; }
