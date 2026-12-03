@@ -6,7 +6,6 @@ import {
   ArrowRightIcon,
   CheckIcon,
   HeadsetIcon,
-  MailIcon,
   SearchIcon,
   ShieldIcon,
   StoreIcon,
@@ -165,9 +164,6 @@ export function About() {
           <div className="about-cta-actions">
             <Link to="/catalogo" className="is-primary">
               <StoreIcon size={16} /> Ver el catálogo
-            </Link>
-            <Link to={accountPath('/contacto')}>
-              <MailIcon size={16} /> Hablar con un asesor
             </Link>
           </div>
         </div>

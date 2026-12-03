@@ -3211,3 +3211,6 @@ html body .contact-channels li a.contact-channel-alt { justify-content: flex-sta
 /* Nosotros: botones finales en una fila, debajo de los datos de la tienda. */
 html body .about-visit + .about-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; max-width: none; margin-top: 24px; }
 html body .about-visit + .about-cta-actions a { flex: 0 0 auto; width: auto; }
+/* Ficha: la cotización es un botón visible; la duda, una línea con dos enlaces. */
+html body .product-ask { margin: 8px 0 0; font-size: 14px; color: var(--c-text); }
+html body .product-ask a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-sky-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

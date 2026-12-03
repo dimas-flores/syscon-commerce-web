@@ -44,41 +44,46 @@ const homeRails = [
 
 export function Home() {
   const { data, loading, error, reload } = useData(api.products);
-  const summary = useMemo(
-    () =>
-      data && {
-        categories: groupProducts(data, 'category'),
-        // Real brands of the catalog, most products first; generic or demo labels are not brands.
-        brands: Object.entries(
-          data.reduce<Record<string, number>>((count, product) => {
-            const brand = product.brand?.trim();
-            if (brand && !/^(demo\b|gen[eé]ric|syscon$)/i.test(brand))
-              count[brand] = (count[brand] ?? 0) + 1;
-            return count;
-          }, {}),
-        )
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 8)
-          .map(([brand]) => brand),
-        featured: pickFeatured(data, 4),
-        // One product per slide: two cameras (security and business slides) and one network device.
-        heroProducts: [
-          ...data
-            .filter((product) => product.category === 'Cámaras IP' && product.stock > 0)
-            .slice(0, 2),
-          data.find(
-            (product) => /^(redes|routers)$/i.test(product.category ?? '') && product.stock > 0,
-          ),
-        ].filter((product): product is (typeof data)[number] => Boolean(product)),
-        // Security cameras, in stock first and then from the lowest price.
-        cameras: inCategories(data, /camara/),
-        rails: homeRails
-          .map((rail) => ({ ...rail, products: inCategories(data, rail.pattern) }))
-          // A single product leaves most of the row empty; the catalog still lists it.
-          .filter((rail) => rail.products.length >= 2),
-      },
-    [data],
-  );
+  const summary = useMemo(() => {
+    if (!data) return data;
+    // One product per slide: two cameras (security and business slides) and one network device.
+    const heroProducts = [
+      ...data
+        .filter((product) => product.category === 'Cámaras IP' && product.stock > 0)
+        .slice(0, 2),
+      data.find(
+        (product) => /^(redes|routers)$/i.test(product.category ?? '') && product.stock > 0,
+      ),
+    ].filter((product): product is (typeof data)[number] => Boolean(product));
+    // What the hero already shows is not repeated in the lists below it.
+    const inHero = new Set(heroProducts.map((product) => product.id));
+    return {
+      categories: groupProducts(data, 'category'),
+      // Real brands of the catalog, most products first; generic or demo labels are not brands.
+      brands: Object.entries(
+        data.reduce<Record<string, number>>((count, product) => {
+          const brand = product.brand?.trim();
+          if (brand && !/^(demo\b|gen[eé]ric|syscon$)/i.test(brand))
+            count[brand] = (count[brand] ?? 0) + 1;
+          return count;
+        }, {}),
+      )
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([brand]) => brand),
+      featured: pickFeatured(data, 4),
+      heroProducts,
+      // Security cameras, in stock first and then from the lowest price.
+      cameras: inCategories(data, /camara/).filter((product) => !inHero.has(product.id)),
+      rails: homeRails
+        .map((rail) => ({
+          ...rail,
+          products: inCategories(data, rail.pattern).filter((product) => !inHero.has(product.id)),
+        }))
+        // A single product leaves most of the row empty; the catalog still lists it.
+        .filter((rail) => rail.products.length >= 2),
+    };
+  }, [data]);
 
   return (
     <div className="container home">
