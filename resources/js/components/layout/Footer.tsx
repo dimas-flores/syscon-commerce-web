@@ -81,7 +81,11 @@ export function Footer() {
             {hasWhatsapp && (
               <li>
                 <img src={whatsappIcon} alt="" />
-                <a href={company.whatsappHref} target="_blank" rel="noreferrer">
+                <a
+                  href={`${company.whatsappHref}?text=${encodeURIComponent('Hola, quisiera hacer una consulta.')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   WhatsApp: {company.whatsappLabel}
                 </a>
               </li>

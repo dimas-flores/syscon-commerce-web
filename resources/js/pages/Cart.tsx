@@ -5,11 +5,12 @@ import { OrderSummary } from '../components/cart/OrderSummary';
 import { PageHero, PageSection } from '../components/layout/PageHero';
 import { useCartReview } from '../hooks/useCartReview';
 import { useShop } from '../state';
-import { Empty } from '../ui';
 import { AccountLayout } from '../components/account/AccountLayout';
 import { useAccountPath } from '../hooks/useAccountPath';
 import { ShoppingBackLink } from '../components/shared/ShoppingBackLink';
 import { useQuote } from '../lib/quote';
+import { api } from '../services/api';
+import { Empty, useData } from '../ui';
 
 const hero = (
   <PageHero title="Carrito de compras" text="Revisa tus productos antes de continuar al pago." />
@@ -31,6 +32,11 @@ export function Cart({ account = false }: { account?: boolean }) {
   const { issues, checking, error } = useCartReview();
   const [confirmClear, setConfirmClear] = useState(false);
   const quote = useQuote();
+  const methods = useData(api.paymentMethods);
+  const hours = methods.data?.reservationHours;
+  const reservationNote = hours
+    ? `Al crear tu pedido reservamos tus productos por ${hours} horas. El precio final se confirma en ese momento.`
+    : undefined;
   const navigate = useNavigate();
   const quoteCart = () => {
     for (const line of cart) quote.add(line.product, line.quantity);
@@ -113,7 +119,7 @@ export function Cart({ account = false }: { account?: boolean }) {
           </ul>
         </PageSection>
         <PageSection title="Resumen de compra" soft>
-          <OrderSummary lines={cart}>
+          <OrderSummary lines={cart} note={reservationNote}>
             {!user && (
               <p className="flow-note">
                 Puedes comprar sin crear una cuenta; solo te pedimos tus datos de contacto.

@@ -177,7 +177,7 @@ export const api = {
   /** MANUAL returns the order's existing request; a gateway reuses its pending attempt or opens a new one. */
   createPayment: (orderId: string, provider: 'MANUAL' | 'SANDBOX' | 'MERCADOPAGO' = 'MANUAL') =>
     request<Payment>('/payments', { method: 'POST', body: json({ orderId, provider }) }),
-  paymentMethods: () => request<{ manual: boolean; gateways: string[] }>('/payment-methods'),
+  paymentMethods: () => request<{ manual: boolean; gateways: string[]; reservationHours?: number }>('/payment-methods'),
   payment: (id: string) => request<Payment>(`/payments/${encodeURIComponent(id)}`),
   saveProduct: (product: Omit<Product, 'id'>) =>
     request<Product>('/admin/products', { method: 'POST', body: json(product) }),

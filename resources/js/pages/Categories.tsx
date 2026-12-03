@@ -1,10 +1,9 @@
 import { categoryPhoto } from '../lib/categoryPhoto';
-import { useMemo, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import homeIcon from '../../images/catalog/home.svg';
-import searchButtonIcon from '../../images/catalog/search-button.svg';
 import { ProductImage } from '../components/ProductImage';
-import { ArrowRightIcon, HeadsetIcon, SearchIcon, ShieldIcon } from '../components/icons';
+import { ArrowRightIcon, HeadsetIcon, ShieldIcon } from '../components/icons';
 import { catalogParams, groupProducts } from '../lib/catalog';
 import { api } from '../services/api';
 import { useData, ErrorBox, Loading, Empty } from '../ui';
@@ -18,8 +17,6 @@ const count = (n: number) => `${n} ${n === 1 ? 'producto' : 'productos'}`;
 /** Categories index: tiles per category plus a brand list, fed by the catalog. */
 export function Categories() {
   const { data, loading, error, reload } = useData(api.products);
-  const navigate = useNavigate();
-  const [query, setQuery] = useState('');
   const summary = useMemo(() => {
     const products = data ?? [];
     const categories = groupProducts(products, 'category');
@@ -37,11 +34,6 @@ export function Categories() {
           .slice(0, 4),
     };
   }, [data]);
-  const search = (event: FormEvent) => {
-    event.preventDefault();
-    const value = query.trim();
-    navigate(value ? `/catalogo?${catalogParams.query}=${encodeURIComponent(value)}` : '/catalogo');
-  };
 
   return (
     <div className="categories-page">
@@ -51,7 +43,7 @@ export function Categories() {
             <Link to="/">
               <img src={homeIcon} alt="" /> Inicio
             </Link>
-            <span aria-hidden="true">›</span>
+            <span aria-hidden="true">/</span>
             <span aria-current="page">Categorías</span>
           </nav>
         </div>
@@ -60,23 +52,7 @@ export function Categories() {
       <section className="categories-hero">
         <div className="container">
           <h1>Categorías</h1>
-          <p>Elige una categoría para ver sus productos, o busca por nombre o marca.</p>
-          <form className="categories-search" role="search" onSubmit={search}>
-            <SearchIcon size={20} />
-            <label className="visually-hidden" htmlFor="categories-search">
-              Buscar en el catálogo
-            </label>
-            <input
-              id="categories-search"
-              type="search"
-              placeholder="Buscar categoría, marca o producto..."
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            <button type="submit">
-              <img src={searchButtonIcon} alt="" /> Buscar
-            </button>
-          </form>
+          <p>Elige una categoría para ver sus productos. Para buscar por nombre o marca, usa el buscador de arriba.</p>
         </div>
       </section>
 
