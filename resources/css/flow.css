@@ -19,7 +19,8 @@
 }
 .info-rows > div {
   display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  /* La etiqueta nunca pasa del 40 % del panel: en columnas angostas el valor no se parte letra por letra. */
+  grid-template-columns: minmax(0, min(360px, 40%)) minmax(0, 1fr);
   align-items: center;
   gap: 16px;
   min-height: 50px;
@@ -39,7 +40,7 @@
 .info-rows dd {
   margin: 0;
   color: var(--syscon-text-secondary);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .info-rows .is-success dd {
   color: var(--syscon-brand-primary);
