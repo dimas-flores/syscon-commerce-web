@@ -2874,3 +2874,30 @@ html body main .flow-button:not(.is-secondary):not(.is-soft):not(:disabled) {
 html body .home-product-rail ul { margin-inline: -4px; padding-inline: 4px; }
 /* El morado sobre el azul oscuro del hero contrasta 2,1:1: un borde claro delimita el botón (control ≥3:1). */
 html body .home-carousel .home-hero .home-hero-primary:not(:disabled) { border: 2px solid rgba(255, 255, 255, 0.92) !important; }
+
+/* Estilo «bloques de color» (ui-ux-pro-max · Vibrant & Block-based, llevado a la paleta del logo):
+   un bloque azul de ancho del contenedor como pico del home, titulares de 32 px y más aire entre bloques. */
+@media (min-width: 701px) {
+  html body main .home .home-product-rail h2,
+  html body main .home .home-product-rail-head h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -0.03em; font-family: Rubik, 'Nunito Sans', sans-serif; font-weight: 800; }
+  html body .home .home-block, html body .home .business-security, html body .home .ficon-banner { margin-block: 56px; }
+}
+html body main .home .business-security {
+  background: var(--c-navy-dark, #12306b);
+  color: #fff;
+  border: 0;
+  box-shadow: none;
+  border-radius: 16px;
+}
+html body main .home .business-security h2 { color: #fff; font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; line-height: 1.06; letter-spacing: -0.035em; font-family: Rubik, 'Nunito Sans', sans-serif; }
+html body main .home .business-security-intro p { color: #d6e2f7; font-size: 17px; }
+html body main .home .business-security-steps li { color: #fff; }
+html body main .home .business-security-primary { background: var(--c-cta) !important; color: var(--c-cta-ink) !important; border: 2px solid rgba(255,255,255,.92) !important; }
+html body main .home .business-security-primary:hover { background: var(--c-cta-dark) !important; }
+html body main .home .business-security-secondary { color: #fff; border: 2px solid rgba(255,255,255,.7); }
+html body main .home .business-security-secondary:hover { background: rgba(255,255,255,.12); }
+/* Sectores: columnas con filete superior en vez de tarjetas dentro de la tarjeta. */
+html body main .home .business-security-sectors li { background: transparent; border: 0; border-top: 1px solid rgba(255,255,255,.28); border-radius: 0; box-shadow: none; padding-inline: 0; }
+html body main .home .business-security-sectors strong { color: #fff; }
+html body main .home .business-security-sectors p { color: #c3d3ee; }
+html body main .home .business-security-sectors li > span { background: rgba(255,255,255,.14); color: #fff; }
