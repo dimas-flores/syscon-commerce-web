@@ -33,6 +33,21 @@ class ComplaintGatewayController extends GatewayController
         return $this->reply($this->api->request('POST', '/api/complaints', $data));
     }
 
+    /** Formulario de contacto: público, la API guarda la consulta y avisa a la empresa. */
+    public function contact(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'name' => 'required|string|min:3|max:255',
+            'email' => 'required|email|max:255',
+            'phone' => 'required|string|min:6|max:30',
+            'subject' => 'required|string|max:120',
+            'orderReference' => 'nullable|string|max:100',
+            'message' => 'required|string|min:10|max:3000',
+        ]);
+
+        return $this->reply($this->api->request('POST', '/api/contact', $data));
+    }
+
     public function index(Request $request): JsonResponse
     {
         if ($error = $this->requirePermission('orders:manage')) return $error;

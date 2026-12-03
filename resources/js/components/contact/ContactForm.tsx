@@ -4,6 +4,7 @@ import { ArrowRightIcon, MailIcon } from '../icons';
 import { company } from '../layout/Header';
 import { isEmail } from '../../lib/validation';
 import { storefront } from '../../lib/storefront';
+import { api } from '../../services/api';
 
 const subjects = [
   'Ventas y cotizaciones',
@@ -23,7 +24,7 @@ function projectMessage(project: string) {
   return [`Quisiera una cotización de ${project.slice(0, 200)}.`, ...fields].join('\n');
 }
 
-/** Prepares a message in the visitor's email app; it does not send a request to the API. */
+/** Sends the inquiry to the API, which stores it and notifies the company; mailto is only the fallback. */
 export function ContactForm() {
   const [params] = useSearchParams();
   const [form, setForm] = useState({
@@ -46,6 +47,8 @@ export function ContactForm() {
           : '',
   });
   const [error, setError] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
 
   // Links such as "Cotizar para mi empresa" open the page on the prefilled form.
   useEffect(() => {
@@ -55,13 +58,33 @@ export function ContactForm() {
   const set = (key: keyof typeof form) => (value: string) =>
     setForm((current) => ({ ...current, [key]: value }));
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!isEmail(form.email)) {
       setError('Ingresa un correo electrónico válido.');
       return;
     }
     setError('');
+    setSending(true);
+    try {
+      await api.sendContact({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        subject: form.subject,
+        orderReference: form.order || undefined,
+        message: form.message,
+      });
+      setSent(true);
+      return;
+    } catch {
+      setError('No pudimos enviar tu consulta. Reintenta, o escríbenos por WhatsApp o correo.');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const mailFallback = () => {
     const body = [
       `Nombre: ${form.name}`,
       `Correo: ${form.email}`,
@@ -75,16 +98,30 @@ export function ContactForm() {
     )}&body=${encodeURIComponent(body)}`;
   };
 
+  if (sent)
+    return (
+      <section id="formulario" className="contact-form" aria-labelledby="contact-form-title">
+        <h2 id="contact-form-title">Recibimos tu consulta</h2>
+        <p className="notice success" role="status">
+          Gracias, {form.name.split(' ')[0]}. Te responderemos a {form.email} o al {form.phone}.
+          Si es urgente, escríbenos por WhatsApp.
+        </p>
+        <a className="flow-button" href={company.whatsappHref}>
+          Escribir por WhatsApp
+        </a>
+      </section>
+    );
+
   return (
     <section id="formulario" className="contact-form" aria-labelledby="contact-form-title">
-      <h2 id="contact-form-title">Prepara tu consulta por correo</h2>
+      <h2 id="contact-form-title">Envíanos tu consulta</h2>
       {!storefront.contactsVerified && (
         <p className="flow-note">
           Confirma los datos de contacto antes de compartir información sensible.
         </p>
       )}
       <p className="contact-form-lead">
-        Se abrirá tu aplicación de correo para que revises y envíes el mensaje.
+        Completa tus datos y te responderemos por correo o WhatsApp.
       </p>
       <form onSubmit={submit}>
         <div className="contact-grid">
@@ -173,11 +210,15 @@ export function ContactForm() {
           </p>
         )}
         <div className="contact-submit">
-          <button type="submit">
-            Preparar correo <ArrowRightIcon size={16} />
+          <button type="submit" disabled={sending}>
+            {sending ? 'Enviando…' : 'Enviar consulta'} <ArrowRightIcon size={16} />
           </button>
           <span>
-            <MailIcon size={13} /> Revisa el mensaje antes de enviarlo.
+            <MailIcon size={13} /> También puedes{' '}
+            <button type="button" className="link-button" onClick={mailFallback}>
+              escribirnos desde tu correo
+            </button>
+            .
           </span>
         </div>
       </form>
