@@ -56,21 +56,33 @@ export function ErrorBox({ message, retry }: { message: string; retry?: () => vo
     </div>
   );
 }
-export function Loading() {
+/**
+ * Loading state. `page` fills the screen so the footer does not show and then get pushed down;
+ * `cards` draws product-card shapes for pages that list products. Without either it is a compact
+ * placeholder for a panel or a section inside a page.
+ */
+export function Loading({ page = false, cards = false }: { page?: boolean; cards?: boolean }) {
   return (
-    <div className="loading" role="status">
+    <div className={`loading${page ? ' is-page' : ''}`} role="status">
       <span className="visually-hidden">Cargando…</span>
-      {/* Product-card shapes (photo, name, price) so the page keeps its layout while it loads. */}
-      <div className="loading-skeleton" aria-hidden="true">
-        {[0, 1, 2, 3].map((card) => (
-          <i key={card}>
-            <b />
-            <s />
-            <s />
-            <u />
-          </i>
-        ))}
-      </div>
+      {cards ? (
+        <div className="loading-skeleton" aria-hidden="true">
+          {[0, 1, 2, 3].map((card) => (
+            <i key={card}>
+              <b />
+              <s />
+              <s />
+              <u />
+            </i>
+          ))}
+        </div>
+      ) : (
+        <div className="loading-lines" aria-hidden="true">
+          <s />
+          <s />
+          <s />
+        </div>
+      )}
     </div>
   );
 }
@@ -105,7 +117,7 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <Header />
-      <PageMain>{children}</PageMain>
+      <PageMain className="store-main">{children}</PageMain>
       <Footer />
       <WhatsappButton />
     </>
@@ -117,7 +129,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   if (loadingUser)
     return (
       <div className="container page">
-        <Loading />
+        <Loading page />
       </div>
     );
   return user ? (

@@ -76,7 +76,7 @@ const NotFound = lazy(() =>
 function StoreRoutes() {
   return (
     <Layout>
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<Loading page cards />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/catalogo" element={<Catalog />} />
@@ -140,7 +140,7 @@ function App() {
         <RouteMeta />
         <IdleSession />
         <AddToCartProvider>
-          <Suspense fallback={<Loading />}>
+          <Suspense fallback={<Loading page cards />}>
             <PasswordGate>
               <Routes>
                 {/* The backoffice has its own layout, separate from the public store. */}

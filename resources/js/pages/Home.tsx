@@ -100,7 +100,7 @@ export function Home() {
       <TrustStrip />
       {summary && <BrandStrip brands={summary.brands} />}
       {loading ? (
-        <Loading />
+        <Loading page cards />
       ) : error ? (
         <ErrorBox message={error} retry={reload} />
       ) : summary && data?.length ? (

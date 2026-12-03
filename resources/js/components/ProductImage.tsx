@@ -21,11 +21,16 @@ export function ProductImage({
   sizes?: string;
 }) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
+  // The 450 px copy of a stock photo may not exist where the photo is hosted: on the first error
+  // retry with the full photo alone, and show the category icon only if that fails too.
+  const [noSmallFor, setNoSmallFor] = useState<string | null>(null);
   const source = product.imageUrl;
   const reference = isReferencePhoto(source);
   // Stock photos come in two widths: phones and cards do not need to download the 900 px one.
   const small =
-    reference && source?.endsWith('.webp') ? source.replace(/\.webp$/, '-450.webp') : null;
+    reference && source?.endsWith('.webp') && noSmallFor !== source
+      ? source.replace(/\.webp$/, '-450.webp')
+      : null;
   return source && failedSource !== source ? (
     <>
       <img
@@ -35,7 +40,7 @@ export function ProductImage({
         alt={product.name}
         loading={loading}
         className={reference ? 'is-reference-photo' : undefined}
-        onError={() => setFailedSource(source)}
+        onError={() => (small ? setNoSmallFor(source) : setFailedSource(source))}
       />
     </>
   ) : (

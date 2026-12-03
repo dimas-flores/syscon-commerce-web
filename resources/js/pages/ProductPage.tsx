@@ -93,7 +93,7 @@ export function ProductPage() {
   if (loading)
     return (
       <div className="container page">
-        <Loading />
+        <Loading page />
       </div>
     );
   if (error || !data || !data.active)

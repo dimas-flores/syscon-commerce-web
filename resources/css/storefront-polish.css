@@ -3129,3 +3129,33 @@ html body .catalog-card-title { overflow-wrap: anywhere; }
 html body .breadcrumb { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 0 4px; min-width: 0; }
 html body .breadcrumb > * { flex-shrink: 0; }
 html body .breadcrumb .breadcrumb-current { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* code-review: arreglos de la revisión del 2026-12-03. */
+/* Compra sin cuenta: la frase de términos es una oración, no una fila flex de la casilla que había antes. */
+html body .guest-form .guest-terms-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--c-text); }
+html body .guest-form .guest-terms-note a { color: var(--c-sky-text); }
+/* Cajón de filtros: en reposo sin transform, así «Ver N productos» (position: fixed) queda fijo abajo
+   y no se mueve con la lista; solo la entrada anima desde abajo. */
+@media (prefers-reduced-motion: no-preference) {
+  html body .catalog-side.is-open { transform: none; }
+}
+/* La carga de pantalla completa es solo para páginas; dentro de un panel la carga es compacta. */
+html body .loading[role='status'] { min-height: 0; padding: 16px 0; }
+html body .loading[role='status'].is-page { min-height: 100dvh; padding: 24px 0; }
+html body .loading-lines { display: grid; gap: 10px; max-width: 420px; }
+html body .loading-lines s { display: block; height: 12px; border-radius: 6px; text-decoration: none; background: #eef2f7; animation: skeleton-pulse 1.2s ease-in-out infinite alternate; }
+html body .loading-lines s:nth-child(2) { width: 80%; }
+html body .loading-lines s:nth-child(3) { width: 55%; }
+@media (prefers-reduced-motion: reduce) { html body .loading-lines s { animation: none; } }
+/* El alto mínimo de pantalla es solo para la tienda; no para el panel, la cuenta ni el ingreso. */
+html body main#contenido { min-height: 0; }
+html body main#contenido.store-main { min-height: 100dvh; }
+/* El punto verde «en vivo» es solo para productos en stock, no para planes «Según cobertura». */
+html body .catalog-card-chip:not(.is-in)::before { content: none; }
+/* Miga de pan: la categoría también se acorta con «…» si no cabe; el producto conserva al menos un trozo. */
+html body .breadcrumb > a:last-of-type { flex-shrink: 1; min-width: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body .breadcrumb .breadcrumb-current { min-width: 4ch; }
+/* Contraste WCAG AA (4.5:1): marcas en el color de texto y WhatsApp en un verde más oscuro. */
+html body .home-brands a { color: var(--c-text); }
+html body .whatsapp-button { background: #0e7a40; }
+@media (hover: hover) and (pointer: fine) { html body .whatsapp-button:hover { background: #0b6535; } }

@@ -62,7 +62,9 @@ export function CatalogCard({ product }: { product: Product }) {
         <span className="catalog-card-origin" title={origin ?? undefined}>
           {origin}
         </span>
-        <span className={`catalog-card-chip${out ? ' is-out' : low ? ' is-low' : ''}`}>
+        <span
+          className={`catalog-card-chip${isServicePlan(product) ? '' : out ? ' is-out' : low ? ' is-low' : ' is-in'}`}
+        >
           {isServicePlan(product)
             ? 'Según cobertura'
             : out
