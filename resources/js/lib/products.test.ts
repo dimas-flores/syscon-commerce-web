@@ -45,4 +45,9 @@ describe('product form rules', () => {
     expect(isEmail('ventas@gruposyscon.pe')).toBe(true);
     expect(isEmail('ventas@gruposyscon')).toBe(false);
   });
+  it('caps the unit price at the API limit', () => {
+    const product = { ...emptyProduct, sku: 'A', name: 'Cámara', stock: 1 };
+    expect(validateProduct({ ...product, price: 9_999_999.99 }).price).toBeUndefined();
+    expect(validateProduct({ ...product, price: 10_000_000 }).price).toMatch(/9,999,999.99/);
+  });
 });

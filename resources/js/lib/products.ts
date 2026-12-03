@@ -34,6 +34,8 @@ export function validateProduct(input: ProductInput): Partial<Record<keyof Produ
   else if (input.name.length > 255) errors.name = 'Máximo 255 caracteres.';
   if (!Number.isFinite(input.price) || input.price < 0)
     errors.price = 'Ingresa un precio mayor o igual a 0.';
+  // Same cap as the API: a unit price the product card can show whole on a phone.
+  else if (input.price > 9_999_999.99) errors.price = 'El precio máximo es S/ 9,999,999.99.';
   if (!Number.isInteger(input.stock) || input.stock < 0)
     errors.stock = 'Ingresa un número entero mayor o igual a 0.';
   if (input.imageUrl && !isHttpUrl(input.imageUrl))
