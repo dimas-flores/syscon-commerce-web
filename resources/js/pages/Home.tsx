@@ -87,9 +87,15 @@ export function Home() {
           products={summary?.heroProducts.length ? summary.heroProducts : summary?.featured}
           empty={data?.length === 0}
         />
-        {summary && summary.categories.length > 0 && (
-          <CategoryCarousel categories={summary.categories} />
-        )}
+        {summary
+          ? summary.categories.length > 0 && <CategoryCarousel categories={summary.categories} />
+          : // Same height as the category row, so the blocks below don't jump when it arrives.
+            loading && (
+              <div
+                className="home-category-rail home-category-rail-placeholder"
+                aria-hidden="true"
+              />
+            )}
       </div>
       <TrustStrip />
       {summary && <BrandStrip brands={summary.brands} />}
