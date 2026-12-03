@@ -3117,7 +3117,8 @@ html body .add-dialog-product { grid-template-columns: 96px minmax(0, 1fr); }
 html body .add-dialog-product :is(h3, code, p, span) { min-width: 0; overflow-wrap: anywhere; }
 /* 2. Precio: se achica con la tarjeta en vez de salirse; nunca se recorta. */
 html body .catalog-card { container-type: inline-size; }
-html body main :is(.catalog-page, .home, .product-view) .catalog-card .catalog-card-price { font-size: clamp(13px, 10cqi, 22px); overflow-wrap: anywhere; }
+/* Solo los precios largos (S/ 48,999.90 en adelante) se achican con la tarjeta; los normales conservan su tamaño. */
+html body main :is(.catalog-page, .home, .product-view) .catalog-card .catalog-card-price.is-long { font-size: clamp(13px, 10cqi, 22px); overflow-wrap: anywhere; }
 /* 3. Marca en una línea con "…" (el nombre completo va en title); la etiqueta de stock no se encoge. */
 html body .catalog-card-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 6px; min-width: 0; }
 html body .catalog-card-origin { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
