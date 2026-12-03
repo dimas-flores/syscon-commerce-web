@@ -83,7 +83,7 @@ export const infoPages: Record<string, Info> = {
       {
         title: 'Con quién los compartimos',
         paragraphs: [
-          'Solo con quienes hacen posible tu compra: la pasarela de pago, SUNAT para los comprobantes electrónicos y el servicio de entrega.',
+          'Solo con quienes hacen posible tu compra: Mercado Pago para el pago en línea, SUNAT para los comprobantes electrónicos y el servicio de entrega.',
         ],
       },
       {

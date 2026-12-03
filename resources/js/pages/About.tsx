@@ -89,7 +89,7 @@ const reasons = [
   {
     icon: <ReceiptIcon size={18} />,
     title: 'Boleta o factura',
-    text: 'Indica el tipo de comprobante y registra sus datos durante el pedido.',
+    text: 'Indica el tipo de comprobante y registra tus datos durante el pedido.',
   },
   {
     icon: <TruckIcon size={18} />,
