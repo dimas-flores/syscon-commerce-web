@@ -59,9 +59,19 @@ export function CatalogCard({ product }: { product: Product }) {
       </button>
       {quickView && <ProductQuickView product={product} onClose={() => setQuickView(false)} />}
       <div className="catalog-card-meta">
-        <span>{origin}</span>
+        <span className="catalog-card-origin" title={origin ?? undefined}>
+          {origin}
+        </span>
         <span className={`catalog-card-chip${out ? ' is-out' : low ? ' is-low' : ''}`}>
-          {isServicePlan(product) ? 'Según cobertura' : out ? 'Agotado' : low ? `Últimas ${product.stock}` : 'En stock'}
+          {isServicePlan(product)
+            ? 'Según cobertura'
+            : out
+              ? 'Agotado'
+              : low
+                ? product.stock === 1
+                  ? 'Última unidad'
+                  : `Últimas ${product.stock}`
+                : 'En stock'}
         </span>
       </div>
       <Link className="catalog-card-title" to={url} state={returnState} title={product.name}>

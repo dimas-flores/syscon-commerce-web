@@ -228,8 +228,13 @@ export function Catalog() {
         <ErrorBox message={error} retry={reload} />
       ) : !data?.length ? (
         <Empty
-          title="Aún no hay productos publicados"
-          text="El catálogo se mostrará aquí cuando se publiquen productos desde administración."
+          title="Pronto tendremos productos aquí"
+          text="Estamos cargando nuestro catálogo. Mientras tanto, cuéntanos qué necesitas y te cotizamos."
+          action={
+            <Link className="flow-button" to="/contacto#formulario">
+              Escríbenos
+            </Link>
+          }
         />
       ) : (
         <div className="catalog-body">
