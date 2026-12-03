@@ -3095,3 +3095,5 @@ html body .loading[role='status'] { min-height: 100dvh; }
 html body .home-category-rail-placeholder { height: 272px; }
 @media (min-width: 701px) and (max-width: 1023px) { html body .home-category-rail-placeholder { height: 288px; } }
 @media (min-width: 1024px) { html body .home-category-rail-placeholder { height: 270px; } }
+/* El contenido ocupa al menos la pantalla: el pie queda abajo igual mientras carga y cuando la página es corta (carrito vacío). */
+html body main#contenido { min-height: 100dvh; }
