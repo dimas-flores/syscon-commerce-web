@@ -10,6 +10,7 @@
     <meta name="recaptcha-site-key" content="{{ config('services.recaptcha.secret') ? config('services.recaptcha.site_key') : '' }}">
     <meta name="description" content="{{ $seo['description'] ?? 'SYSCON: catálogo y compras de tecnología para empresas.' }}">
     <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light">
     <title>{{ $seo['title'] ?? 'SYSCON Commerce' }}</title>
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48 32x32 16x16">
