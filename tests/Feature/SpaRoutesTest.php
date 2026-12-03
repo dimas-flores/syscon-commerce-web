@@ -28,4 +28,20 @@ class SpaRoutesTest extends TestCase
         $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=utf-8')
             ->assertSee('/catalogo', false)->assertSee('/producto/p-1', false);
     }
+
+    public function test_product_page_carries_its_own_title_and_structured_data(): void
+    {
+        config(['services.java.url' => 'http://java.test']);
+        \Illuminate\Support\Facades\Cache::flush();
+        $id = '11111111-2222-3333-4444-555555555555';
+        Http::fake(['*/api/catalog/products' => Http::response(['success' => true, 'data' => [[
+            'id' => $id, 'sku' => 'sw-gb-08', 'name' => 'Switch Gigabit 8 puertos', 'price' => '89.90', 'stock' => 5,
+            'category' => 'Redes', 'brand' => 'TP-Link', 'imageUrl' => '/images/x.webp', 'specifications' => "Puertos: 8\nVelocidad: Gigabit",
+        ]]], 200)]);
+        $this->get("/producto/$id")->assertOk()
+            ->assertSee('<title>TP-Link Switch Gigabit 8 puertos | SYSCON</title>', false)
+            ->assertSee('application/ld+json', false)
+            ->assertSee('"price":"89.90"', false)
+            ->assertSee('InStock', false);
+    }
 }

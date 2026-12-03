@@ -34,7 +34,58 @@ class SpaController extends Controller
             return response('No encontrado', 404, ['Content-Type' => 'text/plain; charset=utf-8']);
         }
 
-        return response()->view('app', [], preg_match(self::KNOWN, $path) ? 200 : 404);
+        $known = preg_match(self::KNOWN, $path);
+
+        return response()->view('app', ['seo' => $known ? $this->seo($path, app(JavaApi::class)) : null], $known ? 200 : 404);
+    }
+
+    /** Page title, description and structured data sent in the HTML itself, so crawlers do not depend on JavaScript. */
+    private function seo(string $path, JavaApi $api): ?array
+    {
+        if (! preg_match('#^/producto/([0-9a-f-]{36})$#i', $path, $m)) {
+            return null;
+        }
+        $products = Cache::remember('seo.products', 300, function () use ($api) {
+            $result = $api->request('GET', '/api/catalog/products');
+
+            return $result['status'] === 200 ? ($result['body']['data'] ?? []) : [];
+        });
+        $product = collect($products)->firstWhere('id', $m[1]);
+        if (! $product) {
+            return null;
+        }
+        $base = rtrim(config('app.url') ?: request()->getSchemeAndHttpHost(), '/');
+        $brand = $product['brand'] ?? null;
+        $brand = $brand && ! preg_match('/^(demo\b|gen[eé]rico$)/i', trim($brand)) ? $brand : null;
+        $specs = collect(preg_split('/\r?\n/', (string) ($product['specifications'] ?? '')))
+            ->map(fn ($l) => trim($l))->filter()->take(3)->implode('. ');
+        $price = number_format((float) $product['price'], 2, '.', '');
+        $title = trim(($brand ? "$brand " : '').$product['name']).' | SYSCON';
+        $description = trim($product['name'].($product['category'] ? ' en '.$product['category'] : '')
+            .". Precio S/ $price, retiro en tienda gratis en Juliaca. ".$specs);
+        $image = $product['imageUrl'] ?? null;
+        if ($image && ! preg_match('#^https?://#', $image)) {
+            $image = $base.'/'.ltrim($image, '/');
+        }
+        $data = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Product',
+            'name' => $product['name'],
+            'sku' => $product['sku'] ?? null,
+            'category' => $product['category'] ?? null,
+            'brand' => $brand ? ['@type' => 'Brand', 'name' => $brand] : null,
+            'image' => $image,
+            'description' => $description,
+            'offers' => [
+                '@type' => 'Offer',
+                'url' => $base.$path,
+                'priceCurrency' => 'PEN',
+                'price' => $price,
+                'availability' => ((int) ($product['stock'] ?? 0)) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            ],
+        ]);
+
+        return ['title' => $title, 'description' => mb_substr($description, 0, 300), 'image' => $image, 'jsonld' => $data];
     }
 
     public function sitemap(JavaApi $api): Response
