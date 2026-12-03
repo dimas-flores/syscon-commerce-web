@@ -2787,7 +2787,7 @@ img.is-reference-photo {
 
 /* Aviso de modalidad de venta, antes de que el cliente llene el carrito. */
 .home-pickup-note {
-  margin: 12px 0 0;
+  margin: 12px 0 16px;
   padding: 10px 14px;
   border: 1px solid var(--syscon-border-default);
   border-radius: 10px;
