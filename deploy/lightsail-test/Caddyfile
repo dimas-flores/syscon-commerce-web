@@ -1,4 +1,14 @@
 3-148-233-186.sslip.io {
+    # Comprime texto (JS, CSS, HTML, JSON): el JavaScript baja de ~334 KB a ~100 KB por el aire.
+    encode zstd gzip
+
+    # Archivos con huella en el nombre (cambian de nombre cuando cambian de contenido): un año de caché.
+    @hashed path /build/assets/*
+    header @hashed Cache-Control "public, max-age=31536000, immutable"
+    # Fotos de producto y de la tienda: un día, para que un cambio de foto se vea pronto.
+    @photos path /images/* /favicon.ico /icon-192.png /apple-touch-icon.png /og-image.png
+    header @photos Cache-Control "public, max-age=86400"
+
     @mp path /payments/mercadopago/return /api/payments/webhooks/mercadopago
     handle @mp {
         reverse_proxy api:8000

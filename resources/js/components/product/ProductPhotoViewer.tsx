@@ -36,7 +36,12 @@ export function ProductPhotoViewer({ product }: { product: Product }) {
         }}
         onPointerLeave={(event) => event.currentTarget.classList.remove('is-magnifying')}
       >
-        <ProductImage key={source} product={displayed} loading="eager" />
+        <ProductImage
+          key={source}
+          product={displayed}
+          loading="eager"
+          sizes="(max-width: 700px) 100vw, 560px"
+        />
         {source && (
           <>
             <button

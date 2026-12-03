@@ -55,6 +55,7 @@ export function ProductQuickView({ product, onClose }: { product: Product; onClo
               key={selected}
               product={selected === 0 ? product : { ...product, imageUrl: photos[selected] }}
               loading="eager"
+              sizes="(max-width: 700px) 90vw, 420px"
             />
           </div>
           <ProductGalleryThumbs photos={photos} selected={selected} onSelect={setSelected} />
