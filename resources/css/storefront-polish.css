@@ -2843,6 +2843,32 @@ html body .button-primary.accent-action:hover:not(:disabled) {
 html body .home-carousel .home-hero .home-hero-primary img { filter: none; }
 html body :is(.catalog-card-add, .home-carousel .home-hero .home-hero-primary, .business-security-primary):not(:disabled),
 html body main .flow-button:not(.is-secondary):not(.is-soft):not(:disabled) {
-  box-shadow: 0 6px 16px -6px rgba(255, 90, 31, 0.65);
+  box-shadow: 0 2px 0 rgba(15, 28, 51, 0.18), 0 8px 18px -10px rgba(15, 28, 51, 0.5);
   font-weight: 800;
 }
+
+/* Hero a escala completa (impeccable · bolder): el titular es el pico de la página, el botón naranja el único foco.
+   Se calla lo que lo rodea: texto de apoyo más corto y el enlace secundario sin caja. */
+@media (min-width: 701px) {
+  html body .home-carousel .home-hero { min-height: 500px; padding-block: 56px 96px; }
+  html body .home-carousel .home-hero h1,
+  html body .home-carousel .home-hero h2 {
+    font-family: Rubik, 'Nunito Sans', sans-serif;
+    font-size: clamp(40px, 4.6vw, 62px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    max-width: 14ch;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  html body .home-carousel .home-hero-copy > p { font-size: 18px; line-height: 1.55; max-width: 46ch; color: #e6edf8; }
+  html body .home-carousel .home-hero .home-hero-primary { min-height: 56px; padding-inline: 28px; font-size: 17px; }
+  html body .home-carousel .home-hero .home-hero-secondary { font-size: 16px; }
+}
+@media (max-width: 700px) {
+  html body .home-carousel .home-hero h1,
+  html body .home-carousel .home-hero h2 { font-size: clamp(30px, 8.4vw, 36px); font-weight: 800; line-height: 1.08; }
+}
+/* Carruseles de producto: mismo margen a ambos lados para que no se recorten los bordes de las tarjetas. */
+html body .home-product-rail ul { margin-inline: -4px; padding-inline: 4px; }
