@@ -16,7 +16,7 @@ const costLabel = (cost: number | null, method: DeliveryMethod) =>
 
 /** Home delivery the store does not sell online yet is still arranged by WhatsApp. */
 const shippingInquiry = `${storefront.company.whatsappHref}?text=${encodeURIComponent(
-  'Hola, quisiera consultar el envío a domicilio de mi pedido. Mi dirección es: ',
+  'Hola, quisiera consultar el costo de envío de mi pedido.',
 )}`;
 
 /** Pickup or home delivery, with the costs the platform publishes, and the contact who receives. */
