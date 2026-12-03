@@ -5,6 +5,10 @@ import { company } from '../layout/Header';
 import { isEmail } from '../../lib/validation';
 import { api, ApiError } from '../../services/api';
 
+type FieldKey = 'subject' | 'name' | 'phone' | 'email' | 'contact' | 'message';
+/** Order of the fields on screen: focus goes to the first one that needs fixing. */
+const fieldOrder: FieldKey[] = ['subject', 'name', 'phone', 'email', 'contact', 'message'];
+
 const subjects = [
   'Ventas y cotizaciones',
   'Soporte técnico',
@@ -32,7 +36,7 @@ export function ContactForm() {
     phone: '',
     order: params.get('pedido')?.slice(0, 100) ?? '',
     subject:
-      params.has('producto') || params.has('proyecto')
+      params.has('producto') || params.has('proyecto') || params.has('busqueda')
         ? subjects[0]
         : params.has('pedido')
           ? subjects[2]
@@ -41,11 +45,15 @@ export function ContactForm() {
       ? `Quisiera consultar sobre ${params.get('producto')?.slice(0, 200)} (SKU: ${params.get('sku')?.slice(0, 100) ?? 'por consultar'}).`
       : params.has('proyecto')
         ? projectMessage(params.get('proyecto') ?? '')
-        : params.has('pedido')
-          ? 'Quisiera consultar sobre el estado de mi pedido.'
-          : '',
+        : params.has('busqueda')
+          ? `Busco «${params.get('busqueda')?.slice(0, 120)}» y no lo encontré en el catálogo. ¿Me ayudan a conseguirlo?`
+          : params.has('pedido')
+            ? 'Quisiera consultar sobre el estado de mi pedido.'
+            : '',
   });
   const [error, setError] = useState('');
+  // One message under each field that needs fixing; `contact` is "phone or e-mail".
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -54,24 +62,45 @@ export function ContactForm() {
     if (window.location.hash === '#formulario')
       document.getElementById('formulario')?.scrollIntoView({ block: 'start' });
   }, []);
-  const set = (key: keyof typeof form) => (value: string) =>
+  const set = (key: keyof typeof form) => (value: string) => {
     setForm((current) => ({ ...current, [key]: value }));
+    setFieldErrors((current) => {
+      const next = { ...current, [key]: undefined };
+      if (key === 'phone' || key === 'email') next.contact = undefined;
+      return next;
+    });
+  };
+  const invalid = (key: FieldKey) => ({
+    'aria-invalid': fieldErrors[key] ? true : undefined,
+    'aria-describedby': fieldErrors[key] ? `contact-${key}-error` : undefined,
+  });
+  const fieldError = (key: FieldKey) =>
+    fieldErrors[key] && (
+      <small className="field-error" id={`contact-${key}-error`}>
+        {fieldErrors[key]}
+      </small>
+    );
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     const email = form.email.trim();
     const phoneDigits = form.phone.replace(/\D/g, '');
+    const found: Partial<Record<FieldKey, string>> = {};
+    if (!form.subject) found.subject = 'Elige un motivo.';
+    if (form.name.trim().length < 3) found.name = 'Escribe tu nombre (al menos 3 letras).';
     // One way to answer is enough: WhatsApp or e-mail, whichever the visitor uses.
-    if (!email && !phoneDigits) {
-      setError('Déjanos tu celular o tu correo para poder responderte.');
-      return;
-    }
-    if (email && !isEmail(email)) {
-      setError('Revisa el correo: parece incompleto.');
-      return;
-    }
-    if (form.phone.trim() && phoneDigits.length < 6) {
-      setError('Revisa el celular: parece incompleto.');
+    if (!email && !phoneDigits)
+      found.contact = 'Déjanos tu celular o tu correo para poder responderte.';
+    if (form.phone.trim() && phoneDigits.length < 6)
+      found.phone = 'Revisa el celular: parece incompleto.';
+    if (email && !isEmail(email)) found.email = 'Revisa el correo: parece incompleto.';
+    if (form.message.trim().length < 10)
+      found.message = 'Cuéntanos un poco más (al menos 10 caracteres).';
+    setFieldErrors(found);
+    const first = fieldOrder.find((key) => found[key]);
+    if (first) {
+      setError('');
+      document.getElementById(`contact-${first === 'contact' ? 'phone' : first}`)?.focus();
       return;
     }
     setError('');
@@ -139,13 +168,16 @@ export function ContactForm() {
       <p className="contact-form-lead">
         Completa tus datos y te responderemos por correo o WhatsApp.
       </p>
-      <form onSubmit={submit}>
+      {/* noValidate: every field shows its own message below it instead of the browser bubble. */}
+      <form onSubmit={submit} noValidate>
         <label>
           <span>
             Motivo <em>*</em>
           </span>
           <select
+            id="contact-subject"
             required
+            {...invalid('subject')}
             value={form.subject}
             onChange={(event) => set('subject')(event.target.value)}
           >
@@ -156,6 +188,7 @@ export function ContactForm() {
               <option key={subject}>{subject}</option>
             ))}
           </select>
+          {fieldError('subject')}
         </label>
         <div className="contact-grid">
           <label>
@@ -163,7 +196,9 @@ export function ContactForm() {
               Nombre <em>*</em>
             </span>
             <input
+              id="contact-name"
               required
+              {...invalid('name')}
               minLength={3}
               maxLength={255}
               value={form.name}
@@ -171,10 +206,13 @@ export function ContactForm() {
               placeholder="Nombre y apellido"
               autoComplete="name"
             />
+            {fieldError('name')}
           </label>
           <label>
             <span>Celular o WhatsApp</span>
             <input
+              id="contact-phone"
+              {...invalid(fieldErrors.phone ? 'phone' : 'contact')}
               type="tel"
               inputMode="tel"
               minLength={6}
@@ -184,10 +222,13 @@ export function ContactForm() {
               placeholder="9XX XXX XXX"
               autoComplete="tel"
             />
+            {fieldError('phone')}
           </label>
           <label>
             <span>Correo</span>
             <input
+              id="contact-email"
+              {...invalid(fieldErrors.email ? 'email' : 'contact')}
               type="email"
               maxLength={255}
               value={form.email}
@@ -195,6 +236,7 @@ export function ContactForm() {
               placeholder="tucorreo@ejemplo.com"
               autoComplete="email"
             />
+            {fieldError('email')}
           </label>
           {(form.order || /pedido|factura/i.test(form.subject)) && (
             <label>
@@ -209,14 +251,22 @@ export function ContactForm() {
             </label>
           )}
         </div>
-        <p className="contact-form-hint">
-          Deja tu celular, tu correo o los dos: con uno basta para responderte.
-        </p>
+        {fieldErrors.contact ? (
+          <p className="contact-form-hint field-error" id="contact-contact-error">
+            {fieldErrors.contact}
+          </p>
+        ) : (
+          <p className="contact-form-hint">
+            Deja tu celular, tu correo o los dos: con uno basta para responderte.
+          </p>
+        )}
         <label>
           <span>
             Mensaje <em>*</em>
           </span>
           <textarea
+            id="contact-message"
+            {...invalid('message')}
             required
             minLength={10}
             maxLength={3000}
@@ -225,6 +275,7 @@ export function ContactForm() {
             onChange={(event) => set('message')(event.target.value)}
             placeholder="Ej. Necesito 4 cámaras para mi tienda en Juliaca"
           />
+          {fieldError('message')}
         </label>
         <div className="contact-submit">
           <button type="submit" disabled={sending}>

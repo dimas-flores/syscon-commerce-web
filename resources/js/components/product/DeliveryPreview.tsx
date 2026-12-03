@@ -34,7 +34,7 @@ export function DeliveryPreview({ showTitle = true }: { showTitle?: boolean }) {
             <div>
               <TruckIcon size={19} />
               <span>Envío a domicilio</span>
-              <strong>{delivery === null ? 'No disponible por ahora' : price(delivery)}</strong>
+              <strong>{delivery === null ? 'Sujeto a coordinación' : price(delivery)}</strong>
             </div>
           </div>
           <details className="delivery-location-details">

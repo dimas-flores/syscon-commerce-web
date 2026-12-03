@@ -1,11 +1,23 @@
 import { deliveryMethodLabels, deliveryCost, type DeliveryForm } from '../../lib/delivery';
 import { money } from '../../state';
+import { storefront } from '../../lib/storefront';
 import type { DeliveryMethod, DeliveryOptions } from '../../types';
 
 type Errors = Partial<Record<keyof DeliveryForm, string>>;
 
-const costLabel = (cost: number | null) =>
-  cost === null ? 'No disponible' : cost === 0 ? 'Gratis' : money(cost);
+const costLabel = (cost: number | null, method: DeliveryMethod) =>
+  cost === null
+    ? method === 'DELIVERY'
+      ? 'A coordinar'
+      : 'No disponible'
+    : cost === 0
+      ? 'Gratis'
+      : money(cost);
+
+/** Home delivery the store does not sell online yet is still arranged by WhatsApp. */
+const shippingInquiry = `${storefront.company.whatsappHref}?text=${encodeURIComponent(
+  'Hola, quisiera consultar el envío a domicilio de mi pedido. Mi dirección es: ',
+)}`;
 
 /** Pickup or home delivery, with the costs the platform publishes, and the contact who receives. */
 export function DeliveryFields({
@@ -44,7 +56,7 @@ export function DeliveryFields({
         ? options.delivery.areas
           ? 'Cobertura: ' + options.delivery.areas
           : 'Llevamos tu pedido a la dirección que indiques.'
-        : 'No disponible por ahora.',
+        : 'Envío a domicilio sujeto a coordinación: consúltanos el costo antes de pagar.',
       enabled: Boolean(options?.delivery.enabled),
     },
   ];
@@ -73,7 +85,7 @@ export function DeliveryFields({
               <strong>
                 {deliveryMethodLabels[choice.value]}
                 <em className="billing-option-cost">
-                  {options ? costLabel(deliveryCost(choice.value, options)) : '…'}
+                  {options ? costLabel(deliveryCost(choice.value, options), choice.value) : '…'}
                 </em>
               </strong>
               {choice.text}
@@ -81,6 +93,12 @@ export function DeliveryFields({
           </label>
         ))}
       </div>
+      {options && !options.delivery.enabled && (
+        <a className="delivery-consult" href={shippingInquiry} target="_blank" rel="noopener">
+          Consultar envío
+          <span className="visually-hidden"> por WhatsApp (se abre en otra pestaña)</span>
+        </a>
+      )}
       {fieldError('method')}
       <p className="flow-note">
         Usaremos el celular para coordinar la entrega o el retiro de tu pedido.

@@ -44,9 +44,11 @@ export function BillingFields({
       onChange({ name: info.name ?? form.name, address: info.address ?? '' });
       setLookup({ busy: false, text: rucStatusText(info), warn: info.active === false });
     } catch (e) {
+      // The API reason (SUNAT down, not found) is secondary: what to do next comes first.
+      void e;
       setLookup({
         busy: false,
-        text: `${(e as Error).message} Puedes escribir la razón social.`,
+        text: 'No pudimos consultar el RUC. Ingresa manualmente la razón social.',
         warn: true,
       });
     }
@@ -96,6 +98,17 @@ export function BillingFields({
               {...fieldProps('documentNumber')}
             />
             {fieldError('documentNumber')}
+            {/* Why the lookup is off, said while typing instead of a silent disabled button. */}
+            {!errors.documentNumber && ruc.length > 0 && ruc.length !== 11 && (
+              <small className="field-hint" id="billing-ruc-hint" role="status">
+                El RUC debe tener 11 dígitos{ruc.length < 11 ? ` (llevas ${ruc.length})` : ''}.
+              </small>
+            )}
+            {!errors.documentNumber && ruc.length === 11 && !isValidRuc(ruc) && (
+              <small className="field-error" role="status">
+                Revisa el RUC: el último dígito no coincide.
+              </small>
+            )}
             <button
               type="button"
               className="link-button"
