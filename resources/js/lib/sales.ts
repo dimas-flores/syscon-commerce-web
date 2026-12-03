@@ -25,11 +25,11 @@ export type OnlineGateway = 'MERCADOPAGO' | 'SANDBOX';
 /** Online gateway the order page offers: the real one when enabled, otherwise the test one. */
 export function onlineGateway(
   gateways: string[] | undefined,
-): { provider: OnlineGateway; label: string } | null {
+): { provider: OnlineGateway; label: string; name: string } | null {
   if (gateways?.includes('MERCADOPAGO'))
-    return { provider: 'MERCADOPAGO', label: 'Pagar con Mercado Pago' };
+    return { provider: 'MERCADOPAGO', label: 'Pagar con Mercado Pago', name: 'Mercado Pago' };
   if (gateways?.includes('SANDBOX'))
-    return { provider: 'SANDBOX', label: 'Pagar en línea (pasarela de prueba)' };
+    return { provider: 'SANDBOX', label: 'Pagar en línea (pasarela de prueba)', name: 'la pasarela de prueba' };
   return null;
 }
 

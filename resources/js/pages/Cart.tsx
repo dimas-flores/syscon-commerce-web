@@ -115,7 +115,9 @@ export function Cart({ account = false }: { account?: boolean }) {
         <PageSection title="Resumen de compra" soft>
           <OrderSummary lines={cart}>
             {!user && (
-              <p className="flow-note">Inicia sesión para continuar. Conservaremos tu carrito.</p>
+              <p className="flow-note">
+                Puedes comprar sin crear una cuenta; solo te pedimos tus datos de contacto.
+              </p>
             )}
             {issues.size > 0 && (
               <p className="notice error" role="alert">
@@ -136,7 +138,7 @@ export function Cart({ account = false }: { account?: boolean }) {
                 to="/checkout"
                 state={{ cartPath: accountPath('/carrito') }}
               >
-                {user ? 'Continuar con la compra' : 'Iniciar sesión para continuar'}
+                Continuar con mi compra
               </Link>
             )}
             <button type="button" className="link-button cart-quote" onClick={quoteCart}>

@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react';
 const faqs = [
   {
     q: '¿Cómo puedo comprar y solicitar una factura con mi RUC?',
-    a: 'Agrega los productos al carrito e inicia sesión. En el checkout elige boleta o factura, registra los datos y confirma el pedido. Luego podrás consultar el estado del comprobante desde tu cuenta.',
+    a: 'Agrega los productos al carrito y continúa con tu compra; no necesitas cuenta. Al finalizar la compra elige boleta o factura, registra los datos y confirma el pedido. Luego podrás consultar el estado del pedido y del comprobante con el enlace que te enviamos por correo.',
   },
   {
     q: '¿Qué métodos de pago aceptan en la tienda virtual?',
-    a: 'El checkout muestra los medios habilitados: pago manual y, cuando está disponible, pago en línea. Un asesor verifica los pagos manuales; la pasarela confirma los pagos en línea.',
+    a: 'Al finalizar la compra se muestran los medios habilitados: pago manual y, cuando está disponible, pago en línea. Un asesor verifica los pagos manuales; la pasarela confirma los pagos en línea.',
   },
   {
     q: '¿Cómo y en cuánto tiempo recibo mi producto?',

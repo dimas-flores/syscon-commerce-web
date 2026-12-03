@@ -95,7 +95,7 @@ const reasons = [
   {
     icon: <TruckIcon size={18} />,
     title: 'Opciones de entrega',
-    text: 'Consulta las modalidades habilitadas en el checkout y sigue tu pedido desde tu cuenta.',
+    text: 'Consulta las modalidades habilitadas al finalizar la compra y sigue tu pedido desde tu cuenta.',
   },
   {
     icon: <TagIcon size={18} />,

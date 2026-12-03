@@ -189,7 +189,7 @@ export function ProductPage() {
               <p className="product-price-note">
                 {plan
                   ? 'Precio mensual. El servicio lo brinda Ficon, empresa aliada.'
-                  : 'Precio por unidad. La entrega se elige en el checkout.'}
+                  : 'Precio por unidad. La entrega se elige al finalizar la compra.'}
               </p>
               {lengths.length > 0 && (
                 <fieldset className="product-lengths">

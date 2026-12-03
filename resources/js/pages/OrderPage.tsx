@@ -260,7 +260,7 @@ export function OrderPage() {
                     <p className="flow-note">
                       {gateway
                         ? methods.data?.manual
-                          ? 'Paga en línea o coordina el pago con un asesor.'
+                          ? 'Paga en línea ahora o pide que un asesor te contacte para coordinar el pago.'
                           : 'Paga en línea con la pasarela disponible. El estado se actualizará cuando se confirme el pago.'
                         : 'Coordina el pago con un asesor. Conserva el identificador de tu solicitud.'}
                       {data.expiresAt &&
@@ -285,7 +285,7 @@ export function OrderPage() {
                       disabled={busy}
                       onClick={requestPayment}
                     >
-                      {busy ? 'Procesando…' : 'Pagar con un asesor'}
+                      {busy ? 'Procesando…' : gateway ? 'Prefiero que un asesor me contacte' : 'Pagar con un asesor'}
                     </button>
                   )}
                 </>

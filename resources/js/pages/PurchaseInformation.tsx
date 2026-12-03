@@ -110,7 +110,7 @@ export function PurchaseInformation() {
               <span className="purchase-disclosure-icon" aria-hidden="true" />
             </summary>
             <div className="purchase-information-body">
-              <p>Para factura, registra tu RUC y los datos de facturación en el checkout.</p>
+              <p>Para factura, registra tu RUC y los datos de facturación al finalizar la compra.</p>
               <p>
                 Descarga el comprobante desde tu pedido cuando esté disponible. Es distinto del
                 recibo de la pasarela.
