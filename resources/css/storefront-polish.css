@@ -3040,3 +3040,17 @@ html body .contact-info small { font-size: 12px; line-height: 16px; }
   html body .store-footer-about-link { display: inline-flex; align-items: center; min-height: 44px; }
   html body .home-brands ul { gap: 0 24px; }
 }
+
+/* Esqueleto de carga con forma de tarjeta de producto; reserva alto para que el pie no salte. */
+html body .loading[role='status'] { min-height: 70vh; padding: 24px 0; }
+html body .loading-skeleton { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
+html body .loading-skeleton i { display: flex; flex-direction: column; gap: 10px; height: auto; padding: 12px; border: 1px solid rgba(17, 24, 39, 0.08); border-radius: 12px; background: #fff; }
+html body .loading-skeleton :is(b, s, u) { display: block; border-radius: 6px; text-decoration: none; background: linear-gradient(90deg, #eef2f7 0%, #f6f8fb 50%, #eef2f7 100%) 0 0 / 200% 100%; animation: skeleton-shine 1.4s ease-in-out infinite; }
+html body .loading-skeleton b { aspect-ratio: 1 / 1; border-radius: 8px; }
+html body .loading-skeleton s { height: 12px; }
+html body .loading-skeleton s + s { width: 65%; }
+html body .loading-skeleton u { width: 45%; height: 20px; margin-top: 6px; }
+@keyframes skeleton-shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { html body .loading-skeleton :is(b, s, u) { animation: none; } }
+@media (max-width: 900px) { html body .loading-skeleton { grid-template-columns: repeat(3, minmax(0, 1fr)); } html body .loading-skeleton i:nth-child(4) { display: none; } }
+@media (max-width: 700px) { html body .loading-skeleton { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } html body .loading-skeleton i:not(:first-child) { display: flex; } }
