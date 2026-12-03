@@ -27,7 +27,6 @@ import { useData } from '../ui';
 import { company } from '../components/layout/Header';
 import '../../css/about.css';
 
-const count = new Intl.NumberFormat('es-PE');
 
 const businessLines = [
   {
@@ -148,27 +147,27 @@ export function About() {
   const stats = [
     {
       icon: <BuildingIcon size={22} />,
-      tag: 'Catálogo',
-      value: count.format(products.length),
-      label: 'Productos publicados en catálogo',
-    },
-    {
-      icon: <BoxIcon size={22} />,
-      tag: 'Asesoría',
-      value: 'Consulta',
-      label: 'Condiciones y respaldo por producto',
+      tag: 'Empresa',
+      value: 'Grupo Syscon S.A.C.',
+      label: `RUC ${company.ruc}`,
     },
     {
       icon: <GridIcon size={22} />,
-      tag: 'Líneas',
-      value: count.format(groupProducts(products, 'category').length),
-      label: 'Categorías de hardware y software',
+      tag: 'Ubicación',
+      value: 'Juliaca, Puno',
+      label: 'Atención en la región Puno',
     },
     {
       icon: <ShieldIcon size={22} />,
-      tag: 'Fabricantes',
-      value: count.format(brands.length),
-      label: 'Marcas tecnológicas disponibles',
+      tag: 'Comprobantes',
+      value: 'Boleta y factura',
+      label: 'Electrónicas, emitidas por SUNAT',
+    },
+    {
+      icon: <BoxIcon size={22} />,
+      tag: 'Entrega',
+      value: 'Retiro en tienda',
+      label: 'Sin costo, con cita previa',
     },
   ];
 

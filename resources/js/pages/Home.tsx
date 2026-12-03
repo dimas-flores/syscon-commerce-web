@@ -84,6 +84,10 @@ export function Home() {
 
   return (
     <div className="container home">
+      <p className="home-pickup-note">
+        Vendemos con <strong>retiro en tienda en Juliaca</strong>, sin costo y con cita previa.
+        Pagas en línea con Mercado Pago o coordinas con un asesor.
+      </p>
       <div className="home-top">
         <HomeHero
           products={summary?.heroProducts.length ? summary.heroProducts : summary?.featured}

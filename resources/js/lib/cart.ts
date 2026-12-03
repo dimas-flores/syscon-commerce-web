@@ -71,3 +71,9 @@ export const issueMessages: Record<CartIssue, string> = {
   'out-of-stock': 'Este producto se agotó. Quítalo para continuar.',
   'exceeds-stock': 'La cantidad supera el stock disponible.',
 };
+
+/** The one sentence about price and stock, the same in the cart, the checkout and the product page. */
+export const reservationNote = (hours?: number) =>
+  hours
+    ? `Al crear tu pedido reservamos tus productos por ${hours} horas.`
+    : 'Al crear tu pedido reservamos tus productos.';

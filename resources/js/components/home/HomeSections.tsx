@@ -374,6 +374,8 @@ const categoryBlurbs: [RegExp, string][] = [
   [/rack/, 'Orden y protección para tus equipos de red.'],
   [/router/, 'Conexión a internet rápida y segura.'],
   [/switch/, 'Más puertos para crecer tu red.'],
+  [/^redes?$|networking/, 'Routers, switches y puntos de acceso para tu red.'],
+  [/componente/, 'Memorias, tarjetas y piezas para tu equipo.'],
   [/almacen|disco|ssd/, 'Discos SSD para guardar y respaldar tus datos.'],
   [/energ|ups/, 'Protege tus equipos ante cortes de luz.'],
   [/comput|laptop/, 'Equipos para trabajar y estudiar.'],
@@ -383,7 +385,7 @@ const categoryBlurbs: [RegExp, string][] = [
 
 const categoryBlurb = (name: string) =>
   categoryBlurbs.find(([pattern]) => pattern.test(normalize(name)))?.[1] ??
-  `Descubre nuestros productos de ${name.toLowerCase()}.`;
+  `Productos de ${name.toLowerCase()} disponibles para retiro en tienda.`;
 
 /**
  * Category cards laid over the bottom of the hero banner (Mercado Libre style), in a row

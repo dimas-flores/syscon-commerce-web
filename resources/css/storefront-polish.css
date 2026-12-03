@@ -2784,3 +2784,16 @@ img.is-reference-photo {
     align-items: center;
   }
 }
+
+/* Aviso de modalidad de venta, antes de que el cliente llene el carrito. */
+.home-pickup-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--syscon-border-default);
+  border-radius: 10px;
+  background: var(--c-bg-soft);
+  color: var(--c-text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.home-pickup-note strong { color: var(--c-navy); }

@@ -15,7 +15,7 @@ import {
   validateBilling,
   type BillingForm,
 } from '../lib/billing';
-import { cartTotal, issueMessages } from '../lib/cart';
+import { cartTotal, issueMessages, reservationNote } from '../lib/cart';
 import {
   checkoutAttemptKey,
   deliveryCost,
@@ -280,7 +280,12 @@ export function Checkout() {
           {error && <ErrorBox message={error} />}
         </PageSection>
         <PageSection title="Resumen del pedido" soft>
-          <OrderSummary lines={cart} totalLabel="Total a pagar" shipping={shipping}>
+          <OrderSummary
+            lines={cart}
+            totalLabel="Total a pagar"
+            shipping={shipping}
+            note={reservationNote(methods.data?.reservationHours)}
+          >
             <PurchaseReview
               delivery={delivery}
               billingType={type}

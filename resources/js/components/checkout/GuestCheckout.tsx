@@ -3,8 +3,9 @@ import { Link, useLocation } from 'react-router-dom';
 import { PageHero, PageSection } from '../layout/PageHero';
 import { api } from '../../services/api';
 import { money, useShop } from '../../state';
-import { Loading } from '../../ui';
 import { OrderSummary } from '../cart/OrderSummary';
+import { reservationNote } from '../../lib/cart';
+import { Loading, useData } from '../../ui';
 
 /**
  * The checkout does not require an account: without a session it asks for the contact details
@@ -21,6 +22,7 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
     phone: '',
     termsAccepted: false,
   });
+  const methods = useData(api.paymentMethods);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -136,7 +138,11 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
               Tu carrito está vacío. <Link to="/catalogo">Ver productos</Link>
             </p>
           ) : (
-            <OrderSummary lines={cart} totalLabel="Total a pagar">
+            <OrderSummary
+              lines={cart}
+              totalLabel="Total a pagar"
+              note={reservationNote(methods.data?.reservationHours)}
+            >
               <ul className="checkout-lines">
                 {cart.map(({ product, quantity }) => (
                   <li key={product.id} className="checkout-line">

@@ -44,4 +44,11 @@ class SpaRoutesTest extends TestCase
             ->assertSee('"price":"89.90"', false)
             ->assertSee('InStock', false);
     }
+
+    public function test_public_pages_have_their_own_title(): void
+    {
+        $this->get('/')->assertOk()->assertSee('<title>SYSCON | Tecnología, redes y seguridad para tu empresa</title>', false)->assertSee('Organization', false);
+        $this->get('/nosotros')->assertOk()->assertSee('<title>Nosotros | SYSCON</title>', false);
+        $this->get('/registro')->assertOk()->assertSee('<title>Crear cuenta | SYSCON</title>', false);
+    }
 }
