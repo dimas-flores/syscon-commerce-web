@@ -161,7 +161,7 @@ export function About() {
       icon: <ShieldIcon size={22} />,
       tag: 'Comprobantes',
       value: 'Boleta y factura',
-      label: 'Electrónicas, emitidas por SUNAT',
+      label: 'Electrónicas, validadas por SUNAT',
     },
     {
       icon: <BoxIcon size={22} />,
@@ -186,15 +186,14 @@ export function About() {
           <span className="about-pill">
             <ShieldIcon size={13} /> Tecnología y seguridad desde Juliaca
           </span>
-          <h1 id="about-title">Conoce quiénes somos</h1>
+          <h1 id="about-title">Quiénes somos</h1>
           <p>
-            Somos Grupo Syscon S.A.C., una empresa de Juliaca que atiende a instituciones,
-            microempresas y personas. Consulta las opciones de entrega de tu pedido y los servicios
-            técnicos que se coordinan en la región Puno.
+            Somos Grupo Syscon S.A.C., una empresa de Juliaca que vende tecnología y brinda asesoría,
+            instalación y mantenimiento a instituciones, microempresas y personas de la región Puno.
           </p>
           <div className="about-hero-actions">
             <a href="#historia" className="is-primary">
-              Conocer nuestra actividad ↓
+              Ver qué hacemos ↓
             </a>
             <Link to={accountPath('/contacto')}>
               <HeadsetIcon size={15} /> Contactar a un Asesor
@@ -291,7 +290,7 @@ export function About() {
         </ul>
       </section>
 
-      <ContentDisclosure title="Conoce a SYSCON" defaultOpen>
+      <ContentDisclosure title="Qué hace SYSCON" defaultOpen>
         <section id="historia" className="about-band is-soft">
           <div className="container">
             <div className="about-center">

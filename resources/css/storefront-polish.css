@@ -3167,3 +3167,28 @@ html body .delivery-consult { display: inline-flex; align-items: center; min-hei
 html body .product-length-unit { flex-basis: 100%; margin: 4px 0 0; font-size: 13px; color: var(--c-text); }
 html body .contact-form .field-error { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: #b42318; }
 html body .contact-form [aria-invalid='true'] { border-color: #b42318; }
+
+/* Observaciones de móvil (2026-12-03). */
+@media (max-width: 700px) {
+  /* Miga de pan tocable con el dedo (44 px de alto por enlace). */
+  html body .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* El pie deja sitio al botón flotante de WhatsApp: no tapa el Libro de Reclamaciones ni los contactos. */
+  html body footer { padding-bottom: 88px; }
+}
+/* Logo: las palabras chicas («GRUPO», «TECNOLOGÍA INFORMÁTICA») suben a un tamaño legible. */
+html body .brand.is-clear .brand-lockup small { font-size: 12px; }
+html body .brand.is-clear .brand-lockup-bottom { font-size: 12px; }
+@media (max-width: 520px) {
+  /* Categorías: dos tarjetas completas por pantalla y el deslizamiento se detiene en tarjetas enteras,
+     sin una tarjeta cortada con el texto a la mitad. */
+  html body .home-category-rail ul { gap: 12px; }
+  html body .home-category-rail li { flex-basis: calc((100% - 12px) / 2); min-width: 0; }
+  html body .home-category-rail a { padding: 14px 10px 12px; }
+}
+/* Ficha: cotización por volumen y consultas agrupadas como opciones secundarias. */
+html body .product-more { margin-top: 12px; border: 1px solid var(--c-line); border-radius: 12px; background: #fff; }
+html body .product-more > summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; font-weight: 700; color: var(--c-navy); cursor: pointer; list-style: none; }
+html body .product-more > summary::-webkit-details-marker { display: none; }
+html body .product-more > summary::after { content: '+'; margin-left: auto; font-size: 20px; color: var(--c-text); }
+html body .product-more[open] > summary::after { content: '−'; }
+html body .product-more > :not(summary) { margin: 0 16px 12px; }

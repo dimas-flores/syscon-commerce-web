@@ -6,8 +6,7 @@ import { cartAvailability, cartTotal, cartUnits } from '../../lib/cart';
 import { money, useShop } from '../../state';
 import type { Product } from '../../types';
 import { ProductImage } from '../ProductImage';
-import { QuantityStepper } from '../shared/QuantityStepper';
-import { CartIcon, CheckIcon, CloseIcon, ShieldIcon, TruckIcon } from '../icons';
+import { CheckIcon, CloseIcon, ShieldIcon, TruckIcon } from '../icons';
 import { isServicePlan } from '../../lib/servicePlans';
 
 type Request = { product: Product; quantity: number };
@@ -15,7 +14,7 @@ type ConfirmAdd = (product: Product, quantity?: number) => void;
 
 const Context = createContext<ConfirmAdd | null>(null);
 
-/** Opens the confirmation window before a product is added to the order. */
+/** Adds a product to the order and opens the window that confirms it. */
 export function useConfirmAdd() {
   const value = useContext(Context);
   if (!value) throw new Error('AddToCartProvider missing');
@@ -23,8 +22,9 @@ export function useConfirmAdd() {
 }
 
 /**
- * Every "Agregar" button goes through this window: it shows the product details, lets the
- * customer adjust the quantity within the available stock and confirms before touching the cart.
+ * Every "Agregar" button goes through here: the product is added at once (the customer already
+ * decided) and the window confirms it, with "Seguir comprando", "Ver carrito" and "Ir a pagar".
+ * Only when nothing can be added (sold out, stock limit reached) does it explain why instead.
  */
 export function AddToCartProvider({ children }: { children: ReactNode }) {
   const [request, setRequest] = useState<Request | null>(null);
@@ -51,20 +51,24 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
   const { cart, add } = useShop();
   const dialog = useRef<HTMLDialogElement>(null);
   const { product } = request;
-  const { inCart, remaining } = cartAvailability(cart, product);
-  const [quantity, setQuantity] = useState(Math.min(request.quantity, Math.max(remaining, 1)));
+  const { remaining } = cartAvailability(cart, product);
   const [added, setAdded] = useState(0);
+  // Guards the add against React running the effect twice in development.
+  const done = useRef(false);
 
   useEffect(() => {
     const element = dialog.current;
     if (element && !element.open) element.showModal();
+    if (!done.current && remaining > 0 && product.active) {
+      done.current = true;
+      const quantity = Math.min(request.quantity, remaining);
+      add(product, quantity);
+      setAdded(quantity);
+    }
     return () => element?.close();
+    // Runs once per opened window: the request does not change while it is open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const confirm = () => {
-    add(product, quantity);
-    setAdded(quantity);
-  };
   const price = Number(product.price);
   const details = [product.category, publicBrand(product)].filter(Boolean).join(' · ');
 
@@ -90,7 +94,7 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
                 <CheckIcon size={18} /> Producto agregado a tu pedido
               </>
             ) : (
-              'Confirmar producto en tu pedido'
+              'No pudimos agregar este producto'
             )}
           </h2>
           <button type="button" className="add-dialog-close" onClick={onClose} aria-label="Cerrar">
@@ -106,12 +110,6 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
             {details && <p className="add-dialog-cat">{details}</p>}
             <h3>{product.name}</h3>
             <code>Código: {publicProductCode(product)}</code>
-            {inCart > 0 && (
-              <p className="add-dialog-stock">
-                <i aria-hidden="true" />
-                {inCart} {inCart === 1 ? 'unidad' : 'unidades'} ya en tu carrito
-              </p>
-            )}
           </div>
         </div>
 
@@ -134,28 +132,6 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
               <dd>{money(cartTotal(cart))}</dd>
             </div>
           </dl>
-        ) : remaining > 0 ? (
-          <dl className="add-dialog-summary">
-            <div>
-              <dt>Precio unitario</dt>
-              <dd>{money(price)}</dd>
-            </div>
-            <div>
-              <dt>Cantidad</dt>
-              <dd>
-                <QuantityStepper
-                  label="Cantidad a agregar"
-                  value={quantity}
-                  max={remaining}
-                  onChange={(value) => setQuantity(Math.min(Math.max(1, value), remaining))}
-                />
-              </dd>
-            </div>
-            <div className="is-total">
-              <dt>Subtotal</dt>
-              <dd>{money(price * quantity)}</dd>
-            </div>
-          </dl>
         ) : (
           <p className="notice" role="status">
             {!product.active
@@ -168,7 +144,7 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
 
         <ul className="add-dialog-notes">
           <li>
-            <ShieldIcon size={14} /> Consulta las condiciones de garantía del producto
+            <ShieldIcon size={14} /> Precio con IGV incluido
           </li>
           <li>
             <TruckIcon size={14} /> Retiro en tienda sin costo
@@ -189,20 +165,9 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
               </Link>
             </>
           ) : (
-            <>
-              <button type="button" className="is-soft" onClick={onClose}>
-                Cancelar
-              </button>
-              <button
-                type="button"
-                className="is-primary"
-                onClick={confirm}
-                disabled={remaining < 1}
-                autoFocus
-              >
-                <CartIcon size={16} /> Confirmar y agregar
-              </button>
-            </>
+            <Link to="/catalogo" className="is-primary" onClick={onClose}>
+              Ver otros productos
+            </Link>
           )}
         </footer>
       </div>

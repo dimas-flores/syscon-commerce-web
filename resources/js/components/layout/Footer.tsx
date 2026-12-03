@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { hasWhatsapp } from '../../lib/storefront';
+import { hasWhatsapp, sharesPhoneAndWhatsapp } from '../../lib/storefront';
 import { api } from '../../services/api';
 import { ShieldIcon } from '../icons';
 import { Link } from 'react-router-dom';
@@ -75,7 +75,9 @@ export function Footer() {
             </li>
             <li>
               <img src={phoneIcon} alt="" />
-              <a href={company.phoneHref}>Central: {company.phone}</a>
+              <a href={company.phoneHref}>
+                {sharesPhoneAndWhatsapp ? 'Llamadas' : 'Central'}: {company.phone}
+              </a>
             </li>
             {hasWhatsapp && (
               <li>
@@ -85,7 +87,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  WhatsApp: {company.whatsappLabel}
+                  {sharesPhoneAndWhatsapp ? 'WhatsApp al mismo número' : `WhatsApp: ${company.whatsappLabel}`}
                 </a>
               </li>
             )}

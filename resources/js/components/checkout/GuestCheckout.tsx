@@ -103,9 +103,8 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
               />
             </label>
             <p className="guest-account-note">
-              Con tu correo te abrimos una cuenta simple, sin contraseña, para que sigas el pedido
-              en «Mis compras». Para entrar después desde otro equipo, usa «Olvidé mi contraseña»
-              con el mismo correo.
+              Guardamos tu pedido con tu correo para que lo sigas en «Mis compras» desde este
+              equipo. Si luego quieres verlo desde otro, podrás crear una contraseña con ese correo.
             </p>
             <p className="guest-terms-note">
               Al continuar, aceptas los{' '}

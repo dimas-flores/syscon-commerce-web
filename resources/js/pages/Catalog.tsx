@@ -211,7 +211,9 @@ export function Catalog() {
       )}
       {related.length > 0 && (
         <nav className="catalog-related" aria-label="Búsquedas relacionadas">
-          <strong>Búsquedas relacionadas:</strong>
+          <strong>
+            {facets.results.length === 0 ? 'Prueba buscando:' : 'Búsquedas relacionadas:'}
+          </strong>
           <ul>
             {related.map((term) => (
               <li key={term}>
@@ -308,7 +310,11 @@ export function Catalog() {
             ) : (
               <Empty
                 title="Sin resultados"
-                text="No hay productos que coincidan con la búsqueda y los filtros elegidos."
+                text={
+                  filters.query
+                    ? `No encontramos productos para «${filters.query}».`
+                    : 'No hay productos con los filtros elegidos.'
+                }
                 action={
                   <Link
                     className="flow-button"
@@ -331,7 +337,7 @@ export function Catalog() {
                 <h2>¿No encuentras el modelo o licenciamiento exacto?</h2>
                 <p>
                   Consulta con nuestro equipo comercial por productos bajo pedido especial,
-                  servidores, switches y licenciamiento corporativo.
+                  productos que no están en el catálogo y licenciamiento corporativo.
                 </p>
               </div>
               <div className="catalog-help-actions">
@@ -343,6 +349,8 @@ export function Catalog() {
                 </Link>
               </div>
             </div>
+            {/* Paging controls only when there is more than one page to go to. */}
+            {pages > 1 && (
             <nav className="catalog-pager" aria-label="Paginación">
               <p>
                 Página <strong>{page}</strong> de {pages} •{' '}
@@ -384,6 +392,7 @@ export function Catalog() {
                 </button>
               </div>
             </nav>
+            )}
           </section>
         </div>
       )}
