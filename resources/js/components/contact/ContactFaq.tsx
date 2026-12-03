@@ -7,15 +7,15 @@ const faqs = [
   },
   {
     q: '¿Qué métodos de pago aceptan en la tienda virtual?',
-    a: 'Al finalizar la compra se muestran los medios habilitados: pago manual y, cuando está disponible, pago en línea. Un asesor verifica los pagos manuales; la pasarela confirma los pagos en línea.',
+    a: 'Pagas en línea con Mercado Pago, o por transferencia coordinada con un asesor. Preparamos tu pedido cuando el pago se confirma.',
   },
   {
     q: '¿Cómo y en cuánto tiempo recibo mi producto?',
-    a: 'Una vez confirmado el pago, nuestro equipo prepara el pedido y coordina contigo la entrega o el retiro en almacén.',
+    a: 'Preparamos tu pedido cuando el pago se confirma. Luego un asesor coordina contigo el retiro en tienda, con cita previa, o el envío.',
   },
   {
     q: '¿Cómo solicito soporte técnico para la activación o instalación de mi producto?',
-    a: 'Llámanos a la central o prepara un correo con el formulario de esta página indicando tu número de pedido.',
+    a: 'Escríbenos por WhatsApp o con el formulario de esta página, indicando tu número de pedido.',
   },
   {
     q: '¿Cómo consulto el estado de mi pedido?',
@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: '¿Los productos cuentan con garantía oficial de fábrica?',
-    a: 'Consulta la cobertura, el plazo y las condiciones de garantía de cada producto antes de comprar. Un asesor puede ayudarte a verificarlos.',
+    a: 'La garantía depende de cada producto y de su fabricante. Un asesor te confirma el plazo y la cobertura antes de comprar.',
   },
 ];
 

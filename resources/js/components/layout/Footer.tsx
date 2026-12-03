@@ -43,31 +43,26 @@ export function Footer() {
           <div className="store-footer-logo">
             <Brand clear />
           </div>
-          <p>
-            Redes, cómputo, seguridad y licencias. Asesoría, instalación y mantenimiento en Juliaca
-            y Puno.
-          </p>
+          <p>Cámaras, redes, cómputo y licencias, con asesoría en Juliaca.</p>
           <Link className="store-footer-about-link" to="/nosotros">
-            Conoce SYSCON
+            Nosotros
           </Link>
         </div>
+        {/* Two short link columns: the shop and the customer's own orders and help. */}
         <nav aria-label="Tienda">
           <h2>Tienda</h2>
           <Link to="/catalogo">Productos</Link>
           <Link to="/categorias">Categorías</Link>
-          {!user && <Link to="/registro">Crear cuenta</Link>}
-          <Link to={accountHome(user)}>{staff ? 'Administración' : 'Mi cuenta'}</Link>
-        </nav>
-        <nav aria-label="Ayuda">
-          <h2>Ayuda</h2>
-          <Link to="/contacto">Ayuda y contacto</Link>
-          <Link to="/informacion-de-compra">Entrega y condiciones de compra</Link>
+          <Link to="/informacion-de-compra">Pagos, entregas y garantía</Link>
           <Link to={managesOrders ? '/admin/pedidos' : '/cuenta/pedidos'}>
-            {managesOrders ? 'Gestión de pedidos' : 'Estado del pedido'}
+            {managesOrders ? 'Gestión de pedidos' : 'Mis pedidos'}
           </Link>
+          {staff && <Link to={accountHome(user)}>Administración</Link>}
         </nav>
         <div className="store-footer-contact-column">
-          <h2>Contacto</h2>
+          <h2>
+            <Link to="/contacto">Contacto</Link>
+          </h2>
           <ul className="store-footer-contact">
             <li>
               <img src={mailIcon} alt="" />

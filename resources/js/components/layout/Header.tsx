@@ -115,7 +115,7 @@ export function Header() {
               {user ? (
                 <>
                   <AccountMenu user={user} onSignOut={() => void signOut()} />
-                  <Link to="/cuenta/pedidos">Mis compras</Link>
+                  <Link to="/cuenta/pedidos">Mis pedidos</Link>
                 </>
               ) : (
                 <>

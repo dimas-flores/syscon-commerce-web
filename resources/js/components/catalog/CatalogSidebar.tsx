@@ -262,7 +262,7 @@ export function CatalogSidebar({
         <h2>¿Compras por volumen?</h2>
         <span>Consulta disponibilidad y condiciones para las compras de tu empresa.</span>
         <Link to={accountPath('/contacto')}>
-          Cotizar con Asesor <ArrowRightIcon size={14} />
+          Solicitar cotización <ArrowRightIcon size={14} />
         </Link>
       </div>
       <div className="side-apply">

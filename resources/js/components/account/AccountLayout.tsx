@@ -116,7 +116,7 @@ export function AccountLayout({ title, children }: { title: string; children: Re
         inert={mobile && !open ? true : undefined}
       >
         <div className="portal-sidebar-heading">
-          <Link to="/" className="portal-brand" aria-label="Grupo SYSCON, ir al inicio">
+          <Link to="/" className="portal-brand" aria-label="SYSCON, ir al inicio">
             <img className="brand-image" src={logo} alt="" width={180} height={50} />
           </Link>
           <button
@@ -216,8 +216,8 @@ export function AccountLayout({ title, children }: { title: string; children: Re
               <AccountMenu user={user} onSignOut={() => void signOut()} />
             </div>
           )}
-          <Link to="/" className="portal-logo" aria-label="Grupo SYSCON, ir a la tienda">
-            <img className="brand-image" src={logo} alt="Grupo SYSCON" width={112} height={32} />
+          <Link to="/" className="portal-logo" aria-label="SYSCON, ir a la tienda">
+            <img className="brand-image" src={logo} alt="SYSCON" width={112} height={32} />
           </Link>
         </header>
         <PageMain className="portal-content">
@@ -233,7 +233,7 @@ export function AccountLayout({ title, children }: { title: string; children: Re
         </PageMain>
         <footer className="portal-footer">
           <span>
-            © {new Date().getFullYear()} Grupo SYSCON S.A.C. Todos los derechos reservados.
+            © {new Date().getFullYear()} Grupo Syscon S.A.C. Todos los derechos reservados.
           </span>
           <nav aria-label="Enlaces">
             <Link to="/cuenta/soporte">Ayuda y contacto</Link>

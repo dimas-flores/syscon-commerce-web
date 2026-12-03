@@ -9,8 +9,6 @@ import promoArrowIcon from '../../../images/home/arrow-right-dark.svg';
 import promoImage from '../../../images/home/promo-security.jpg';
 import heroCompanies from '../../../images/photos/hero-empresas.webp';
 import heroCompaniesSmall from '../../../images/photos/hero-empresas-800.webp';
-import heroPayments from '../../../images/photos/hero-pagos.webp';
-import heroPaymentsSmall from '../../../images/photos/hero-pagos-800.webp';
 import securityPhotoSmall from '../../../images/photos/videovigilancia-800.webp';
 import securityPhoto from '../../../images/photos/videovigilancia.webp';
 import { catalogParams, normalize, type CatalogGroup } from '../../lib/catalog';
@@ -29,7 +27,6 @@ import {
   BuildingIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  LockIcon,
   ReceiptIcon,
   ShieldIcon,
   StoreIcon,
@@ -88,16 +85,6 @@ const heroSlides: {
       accent: true,
     },
     secondary: { to: '/cotizacion', label: 'Armar mi lista' },
-  },
-  {
-    tone: 'is-payment',
-    onlinePaymentOnly: true,
-    photo: heroPayments,
-    photoSmall: heroPaymentsSmall,
-    title: 'Paga en línea y retira en tienda',
-    text: 'Paga con Mercado Pago sin compartir los datos de tu tarjeta y retira tu pedido en Juliaca, sin costo.',
-    primary: { to: '/catalogo', label: 'Ver productos', icon: heroBagIcon },
-    secondary: { to: '/informacion-de-compra', label: 'Cómo comprar' },
   },
 ];
 
@@ -394,7 +381,7 @@ export function B2BBanner() {
         </div>
       </div>
       <Link className="b2b-banner-cta" to="/contacto">
-        <img src={b2bMailIcon} alt="" /> Solicitar Cotización
+        <img src={b2bMailIcon} alt="" /> Solicitar cotización
       </Link>
     </section>
   );
@@ -626,9 +613,8 @@ export function BusinessSecurity({ cameraCategory }: { cameraCategory: string })
         <div>
           <h2 id="home-business-security">Videovigilancia para hogares, negocios y empresas</h2>
           <p>
-            Desde una casa, una bodega o un negocio pequeño hasta una empresa de transportes o una
-            cadena de tiendas: te ayudamos a armar el sistema completo y a verlo desde un solo
-            lugar.
+            De una cámara para tu casa a varias sedes de tu empresa: te ayudamos a armar el sistema
+            completo.
           </p>
           <ul className="business-security-steps">
             {securitySteps.map((step) => (
@@ -637,7 +623,7 @@ export function BusinessSecurity({ cameraCategory }: { cameraCategory: string })
           </ul>
           <div className="business-security-actions">
             <Link className="business-security-primary" to={quote}>
-              Cotizar para mi empresa <img src={promoArrowIcon} alt="" />
+              Solicitar cotización <img src={promoArrowIcon} alt="" />
             </Link>
             <Link
               className="business-security-secondary"
@@ -690,7 +676,7 @@ export function StoreBenefits() {
       ? 'Pago con un asesor'
       : 'Medios de pago';
   const paymentText = gateway
-    ? `Paga en línea con ${gateway.name}, sin compartir los datos de tu tarjeta con la tienda.${manual ? ' También puedes coordinar el pago con un asesor.' : ''}`
+    ? `Paga en línea con ${gateway.name}, sin compartir los datos de tu tarjeta con la tienda.${manual ? ' También puedes pagar por transferencia, coordinada con un asesor.' : ''}`
     : manual
       ? 'Registra tu pedido y coordina el pago con un asesor.'
       : 'Consulta con SYSCON los medios de pago disponibles.';
@@ -764,7 +750,7 @@ export function StoreBenefits() {
             strokeLinecap="round"
           />
         </svg>
-        <h2>{canShip ? 'Recojo en tienda y envío a domicilio' : 'Recojo en tienda'}</h2>
+        <h2>{canShip ? 'Retiro en tienda y envío a domicilio' : 'Retiro en tienda'}</h2>
         <p>
           Recoge tu pedido en nuestra tienda de {company.city.split(',')[0]}.{' '}
           {canShip
@@ -792,11 +778,6 @@ const trustItems = [
     text: 'Emitida a tu nombre o RUC',
   },
   {
-    icon: <LockIcon size={22} />,
-    title: 'Pago seguro con Mercado Pago',
-    text: 'Tu tarjeta no pasa por la tienda',
-  },
-  {
     icon: <ShieldIcon size={22} />,
     title: 'Productos y licencias originales',
     text: 'De las marcas que vendemos',
@@ -804,18 +785,8 @@ const trustItems = [
 ];
 
 export function TrustStrip() {
-  const payment = useOnlinePayment();
-  // Same rule as StoreBenefits: Mercado Pago is promised only while checkout offers it.
-  const items =
-    payment && !payment.online
-      ? trustItems.flatMap((item) =>
-          item.title !== 'Pago seguro con Mercado Pago'
-            ? [item]
-            : payment.manual
-              ? [{ ...item, title: 'Pago con un asesor', text: 'Coordinas el pago con la tienda' }]
-              : [],
-        )
-      : trustItems;
+  // Payment is explained once on the home, in StoreBenefits (and in the footer).
+  const items = trustItems;
   return (
     <ul className="home-trust" aria-label="Por qué comprar en SYSCON">
       {items.map((item) => (

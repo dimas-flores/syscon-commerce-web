@@ -90,7 +90,7 @@ export function LoginFlow({
 
   let title = 'Ingresa tu e-mail o teléfono para iniciar sesión';
   if (step === 'password') title = 'Ingresa tu contraseña';
-  if (created) title = '¡Bienvenido a Grupo SYSCON!';
+  if (created) title = '¡Bienvenido a SYSCON!';
 
   return (
     <div className="auth-shell">

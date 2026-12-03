@@ -45,8 +45,7 @@ export function PurchaseInformation() {
             <div className="purchase-information-body">
               <DeliveryPreview showTitle={false} />
               <p>
-                Para retiro en tienda, espera a que tu pedido figure como «Listo para recoger» y
-                confirma el punto y horario antes de acercarte.
+                Retiro gratis en nuestra tienda de Juliaca, con cita previa: coordina el día y la hora con un asesor. Acércate cuando tu pedido figure como «Listo para recoger».
               </p>
             </div>
           </details>
@@ -59,7 +58,7 @@ export function PurchaseInformation() {
                     ? 'Consultando medios…'
                     : methods.error
                       ? 'Consulta los medios disponibles'
-                      : [gateway?.label, methods.data?.manual ? 'Pago con asesor' : null]
+                      : [gateway?.label, methods.data?.manual ? 'Transferencia' : null]
                           .filter(Boolean)
                           .join(' · ') || 'Sin medios disponibles'}
                 </small>
@@ -126,15 +125,14 @@ export function PurchaseInformation() {
             <summary>
               <span>
                 <strong>Garantía y ayuda</strong>
-                <small>Consulta las condiciones de tu producto</small>
+                <small>Plazo y cobertura según el producto</small>
               </span>
               <span className="purchase-disclosure-icon" aria-hidden="true" />
             </summary>
             <div className="purchase-information-body">
               <p>
-                Consulta la cobertura y condiciones de garantía del producto antes de comprar. Para
-                solicitar un cambio, devolución o asistencia, indica tu número de pedido, el
-                producto y lo ocurrido.
+                La garantía depende de cada producto y de su fabricante. Un asesor te confirma el plazo y la cobertura antes de comprar. Para solicitar un cambio, devolución o asistencia, indica tu número de
+                pedido, el producto y lo ocurrido.
               </p>
 
               <Link className="link-button" to={accountPath('/contacto') + '#formulario'}>

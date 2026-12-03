@@ -154,7 +154,7 @@ export function Cart({ account = false }: { account?: boolean }) {
               <p className="flow-note cart-pay-with">Pagas con {payWith.join(' o ')}.</p>
             )}
             <button type="button" className="link-button cart-quote" onClick={quoteCart}>
-              ¿Compras por volumen? Cotizar estos productos
+              ¿Compras por volumen? Solicitar cotización
             </button>
           </OrderSummary>
         </PageSection>

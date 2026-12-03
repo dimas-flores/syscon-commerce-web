@@ -159,7 +159,7 @@ export function SignUpFlow({
 
   if (created)
     return (
-      <SignUpShell title="¡Bienvenido a Grupo SYSCON!">
+      <SignUpShell title="¡Bienvenido a SYSCON!">
         <AccountCreated onContinue={onContinue} />
       </SignUpShell>
     );
