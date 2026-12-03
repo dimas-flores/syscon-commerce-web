@@ -17,7 +17,6 @@ const legalLinks = [
   { to: '/privacidad', label: 'Cómo cuidamos tu privacidad' },
   { to: '/libro-de-reclamaciones', label: 'Libro de Reclamaciones' },
   { to: '/accesibilidad', label: 'Accesibilidad' },
-  { to: '/contacto', label: 'Ayuda' },
 ];
 
 export function Footer() {
@@ -94,11 +93,10 @@ export function Footer() {
           {mercadoPago && (
             <div className="store-footer-payments">
               <h3>Pagos en línea</h3>
-              <span className="store-payment-brand">
-                <ShieldIcon size={20} />
-                <strong>Mercado Pago</strong>
-              </span>
-              <p>Pagos procesados por Mercado Pago.</p>
+              <p className="store-payment-brand">
+                <ShieldIcon size={18} />
+                Pago seguro con Mercado Pago
+              </p>
             </div>
           )}
         </div>
