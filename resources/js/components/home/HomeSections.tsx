@@ -9,6 +9,10 @@ import promoArrowIcon from '../../../images/home/arrow-right-dark.svg';
 import promoImage from '../../../images/home/promo-security.jpg';
 import heroTechnology from '../../../images/photos/hero-tecnologia.webp';
 import heroTechnologySmall from '../../../images/photos/hero-tecnologia-800.webp';
+import heroCompanies from '../../../images/photos/hero-empresas.webp';
+import heroCompaniesSmall from '../../../images/photos/hero-empresas-800.webp';
+import heroPayments from '../../../images/photos/hero-pagos.webp';
+import heroPaymentsSmall from '../../../images/photos/hero-pagos-800.webp';
 import securityPhoto from '../../../images/photos/videovigilancia.webp';
 import trustBoltIcon from '../../../images/home/trust-bolt.svg';
 import trustLockIcon from '../../../images/home/trust-lock.svg';
@@ -92,6 +96,29 @@ const heroSlides: {
       accent: true,
     },
   },
+  // Campañas de ejemplo: cambia el texto, la foto y el enlace por los de cada campaña real.
+  {
+    tone: 'is-business',
+    photo: heroCompanies,
+    photoSmall: heroCompaniesSmall,
+    title: 'Cotiza por volumen para tu empresa',
+    text: 'Cámaras, redes y cableado para tus locales o tu flota, con factura electrónica y precio por cantidad.',
+    primary: {
+      to: `/contacto?${new URLSearchParams({ proyecto: 'una compra corporativa por volumen' })}#formulario`,
+      label: 'Solicitar cotización',
+      accent: true,
+    },
+    secondary: { to: '/cotizacion', label: 'Armar mi lista' },
+  },
+  {
+    tone: 'is-payment',
+    photo: heroPayments,
+    photoSmall: heroPaymentsSmall,
+    title: 'Paga en línea y retira en tienda',
+    text: 'Paga con Mercado Pago sin compartir los datos de tu tarjeta y retira tu pedido en Juliaca, sin costo.',
+    primary: { to: '/catalogo', label: 'Ver productos', icon: heroBagIcon },
+    secondary: { to: '/informacion-de-compra', label: 'Cómo comprar' },
+  },
 ];
 
 /** Time each slide stays visible while the carousel plays on its own. */
@@ -99,11 +126,9 @@ const HERO_INTERVAL = 6000;
 
 export function HomeHero({
   products = [],
-  lowestProduct,
   empty = false,
 }: {
   products?: Product[];
-  lowestProduct?: Product | null;
   /** The catalog has no products yet: only promise what exists (quotes and contact). */
   empty?: boolean;
 }) {
@@ -154,8 +179,7 @@ export function HomeHero({
     >
       <div className="home-carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
         {slides.map((slide, i) => {
-          const product =
-            i === 1 ? (lowestProduct ?? products[0]) : products[i % Math.max(1, products.length)];
+          const product = products[i % Math.max(1, products.length)];
           return (
             <div
               key={slide.title}
