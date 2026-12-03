@@ -19,7 +19,7 @@ const titles: [RegExp, string, boolean?][] = [
   [/^\/carrito/, 'Carrito', true],
   [/^\/checkout/, 'Finalizar compra', true],
   [/^\/pedido\//, 'Tu pedido', true],
-  [/^\/(ingresar|registro|recuperar)/, 'Mi cuenta', true],
+  [/^\/(ingresar|registro|recuperar|restablecer)/, 'Mi cuenta', true],
   [/^\/cuenta/, 'Mi cuenta', true],
   [/^\/admin/, 'Administración', true],
 ];

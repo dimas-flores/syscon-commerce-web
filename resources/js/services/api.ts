@@ -150,6 +150,15 @@ export const api = {
     newPassword: string;
     newPassword_confirmation: string;
   }) => request<null>('/password', { method: 'POST', body: json(passwords) }),
+  /** Asks for the reset link; the answer is the same whether or not the e-mail has an account. */
+  forgotPassword: (email: string) =>
+    request<null>('/password/forgot', { method: 'POST', body: json({ email }) }),
+  resetPassword: (payload: {
+    email: string;
+    token: string;
+    newPassword: string;
+    newPassword_confirmation: string;
+  }) => request<null>('/password/reset', { method: 'POST', body: json(payload) }),
   orders: () => request<Order[]>('/orders'),
   order: (id: string) => request<Order>(`/orders/${encodeURIComponent(id)}`),
   /** Documents of the customer's order that SUNAT accepted (drafts are never listed). */
