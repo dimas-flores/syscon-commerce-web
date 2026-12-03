@@ -59,8 +59,19 @@ export function ContactForm() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!isEmail(form.email)) {
-      setError('Ingresa un correo electrónico válido.');
+    const email = form.email.trim();
+    const phoneDigits = form.phone.replace(/\D/g, '');
+    // One way to answer is enough: WhatsApp or e-mail, whichever the visitor uses.
+    if (!email && !phoneDigits) {
+      setError('Déjanos tu celular o tu correo para poder responderte.');
+      return;
+    }
+    if (email && !isEmail(email)) {
+      setError('Revisa el correo: parece incompleto.');
+      return;
+    }
+    if (form.phone.trim() && phoneDigits.length < 6) {
+      setError('Revisa el celular: parece incompleto.');
       return;
     }
     setError('');
@@ -68,8 +79,8 @@ export function ContactForm() {
     try {
       await api.sendContact({
         name: form.name,
-        email: form.email,
-        phone: form.phone,
+        email: form.email.trim() || undefined,
+        phone: form.phone.trim() || undefined,
         subject: form.subject,
         orderReference: form.order || undefined,
         message: form.message,
@@ -102,8 +113,14 @@ export function ContactForm() {
       <section id="formulario" className="contact-form" aria-labelledby="contact-form-title">
         <h2 id="contact-form-title">Recibimos tu consulta</h2>
         <p className="notice success" role="status">
-          Gracias, {form.name.split(' ')[0]}. Te responderemos a {form.email} o al {form.phone}. Si
-          es urgente, escríbenos por WhatsApp.
+          Gracias, {form.name.split(' ')[0]}. Te responderemos{' '}
+          {[
+            form.phone.trim() && `al ${form.phone.trim()}`,
+            form.email.trim() && `a ${form.email.trim()}`,
+          ]
+            .filter(Boolean)
+            .join(' o ')}
+          . Si es urgente, escríbenos por WhatsApp.
         </p>
         <a className="flow-button" href={company.whatsappHref}>
           Escribir por WhatsApp
@@ -118,50 +135,61 @@ export function ContactForm() {
         Completa tus datos y te responderemos por correo o WhatsApp.
       </p>
       <form onSubmit={submit}>
+        <label>
+          <span>
+            Motivo <em>*</em>
+          </span>
+          <select
+            required
+            value={form.subject}
+            onChange={(event) => set('subject')(event.target.value)}
+          >
+            <option value="" disabled>
+              Elige un motivo
+            </option>
+            {subjects.map((subject) => (
+              <option key={subject}>{subject}</option>
+            ))}
+          </select>
+        </label>
         <div className="contact-grid">
           <label>
             <span>
-              Nombre Completo <em>*</em>
+              Nombre <em>*</em>
             </span>
             <input
               required
               value={form.name}
               onChange={(event) => set('name')(event.target.value)}
-              placeholder="Ingresa tu nombre y apellidos"
+              placeholder="Nombre y apellido"
               autoComplete="name"
             />
           </label>
           <label>
-            <span>
-              Correo Electrónico <em>*</em> <small>Uso corporativo preferido</small>
-            </span>
+            <span>Celular o WhatsApp</span>
             <input
-              type="email"
-              required
-              value={form.email}
-              onChange={(event) => set('email')(event.target.value)}
-              placeholder="nombre@empresa.com"
-              autoComplete="email"
-              aria-invalid={error ? true : undefined}
+              type="tel"
+              inputMode="tel"
+              value={form.phone}
+              onChange={(event) => set('phone')(event.target.value)}
+              placeholder="9XX XXX XXX"
+              autoComplete="tel"
             />
           </label>
           <label>
-            <span>
-              Teléfono / WhatsApp <em>*</em>
-            </span>
+            <span>Correo</span>
             <input
-              type="tel"
-              required
-              value={form.phone}
-              onChange={(event) => set('phone')(event.target.value)}
-              placeholder="+51 999 999 999"
-              autoComplete="tel"
+              type="email"
+              value={form.email}
+              onChange={(event) => set('email')(event.target.value)}
+              placeholder="tucorreo@ejemplo.com"
+              autoComplete="email"
             />
           </label>
           {(form.order || /pedido|factura/i.test(form.subject)) && (
             <label>
               <span>
-                N° de Pedido o Factura <small>(Opcional)</small>
+                N° de pedido o factura <small>(opcional)</small>
               </span>
               <input
                 value={form.order}
@@ -171,33 +199,19 @@ export function ContactForm() {
             </label>
           )}
         </div>
+        <p className="contact-form-hint">
+          Deja tu celular, tu correo o los dos: con uno basta para responderte.
+        </p>
         <label>
           <span>
-            Asunto / Motivo de consulta <em>*</em>
-          </span>
-          <select
-            required
-            value={form.subject}
-            onChange={(event) => set('subject')(event.target.value)}
-          >
-            <option value="" disabled>
-              Selecciona el área de tu consulta...
-            </option>
-            {subjects.map((subject) => (
-              <option key={subject}>{subject}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span>
-            Mensaje en detalle <em>*</em>
+            Mensaje <em>*</em>
           </span>
           <textarea
             required
             rows={4}
             value={form.message}
             onChange={(event) => set('message')(event.target.value)}
-            placeholder="Cuéntanos en detalle cómo podemos ayudarte con tu requerimiento tecnológico (especificaciones, cantidades estimadas, software o urgencia del despacho)..."
+            placeholder="Ej. Necesito 4 cámaras para mi tienda en Juliaca"
           />
         </label>
         {error && (
@@ -207,7 +221,7 @@ export function ContactForm() {
         )}
         <div className="contact-submit">
           <button type="submit" disabled={sending}>
-            {sending ? 'Enviando…' : 'Enviar consulta'} <ArrowRightIcon size={16} />
+            {sending ? 'Enviando…' : 'Enviar y recibir respuesta'} <ArrowRightIcon size={16} />
           </button>
           <span>
             <MailIcon size={13} /> También puedes{' '}

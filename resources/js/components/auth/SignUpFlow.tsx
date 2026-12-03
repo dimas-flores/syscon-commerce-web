@@ -151,6 +151,8 @@ export function SignUpFlow({
       email: form.email.trim(),
       firstName: form.firstName.trim(),
       lastName: form.lastName.trim(),
+      // Optional here: checkout asks for the phone of whoever receives or picks up the order.
+      phone: form.phone.trim(),
       termsAccepted: true,
     });
   };
@@ -216,7 +218,7 @@ export function SignUpFlow({
         )}
         {expanded && (
           <>
-            <Field label="Teléfono">
+            <Field label="Celular (opcional)">
               <span className="signup-phone">
                 <span className="signup-phone-code">
                   <PeruFlag /> +51
@@ -224,7 +226,6 @@ export function SignUpFlow({
                 <input
                   {...field('phone')}
                   type="tel"
-                  required
                   inputMode="numeric"
                   pattern="9[0-9]{8}"
                   title="Celular de 9 dígitos que empieza con 9"

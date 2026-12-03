@@ -235,8 +235,8 @@ export const api = {
     }),
   sendContact: (message: {
     name: string;
-    email: string;
-    phone: string;
+    email?: string;
+    phone?: string;
     subject: string;
     orderReference?: string;
     message: string;

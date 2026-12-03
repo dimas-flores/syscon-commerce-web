@@ -3025,3 +3025,9 @@ html body .store-footer-contact li { align-items: center; gap: 10px; }
 html body .store-footer-contact img { margin-top: 0; }
 html body .store-footer-payments { margin-top: 28px; }
 html body .store-footer .store-payment-brand { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; font-size: 13px; line-height: 20px; color: #dbe7f5; }
+
+/* form-cro: nota de "con uno basta" pegada a los campos de contacto. */
+.contact-form .contact-form-hint { margin: -4px 0 16px; font-size: 13px; line-height: 18px; color: var(--c-text); }
+/* La alternativa por correo es un enlace, no un segundo botón principal. */
+html body .contact-form .contact-submit .link-button { display: inline; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--c-navy); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+html body .contact-form .contact-submit .link-button:hover { color: var(--c-navy-dark); background: none; }

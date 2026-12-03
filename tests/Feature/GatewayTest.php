@@ -550,4 +550,24 @@ class GatewayTest extends TestCase
         $this->withSession($super)->postJson('/web-api/admin/internal-uses', ['productId' => $product, 'quantity' => 1, 'reason' => 'Equipo de oficina'])->assertCreated();
         $this->assertNull(Cache::get('catalog.products'));
     }
+
+    public function test_contact_needs_only_one_way_to_answer(): void
+    {
+        Http::fake(['java.test/api/contact' => Http::response(['success' => true, 'data' => ['id' => 'c-1']], 201)]);
+        $base = ['name' => 'Rosa Quispe', 'subject' => 'Ventas y cotizaciones', 'message' => 'Quisiera cotizar 4 cámaras IP.'];
+        $this->postJson('/web-api/contact', $base + ['phone' => '951520380'])->assertCreated();
+        $this->postJson('/web-api/contact', $base + ['email' => 'rosa@example.com'])->assertCreated();
+        $this->postJson('/web-api/contact', $base)->assertUnprocessable()
+            ->assertJsonPath('errors.phone.0', 'Déjanos tu celular o tu correo para poder responderte.');
+    }
+
+    public function test_register_accepts_an_account_without_phone(): void
+    {
+        Http::fake(['java.test/api/auth/register' => Http::response(['success' => true, 'data' => ['id' => 'u-1']], 201)]);
+        $this->postJson('/web-api/register', [
+            'email' => 'nuevo@example.com', 'password' => 'una-clave-muy-larga', 'firstName' => 'Ana', 'lastName' => 'Mamani',
+            'phone' => '', 'termsAccepted' => true,
+        ])->assertCreated();
+        Http::assertSent(fn ($request) => $request->url() === 'http://java.test/api/auth/register' && $request['phone'] === null);
+    }
 }
