@@ -7,6 +7,8 @@ import {
   HomeHero,
   ProductRail,
   StoreBenefits,
+  BrandStrip,
+  TrustStrip,
 } from '../components/home/HomeSections';
 import { ArrowRightIcon } from '../components/icons';
 import { FiconBanner } from '../components/home/FiconBanner';
@@ -46,6 +48,18 @@ export function Home() {
     () =>
       data && {
         categories: groupProducts(data, 'category'),
+        // Real brands of the catalog, most products first; generic or demo labels are not brands.
+        brands: Object.entries(
+          data.reduce<Record<string, number>>((count, product) => {
+            const brand = product.brand?.trim();
+            if (brand && !/^(demo\b|gen[eé]ric|syscon$)/i.test(brand))
+              count[brand] = (count[brand] ?? 0) + 1;
+            return count;
+          }, {}),
+        )
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 8)
+          .map(([brand]) => brand),
         featured: pickFeatured(data, 4),
         // One product per slide: two cameras (security and business slides) and one network device.
         heroProducts: [
@@ -77,6 +91,8 @@ export function Home() {
           <CategoryCarousel categories={summary.categories} />
         )}
       </div>
+      <TrustStrip />
+      {summary && <BrandStrip brands={summary.brands} />}
       {loading ? (
         <Loading />
       ) : error ? (

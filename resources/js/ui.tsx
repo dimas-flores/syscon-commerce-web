@@ -6,6 +6,7 @@ import type { Product } from './types';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { PageMain } from './components/layout/PageMain';
+import { WhatsappButton } from './components/layout/WhatsappButton';
 import { BoxIcon } from './components/icons';
 
 export function useData<T>(
@@ -100,6 +101,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <Header />
       <PageMain>{children}</PageMain>
       <Footer />
+      <WhatsappButton />
     </>
   );
 }
