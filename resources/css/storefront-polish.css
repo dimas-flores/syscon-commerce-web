@@ -2761,3 +2761,26 @@ img.is-reference-photo {
   background: #fef3c7;
   color: #92400e;
 }
+
+/* Móvil: botones y enlaces de acción de al menos 44 px de alto (guía de áreas táctiles). */
+@media (max-width: 720px) {
+  .card-product-add,
+  .card-product .button,
+  .card-product a.button,
+  .catalog-card-add,
+  .catalog-body button,
+  .catalog-body select,
+  .product-view button,
+  .product-view .flow-button,
+  .product-info-link,
+  .cart-layout button,
+  .cart-layout .flow-button,
+  .checkout-layout button,
+  .contact-form button {
+    min-height: 44px;
+  }
+  .product-info-link {
+    display: flex;
+    align-items: center;
+  }
+}

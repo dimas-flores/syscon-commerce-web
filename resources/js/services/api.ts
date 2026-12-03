@@ -112,11 +112,18 @@ export type OrderFilters = {
   page?: number;
 };
 export type PaymentFilters = { status?: string; q?: string; page?: number };
+let productsCache: { at: number; data: Product[] } | null = null;
 export const api = {
-  products: async () =>
-    (await request<Product[]>('/catalog/products')).filter(
+  // The catalog is the same for everyone and the cart, checkout and listings all read it: a short
+  // in-memory cache avoids waiting for it again on every page change.
+  products: async () => {
+    if (productsCache && Date.now() - productsCache.at < 30_000) return productsCache.data;
+    const data = (await request<Product[]>('/catalog/products')).filter(
       (product) => product.category !== 'Pruebas locales',
-    ),
+    );
+    productsCache = { at: Date.now(), data };
+    return data;
+  },
   adminProducts: () => request<AdminProduct[]>('/admin/products'),
   categories: async () =>
     (await request<string[]>('/catalog/categories')).filter(

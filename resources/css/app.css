@@ -254,8 +254,8 @@ html body .ficon-banner-tag { color: #0f1c33 !important; }
 /* Skill UI/UX Pro Max sobre la marca azul: acento naranja para la compra, Rubik + Nunito Sans y checklist */
 body, button, input, select, textarea { font-family: 'Nunito Sans', 'Nunito Sans', sans-serif; }
 h1, h2, h3, [class*='title'] { font-family: Rubik, 'Nunito Sans', sans-serif; }
-:root { --c-accent: #be185d; --c-accent-dark: #9d174d; }
-/* Acento (10 %): magenta solo en «Agregar al carrito» y «Solicitar cotización». Blanco sobre #be185d = 6,04:1. */
+:root { --c-accent: #1a4488; --c-accent-dark: #12306b; }
+/* Un solo color para la acción principal: el azul de marca (blanco sobre #1a4488 = 9,4:1). */
 html body .catalog-card-add:not(:disabled), html body .accent-action:not(:disabled) {
   background: var(--c-accent) !important; color: #fff !important; border-color: var(--c-accent) !important; }
 html body .catalog-card-add:hover:not(:disabled), html body .accent-action:hover:not(:disabled) { background: var(--c-accent-dark) !important; color: #fff !important; border-color: var(--c-accent-dark) !important; }
@@ -495,3 +495,7 @@ html body .store-header .category-menu-toggle.active, html body .store-header .c
 .guest-form .guest-terms input { width: 20px; height: 20px; margin-top: 2px; }
 .guest-form .guest-alt { margin: 0; color: var(--c-text); }
 .guest-form .guest-alt a, .guest-form .guest-terms a { color: var(--c-sky-text); }
+
+/* En la ficha, «Comprar ahora» es la acción principal; «Agregar al carrito» queda como secundaria (contorno azul). */
+html body .product-buy .flow-button.is-soft.accent-action:not(:disabled) { background: #fff !important; color: var(--c-navy) !important; border: 2px solid var(--c-navy) !important; }
+html body .product-buy .flow-button.is-soft.accent-action:hover:not(:disabled) { background: var(--c-sky-soft, #eaf2fb) !important; color: var(--c-navy-dark) !important; border-color: var(--c-navy-dark) !important; }
