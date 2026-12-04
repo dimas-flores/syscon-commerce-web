@@ -823,13 +823,26 @@ export function BrandStrip({ brands }: { brands: string[] }) {
   return (
     <section className="home-brands" aria-labelledby="home-brands">
       <h2 id="home-brands">Marcas que vendemos</h2>
-      <ul>
-        {brands.map((brand) => (
-          <li key={brand}>
-            <Link to={`/catalogo?${new URLSearchParams({ marca: brand })}`}>{brand}</Link>
-          </li>
-        ))}
-      </ul>
+      {/* A continuous ribbon: the list runs twice so the loop has no seam. The copy is hidden
+          from screen readers and the keyboard; hovering or focusing a brand pauses it. */}
+      <div className="home-brands-marquee">
+        <div className="home-brands-track">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1 || undefined}>
+              {brands.map((brand) => (
+                <li key={brand}>
+                  <Link
+                    to={`/catalogo?${new URLSearchParams({ marca: brand })}`}
+                    tabIndex={copy === 1 ? -1 : undefined}
+                  >
+                    {brand}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
