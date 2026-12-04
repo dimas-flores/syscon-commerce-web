@@ -199,3 +199,7 @@ html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-se
   text-decoration: none;
 }
 html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-secondary:hover { background: rgba(255, 255, 255, 0.12) !important; }
+
+/* The logo is a JPG on white: multiply blends its white box into the parchment footer. */
+html body:not(:has(.bo-shell)) .store-footer .brand-image { mix-blend-mode: multiply; }
+html body:not(:has(.bo-shell)) .store-footer .store-payment-brand svg { color: #424245; opacity: 1; }
