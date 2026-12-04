@@ -167,21 +167,6 @@ html body:not(:has(.bo-shell)) .product-quick-buy {
   box-shadow: none;
 }
 
-/* ---------- Footer: parchment, small muted type, relaxed link columns ---------- */
-html body:not(:has(.bo-shell)) .store-footer,
-html body:not(:has(.bo-shell)) .store-footer-bottom {
-  background: var(--apple-parchment);
-  color: var(--apple-muted);
-}
-html body:not(:has(.bo-shell)) .store-footer { border-top: 1px solid var(--apple-hairline); }
-html body:not(:has(.bo-shell)) .store-footer :is(a, p, li, span) { color: #424245; font-size: 13px; }
-html body:not(:has(.bo-shell)) .store-footer :is(h2, h3) { color: var(--apple-ink); font-size: 13px; font-weight: 600; letter-spacing: 0; }
-html body:not(:has(.bo-shell)) .store-footer a:hover { color: var(--apple-blue); text-decoration: underline; }
-html body:not(:has(.bo-shell)) .store-footer-bottom { border-top: 1px solid var(--apple-hairline); }
-html body:not(:has(.bo-shell)) .store-footer-bottom :is(a, p, span) { color: #6e6e73; font-size: 12px; }
-html body:not(:has(.bo-shell)) .store-footer img { filter: brightness(0) saturate(100%) opacity(0.55); }
-html body:not(:has(.bo-shell)) .store-footer .brand img { filter: none; }
-
 /* ---------- Accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {
   html body:not(:has(.bo-shell)) :is(button, .button, [class*='button'], a):active { transform: none; }
@@ -199,7 +184,3 @@ html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-se
   text-decoration: none;
 }
 html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-secondary:hover { background: rgba(255, 255, 255, 0.12) !important; }
-
-/* The logo is a JPG on white: multiply blends its white box into the parchment footer. */
-html body:not(:has(.bo-shell)) .store-footer .brand-image { mix-blend-mode: multiply; }
-html body:not(:has(.bo-shell)) .store-footer .store-payment-brand svg { color: #424245; opacity: 1; }
