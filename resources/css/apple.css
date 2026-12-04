@@ -1,0 +1,201 @@
+/*
+ * Capa «estilo Apple» para la tienda (no el backoffice), según el DESIGN.md de Apple de
+ * awesome-design-md: un solo color de acción, tinta casi negra, superficies blancas y
+ * «parchment», títulos 600 con tracking negativo, botones en píldora que se encogen al
+ * presionarlos, tarjetas de 18px con línea fina y sin sombras, header translúcido.
+ * Se carga al final; quitar este archivo (y su import en app.tsx) devuelve el diseño anterior.
+ */
+
+/* ---------- Tokens ---------- */
+html body:not(:has(.bo-shell)) {
+  --apple-blue: #0066cc;
+  --apple-blue-focus: #0071e3;
+  --apple-ink: #1d1d1f;
+  --apple-muted: #6e6e73;
+  --apple-parchment: #f5f5f7;
+  --apple-hairline: #e0e0e0;
+  --apple-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --apple-font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* The store's own tokens, remapped: one action blue, ink for text and headings. */
+  --c-ink: var(--apple-ink);
+  --c-text: var(--apple-muted);
+  --c-dark: var(--apple-ink);
+  --c-navy: var(--apple-ink);
+  --c-navy-dark: #000;
+  --c-sky: var(--apple-blue);
+  --c-sky-text: var(--apple-blue);
+  --c-sky-soft: #f0f5fb;
+  --c-sky-mid: #d6e6f7;
+  --c-bg: var(--apple-parchment);
+  --c-bg-soft: var(--apple-parchment);
+  --c-line: var(--apple-hairline);
+  --c-line-soft: #ececec;
+  --c-accent: var(--apple-blue);
+  --c-accent-dark: #004f9e;
+  --c-cta: var(--apple-blue);
+  --c-cta-dark: #004f9e;
+  --c-cta-ink: #fff;
+  --shop-action: var(--apple-blue);
+  --syscon-brand-primary: var(--apple-ink);
+  --syscon-brand-cyan: var(--apple-blue);
+  --syscon-text-primary: var(--apple-ink);
+  --syscon-text-secondary: var(--apple-muted);
+  --syscon-border-default: var(--apple-hairline);
+  --syscon-surface-soft: var(--apple-parchment);
+
+  background: var(--apple-parchment);
+  color: var(--apple-ink);
+  font-family: var(--apple-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Typography ---------- */
+html body:not(:has(.bo-shell)) :is(body, button, input, select, textarea, p, li, a, span, small, strong, label, td, th) {
+  font-family: var(--apple-font);
+}
+html body:not(:has(.bo-shell)) #app :is(h1, h2, h3, h4, [class*='title']) {
+  font-family: var(--apple-font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+html body:not(:has(.bo-shell)) h1 { line-height: 1.07; letter-spacing: -0.02em; }
+html body:not(:has(.bo-shell)) :is(h2, h3) { line-height: 1.12; }
+html body:not(:has(.bo-shell)) .store-main p { line-height: 1.47; }
+
+/* ---------- Header: frosted, hairline, no shadow ---------- */
+html body:not(:has(.bo-shell)) .store-header {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+html body:not(:has(.bo-shell)) .store-header :is(.store-mainbar, .store-navbar) { background: transparent; }
+html body:not(:has(.bo-shell)) .store-header .store-navbar { border-top: 1px solid rgba(0, 0, 0, 0.05); }
+html body:not(:has(.bo-shell)) .store-header .store-nav a { color: var(--apple-ink); font-size: 14px; }
+html body:not(:has(.bo-shell)) .store-header .store-nav a:hover { background: transparent; color: var(--apple-blue); }
+html body:not(:has(.bo-shell)) .store-header .store-nav a:is(.active, [aria-current='page']) {
+  background: transparent;
+  color: var(--apple-ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--apple-ink);
+}
+html body:not(:has(.bo-shell)) .store-header .category-menu-toggle:is(:hover, .active, [aria-expanded='true']) { background: transparent; color: var(--apple-blue); }
+html body:not(:has(.bo-shell)) .store-header .store-search {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 9999px;
+  box-shadow: none;
+  overflow: hidden;
+}
+html body:not(:has(.bo-shell)) .store-header .store-search:focus-within { border-color: var(--apple-blue-focus); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25); }
+html body:not(:has(.bo-shell)) .store-header .store-search button { background: var(--apple-blue); border-radius: 9999px; }
+html body:not(:has(.bo-shell)) .store-header .store-search button:hover { background: var(--c-accent-dark); }
+html body:not(:has(.bo-shell)) .store-header :is(.store-account a, .store-account button, .store-cart-text small, .store-cart-text strong, .menu-toggle) { color: var(--apple-ink); }
+html body:not(:has(.bo-shell)) .store-header :is(.store-account a, .store-account button):hover { color: var(--apple-blue); }
+
+/* ---------- Buttons: blue pill for the action, ghost pill for the second one ---------- */
+html body:not(:has(.bo-shell)) #app :is(.button-primary, .flow-button, .catalog-card-add, .accent-action, a.is-primary, button.is-primary, .business-security-primary, .ficon-banner-cta, .promo-banner-cta) {
+  background: var(--apple-blue) !important;
+  border-color: var(--apple-blue) !important;
+  color: #fff !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+html body:not(:has(.bo-shell)) #app :is(.button-primary, .flow-button, .catalog-card-add, .accent-action, a.is-primary, button.is-primary, .business-security-primary, .ficon-banner-cta, .promo-banner-cta):hover:not(:disabled) {
+  background: var(--c-accent-dark) !important;
+  border-color: var(--c-accent-dark) !important;
+}
+html body:not(:has(.bo-shell)) #app :is(.flow-button.is-soft, .button-secondary, .contact-channels a:not(.contact-channel-alt), .about-cta-actions a:not(.is-primary), .about-hero a:not(.is-primary), .product-quote button, .home-catalog-cta a, .catalog-help a) {
+  background: transparent !important;
+  color: var(--apple-blue) !important;
+  border: 1px solid var(--apple-blue) !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.bo-shell)) #app :is(.flow-button.is-soft, .button-secondary, .contact-channels a:not(.contact-channel-alt), .about-cta-actions a:not(.is-primary), .about-hero a:not(.is-primary), .product-quote button, .home-catalog-cta a, .catalog-help a):hover {
+  background: #f0f5fb !important;
+}
+/* WhatsApp keeps its own green: it is the channel's recognised colour, not a second brand accent. */
+html body:not(:has(.bo-shell)) #app .contact-channels a.is-green.is-green { background: #1a7f45 !important; border-color: #1a7f45 !important; color: #fff !important; }
+/* The press: every button shrinks a little on pointer-down, instantly. */
+html body:not(:has(.bo-shell)) :is(button, .button, [class*='button'], a.is-primary, .catalog-card-add, .contact-channels a, .about-cta-actions a):active:not(:disabled) {
+  transform: scale(0.96);
+  transition: transform 80ms ease-out;
+}
+html body:not(:has(.bo-shell)) :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--apple-blue-focus);
+  outline-offset: 2px;
+}
+html body:not(:has(.bo-shell)) .link-button { color: var(--apple-blue); }
+
+/* ---------- Cards: white, 18px, hairline, no shadow ---------- */
+html body:not(:has(.bo-shell)) .store-main :is(.catalog-card, .contact-channels li, .about-business-lines li, .about-purpose article, .about-visit li, .purchase-information-card, .checkout-card, .side-card, .order-summary, .contact-form, .contact-faq, .home-trust, .store-benefits > div, .category-card, .home-category-card, .product-more, .account-card, .portal-card) {
+  background: #fff;
+  border: 1px solid var(--apple-hairline) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+}
+html body:not(:has(.bo-shell)) .store-main .catalog-card:hover { border-color: #c8c8cc !important; transform: none; }
+html body:not(:has(.bo-shell)) .store-main .catalog-card-media { border-radius: 12px; background: var(--apple-parchment); }
+/* The one shadow of the system: product photos resting on their surface. */
+html body:not(:has(.bo-shell)) .store-main .product-photo-viewer img:first-of-type { filter: drop-shadow(3px 5px 30px rgba(0, 0, 0, 0.12)); }
+
+/* Prices: ink, semibold, not a brand colour. */
+html body:not(:has(.bo-shell)) :is(.catalog-card-price, .product-detail-price, .price) { color: var(--apple-ink); font-weight: 600; letter-spacing: -0.01em; }
+
+/* Inputs: pill-free rects with a soft hairline and the blue focus ring. */
+html body:not(:has(.bo-shell)) .store-main :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  border: 1px solid #d2d2d7;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+}
+html body:not(:has(.bo-shell)) .store-main :is(input, select, textarea):focus { border-color: var(--apple-blue-focus); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2); outline: none; }
+
+/* Mobile quick-buy bar: frosted, like Apple's floating buy bar. */
+html body:not(:has(.bo-shell)) .product-quick-buy {
+  background: rgba(245, 245, 247, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: none;
+}
+
+/* ---------- Footer: parchment, small muted type, relaxed link columns ---------- */
+html body:not(:has(.bo-shell)) .store-footer,
+html body:not(:has(.bo-shell)) .store-footer-bottom {
+  background: var(--apple-parchment);
+  color: var(--apple-muted);
+}
+html body:not(:has(.bo-shell)) .store-footer { border-top: 1px solid var(--apple-hairline); }
+html body:not(:has(.bo-shell)) .store-footer :is(a, p, li, span) { color: #424245; font-size: 13px; }
+html body:not(:has(.bo-shell)) .store-footer :is(h2, h3) { color: var(--apple-ink); font-size: 13px; font-weight: 600; letter-spacing: 0; }
+html body:not(:has(.bo-shell)) .store-footer a:hover { color: var(--apple-blue); text-decoration: underline; }
+html body:not(:has(.bo-shell)) .store-footer-bottom { border-top: 1px solid var(--apple-hairline); }
+html body:not(:has(.bo-shell)) .store-footer-bottom :is(a, p, span) { color: #6e6e73; font-size: 12px; }
+html body:not(:has(.bo-shell)) .store-footer img { filter: brightness(0) saturate(100%) opacity(0.55); }
+html body:not(:has(.bo-shell)) .store-footer .brand img { filter: none; }
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html body:not(:has(.bo-shell)) :is(button, .button, [class*='button'], a):active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html body:not(:has(.bo-shell)) :is(.store-header, .product-quick-buy) { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* Second action over a dark photo: a white ghost pill, so the blue one stays the only action. */
+html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-secondary {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  color: #fff !important;
+  border-radius: 9999px !important;
+  text-decoration: none;
+}
+html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-secondary:hover { background: rgba(255, 255, 255, 0.12) !important; }
