@@ -73,13 +73,10 @@ html body:not(:has(.bo-shell)) #app .home-hero .home-hero-secondary.home-hero-se
   text-decoration: none;
 }
 
-/* ---------- Portada: fija, un mensaje, dos acciones, una foto; sin degradado hacia las categorías ---------- */
-html body:not(:has(.bo-shell)) .home-carousel .home-hero-feature,
-html body:not(:has(.bo-shell)) .home-carousel :is(.home-carousel-arrow, .home-carousel-dots, .home-carousel-pause) { display: none !important; }
+/* ---------- Portada: el carrusel publicitario se queda; sin desvanecido hacia las categorías ---------- */
 html body:not(:has(.bo-shell)) .home .home-top .home-carousel .home-hero {
   min-height: 440px;
   padding-bottom: 72px;
-  grid-template-columns: minmax(0, 1fr);
   -webkit-mask-image: none;
   mask-image: none;
 }
