@@ -3,8 +3,6 @@ import { useAccountPath } from '../hooks/useAccountPath';
 import team from '../../images/photos/nosotros.webp';
 import homeIcon from '../../images/catalog/home.svg';
 import {
-  ArrowRightIcon,
-  CheckIcon,
   HeadsetIcon,
   SearchIcon,
   ShieldIcon,
@@ -116,9 +114,6 @@ export function About() {
               microempresas y personas, con información clara, cotizaciones oportunas y asistencia
               técnica en la región.
             </p>
-            <span>
-              <CheckIcon size={14} /> Información y cotizaciones claras
-            </span>
           </article>
           <article>
             <i>
@@ -129,9 +124,6 @@ export function About() {
               Ser reconocida en el sur del Perú como una empresa de tecnología y seguridad
               electrónica con procesos integrados y un canal digital confiable.
             </p>
-            <span>
-              <ArrowRightIcon size={14} /> Servicio en el sur del Perú
-            </span>
           </article>
         </div>
       </section>

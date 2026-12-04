@@ -279,20 +279,16 @@ export function ContactForm() {
         </label>
         <div className="contact-submit">
           <button type="submit" disabled={sending}>
-            {sending ? 'Enviando…' : 'Enviar y recibir respuesta'} <ArrowRightIcon size={16} />
+            {sending ? 'Enviando…' : 'Enviar consulta'} <ArrowRightIcon size={16} />
           </button>
-          <span>
-            <MailIcon size={13} /> También puedes{' '}
-            <button type="button" className="link-button" onClick={mailFallback}>
-              escribirnos desde tu correo
-            </button>
-            .
-          </span>
         </div>
         {/* Below the button: a message must not push the button the visitor is tapping. */}
         {error && (
           <p className="notice error" role="alert">
-            {error}
+            {error}{' '}
+            <button type="button" className="link-button" onClick={mailFallback}>
+              <MailIcon size={13} /> Enviarlo desde tu correo
+            </button>
           </p>
         )}
       </form>
