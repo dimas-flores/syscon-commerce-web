@@ -23,14 +23,22 @@
     <meta property="og:title" content="{{ $seo['title'] ?? 'SYSCON Commerce · Tecnología, redes y seguridad' }}">
     <meta property="og:description" content="{{ $seo['description'] ?? 'Catálogo y compras de tecnología, redes y seguridad para empresas. Grupo SYSCON, Juliaca.' }}">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ $seo['image'] ?? asset('og-image.png') }}">
-    <meta property="og:image:type" content="image/png">
+    @php
+        // The type follows the real file (product photos are .webp); only the default card is 1200x630.
+        $ogImage = $seo['image'] ?? asset('og-image.png');
+        $ogPath = strtolower(parse_url($ogImage, PHP_URL_PATH) ?? '');
+        $ogType = str_ends_with($ogPath, '.webp') ? 'image/webp' : (preg_match('/\.jpe?g$/', $ogPath) ? 'image/jpeg' : 'image/png');
+    @endphp
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:type" content="{{ $ogType }}">
+    @unless (isset($seo['image']))
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    @endunless
     <meta property="og:image:alt" content="SYSCON, Grupo Tecnología Informática">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $seo['title'] ?? 'SYSCON Commerce · Tecnología, redes y seguridad' }}">
-    <meta name="twitter:image" content="{{ asset('og-image.png') }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
     {{-- Fuentes con <link> en vez de @import en el CSS: el navegador las pide en paralelo con el CSS. --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

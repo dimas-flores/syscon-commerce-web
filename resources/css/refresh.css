@@ -249,3 +249,23 @@ html body:not(:has(.bo-shell)) #app .store-header .category-menu-panel :is(.cate
 @media (max-width: 700px) {
   html body:not(:has(.bo-shell)) #app .brand-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
+
+/* ---------- Ficha: botones sueltos del bloque de compra (p. ej. «Consultar cobertura») con alto de botón ---------- */
+html body:not(:has(.bo-shell)) #app .product-buy > .flow-button { flex: none; width: 100%; min-width: 0; min-height: 48px; }
+
+/* ---------- Marcador de carga con forma de formulario (Ingresar, Registro, Contacto, Compra…) ---------- */
+html body .loading-form { display: grid; gap: 18px; width: min(440px, 100%); margin: 24px auto; padding: 28px; border: 1px solid var(--c-line, #e2e8f0); border-radius: 18px; background: #fff; }
+html body .loading-form > span { display: grid; gap: 8px; }
+html body .loading-form s { display: block; text-decoration: none; border-radius: 8px; background: #eef2f7; animation: skeleton-pulse 1.2s ease-in-out infinite alternate; }
+html body .loading-form .is-title { width: 60%; height: 24px; }
+html body .loading-form .is-label { width: 30%; height: 12px; }
+html body .loading-form .is-input { height: 44px; }
+html body .loading-form .is-button { height: 48px; border-radius: 9999px; }
+@media (prefers-reduced-motion: reduce) { html body .loading-form s { animation: none; } }
+
+/* ---------- Búsqueda sin resultados: mensaje, borrar, sugerencias y asesor, en ese orden ---------- */
+html body:not(:has(.bo-shell)) #app .catalog-empty-actions { display: grid; justify-items: center; gap: 12px; }
+html body:not(:has(.bo-shell)) #app .catalog-empty-try { margin: 0; font-size: 14px; color: var(--c-text); }
+html body:not(:has(.bo-shell)) #app .catalog-empty-try a,
+html body:not(:has(.bo-shell)) #app .catalog-empty-adviser { color: var(--c-sky-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+html body:not(:has(.bo-shell)) #app .catalog-empty-adviser { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; }

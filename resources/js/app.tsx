@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { StateProvider, useShop } from './state';
 import { AddToCartProvider } from './components/cart/AddToCartDialog';
-import { Layout, Loading, RequireAuth } from './ui';
+import { Layout, RequireAuth, RouteLoading } from './ui';
 import { GuestCheckout } from './components/checkout/GuestCheckout';
 import { AccountLayout } from './components/account/AccountLayout';
 import { SkipLink } from './components/layout/SkipLink';
@@ -78,7 +78,7 @@ const NotFound = lazy(() =>
 function StoreRoutes() {
   return (
     <Layout>
-      <Suspense fallback={<Loading page cards />}>
+      <Suspense fallback={<RouteLoading />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/catalogo" element={<Catalog />} />
@@ -142,7 +142,7 @@ function App() {
         <RouteMeta />
         <IdleSession />
         <AddToCartProvider>
-          <Suspense fallback={<Loading page cards />}>
+          <Suspense fallback={<RouteLoading />}>
             <PasswordGate>
               <Routes>
                 {/* The backoffice has its own layout, separate from the public store. */}

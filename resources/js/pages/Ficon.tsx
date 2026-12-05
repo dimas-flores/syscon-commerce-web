@@ -79,7 +79,7 @@ export function Ficon() {
           </Link>
           <Link
             className="button button-secondary"
-            to={`/catalogo?${catalogParams.category}=Routers`}
+            to={`/catalogo?${catalogParams.category}=Redes`}
           >
             Ver routers y Wi-Fi
           </Link>

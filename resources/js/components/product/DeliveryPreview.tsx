@@ -34,7 +34,7 @@ export function DeliveryPreview({ showTitle = true }: { showTitle?: boolean }) {
             <div>
               <TruckIcon size={19} />
               <span>Envío a domicilio</span>
-              <strong>{delivery === null ? 'Sujeto a coordinación' : price(delivery)}</strong>
+              <strong>{delivery === null ? 'Costo según dirección' : price(delivery)}</strong>
             </div>
           </div>
           <details className="delivery-location-details">
@@ -54,10 +54,19 @@ export function DeliveryPreview({ showTitle = true }: { showTitle?: boolean }) {
                 <strong>Cobertura:</strong> {data.delivery.areas}
               </p>
             )}
-            <p>
-              Confirma la modalidad y el total al finalizar tu compra. Para otros destinos,{' '}
-              <Link to="/contacto">consulta con nosotros</Link>.
-            </p>
+            {/* Same words as the FAQ and the cart: who confirms the shipping cost, and when. */}
+            {data?.delivery.enabled ? (
+              <p>
+                Eliges la modalidad y ves el total antes de pagar. Para otros destinos,{' '}
+                <Link to="/contacto">consulta con nosotros</Link>.
+              </p>
+            ) : (
+              <p>
+                Al comprar eliges retiro en tienda. Si prefieres envío a domicilio, el asesor que
+                coordina tu pedido te indica el costo y el plazo según tu dirección antes de
+                enviarlo.
+              </p>
+            )}
           </details>
         </>
       )}

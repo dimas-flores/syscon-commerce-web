@@ -86,6 +86,34 @@ export function Loading({ page = false, cards = false }: { page?: boolean; cards
     </div>
   );
 }
+/** Pages whose first view is a list of products: their placeholder is a row of cards. */
+const cardPages = /^\/($|catalogo|categorias|producto|ficon|cuenta\/productos)/;
+/** Pages whose first view is a form: their placeholder is a form, not catalog cards. */
+const formPages =
+  /^\/(ingresar|registro|recuperar|restablecer|checkout|contacto|libro-de-reclamaciones|trabaja-con-nosotros)/;
+
+/** Placeholder while a page's code arrives, shaped like the page being opened. */
+export function RouteLoading() {
+  const { pathname } = useLocation();
+  if (formPages.test(pathname))
+    return (
+      <div className="loading is-page" role="status">
+        <span className="visually-hidden">Cargando…</span>
+        <div className="loading-form" aria-hidden="true">
+          <s className="is-title" />
+          {[0, 1, 2].map((field) => (
+            <span key={field}>
+              <s className="is-label" />
+              <s className="is-input" />
+            </span>
+          ))}
+          <s className="is-button" />
+        </div>
+      </div>
+    );
+  return <Loading page cards={cardPages.test(pathname)} />;
+}
+
 export function Empty({
   title,
   text,

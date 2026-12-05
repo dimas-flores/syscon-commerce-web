@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 
-const faqs = [
+const faqs: { q: string; a: ReactNode }[] = [
   {
     q: '¿Cómo puedo comprar y solicitar una factura con mi RUC?',
     a: 'Agrega los productos al carrito y continúa con tu compra; no necesitas cuenta. Al finalizar la compra elige boleta o factura, registra los datos y confirma el pedido. Luego podrás consultar el estado del pedido y del comprobante con el enlace que te enviamos por correo.',
@@ -11,7 +12,7 @@ const faqs = [
   },
   {
     q: '¿Cómo y en cuánto tiempo recibo mi producto?',
-    a: 'Preparamos tu pedido en cuanto se confirma el pago y un asesor te escribe para coordinar el retiro en tienda, con cita previa, o el envío. El plazo de entrega te lo confirma en ese momento.',
+    a: 'El retiro en nuestra tienda de Juliaca es gratis y con cita previa. Preparamos tu pedido en cuanto se confirma el pago y un asesor te escribe por WhatsApp o correo para coordinar el día y la hora. Si prefieres envío a domicilio, ese asesor te indica el costo y el plazo según tu dirección antes de enviarlo.',
   },
   {
     q: '¿Cómo solicito soporte técnico para la activación o instalación de mi producto?',
@@ -19,11 +20,24 @@ const faqs = [
   },
   {
     q: '¿Cómo consulto el estado de mi pedido?',
-    a: 'Ingresa a Mi cuenta > Mis pedidos: verás el estado, el detalle y el pago de cada compra.',
+    a: (
+      <>
+        <strong>Con cuenta:</strong> inicia sesión y entra a «Mis pedidos». Verás el estado, el
+        detalle y el pago de cada compra. <strong>Si compraste como invitado:</strong> desde el
+        mismo equipo entra a «Mis pedidos», o usa el botón «Ver mi pedido» del correo de
+        confirmación. Desde otro equipo, crea una contraseña con tu mismo correo en{' '}
+        <Link to="/recuperar">¿Olvidaste tu contraseña?</Link> y luego entra a «Mis pedidos».
+      </>
+    ),
   },
   {
     q: '¿Los productos cuentan con garantía oficial de fábrica?',
-    a: 'Sí, según el fabricante de cada producto. Revisa las condiciones en Información de compra.',
+    a: (
+      <>
+        Sí, según el fabricante de cada producto. Revisa las condiciones en{' '}
+        <Link to="/informacion-de-compra">Información de compra</Link>.
+      </>
+    ),
   },
 ];
 
@@ -37,7 +51,7 @@ export function ContactFaq() {
   return (
     <section id="preguntas" className="contact-faq" aria-labelledby="contact-faq-title">
       <div className="contact-center">
-        <h2 id="contact-faq-title">Preguntas Frecuentes</h2>
+        <h2 id="contact-faq-title">Preguntas frecuentes</h2>
         <p>Respuestas rápidas a las consultas más comunes de nuestros clientes.</p>
       </div>
       <ul>
