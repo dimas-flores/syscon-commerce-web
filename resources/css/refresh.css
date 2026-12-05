@@ -199,3 +199,8 @@ html body:not(:has(.bo-shell)) #app .add-dialog-actions .is-text {
   color: var(--c-sky-text) !important; text-decoration: underline; text-underline-offset: 3px; font-weight: 600;
 }
 html body:not(:has(.bo-shell)) #app p.product-quote .link-button { padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; }
+
+/* ---------- Flechas de las filas: siempre encima de las tarjetas; apagadas al llegar al final ---------- */
+html body:not(:has(.bo-shell)) .home-category-rail-arrow { z-index: 4; }
+html body:not(:has(.bo-shell)) .home-category-rail-arrow:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+html body:not(:has(.bo-shell)) .home-category-rail-arrow:disabled:active { transform: none; }
