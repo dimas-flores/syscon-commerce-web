@@ -200,7 +200,24 @@ html body:not(:has(.bo-shell)) #app .add-dialog-actions .is-text {
 }
 html body:not(:has(.bo-shell)) #app p.product-quote .link-button { padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; }
 
-/* ---------- Flechas de las filas: siempre encima de las tarjetas; apagadas al llegar al final ---------- */
+/* ---------- Flechas de las filas: siempre encima de las tarjetas ---------- */
 html body:not(:has(.bo-shell)) .home-category-rail-arrow { z-index: 4; }
-html body:not(:has(.bo-shell)) .home-category-rail-arrow:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
-html body:not(:has(.bo-shell)) .home-category-rail-arrow:disabled:active { transform: none; }
+
+/* ---------- Tarjeta final de cada fila: «Ver todas…» ---------- */
+html body:not(:has(.bo-shell)) #app li.home-rail-more > a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  height: 100%; min-height: 220px; padding: 24px; text-align: center; text-decoration: none;
+  border: 1px dashed var(--c-sky-mid, #7fcff5); border-radius: 18px; background: var(--c-sky-soft, #eaf6fd);
+  color: var(--c-navy);
+}
+html body:not(:has(.bo-shell)) #app li.home-rail-more strong { font-size: 17px; font-weight: 700; color: var(--c-navy); }
+html body:not(:has(.bo-shell)) #app li.home-rail-more .home-rail-more-icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px;
+  border-radius: 9999px; background: var(--c-sky); color: var(--x-action-ink, #0f1c33);
+  transition: transform 160ms ease-out;
+}
+html body:not(:has(.bo-shell)) #app li.home-rail-more > a:hover { border-style: solid; }
+html body:not(:has(.bo-shell)) #app li.home-rail-more > a:hover .home-rail-more-icon { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  html body:not(:has(.bo-shell)) #app li.home-rail-more > a:hover .home-rail-more-icon { transform: none; }
+}

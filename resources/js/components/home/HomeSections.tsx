@@ -25,6 +25,7 @@ import { PromoCard } from './PromoCard';
 import { categoryPhoto } from '../../lib/categoryPhoto';
 import { ProductImage } from '../ProductImage';
 import {
+  ArrowRightIcon,
   BoxIcon,
   BuildingIcon,
   ChevronLeftIcon,
@@ -457,7 +458,7 @@ function useRail(items: number) {
       left: direction * rail.current.clientWidth * 0.8,
       behavior: 'smooth',
     });
-  return { rail, edges, update, move, scrolls: !(edges.start && edges.end) };
+  return { rail, edges, update, move };
 }
 
 /** Fiber internet plans have their own Ficon banner on the home page, so no card here. */
@@ -465,7 +466,7 @@ const hiddenInRail = /fibra|internet/;
 
 export function CategoryCarousel({ categories: all }: { categories: CatalogGroup[] }) {
   const categories = all.filter((category) => !hiddenInRail.test(normalize(category.name)));
-  const { rail, edges, update, move, scrolls } = useRail(categories.length);
+  const { rail, edges, update, move } = useRail(categories.length);
 
   return (
     <section className="home-category-rail" aria-labelledby="home-categories">
@@ -491,26 +492,32 @@ export function CategoryCarousel({ categories: all }: { categories: CatalogGroup
             </Link>
           </li>
         ))}
+        <li className="home-rail-more">
+          <Link to="/categorias">
+            <strong>Ver todas las categorías</strong>
+            <span className="home-rail-more-icon" aria-hidden="true">
+              <ArrowRightIcon size={22} />
+            </span>
+          </Link>
+        </li>
       </ul>
-      {/* Arrows stay in place while the row scrolls: at an end they are only disabled, so a second
-          click never lands on the card underneath and opens it. No arrows when everything fits. */}
-      {scrolls && (
+      {/* At the end the next arrow goes away and the last card, "Ver todas las categorías", sits
+          there: a second click on the same spot opens the full list instead of a random category. */}
+      {!edges.start && (
         <button
           type="button"
           className="home-category-rail-arrow is-prev"
           aria-label="Ver categorías anteriores"
-          disabled={edges.start}
           onClick={() => move(-1)}
         >
           <ChevronLeftIcon size={22} />
         </button>
       )}
-      {scrolls && (
+      {!edges.end && (
         <button
           type="button"
           className="home-category-rail-arrow is-next"
           aria-label="Ver más categorías"
-          disabled={edges.end}
           onClick={() => move(1)}
         >
           <ChevronRightIcon size={22} />
@@ -537,7 +544,7 @@ export function ProductRail({
   /** Plural used by the arrow buttons: "Ver más {noun}". */
   noun: string;
 }) {
-  const { rail, edges, update, move, scrolls } = useRail(products.length);
+  const { rail, edges, update, move } = useRail(products.length);
   return (
     <section className="home-block home-product-rail" aria-labelledby={id}>
       <div className="section-head">
@@ -555,24 +562,30 @@ export function ProductRail({
               <PromoCard product={product} />
             </li>
           ))}
+          <li className="home-rail-more">
+            <Link to={link}>
+              <strong>{linkLabel}</strong>
+              <span className="home-rail-more-icon" aria-hidden="true">
+                <ArrowRightIcon size={22} />
+              </span>
+            </Link>
+          </li>
         </ul>
-        {scrolls && (
+        {!edges.start && (
           <button
             type="button"
             className="home-category-rail-arrow is-prev"
             aria-label={`Ver ${noun} anteriores`}
-            disabled={edges.start}
             onClick={() => move(-1)}
           >
             <ChevronLeftIcon size={22} />
           </button>
         )}
-        {scrolls && (
+        {!edges.end && (
           <button
             type="button"
             className="home-category-rail-arrow is-next"
             aria-label={`Ver más ${noun}`}
-            disabled={edges.end}
             onClick={() => move(1)}
           >
             <ChevronRightIcon size={22} />
