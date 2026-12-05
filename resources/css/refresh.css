@@ -246,3 +246,6 @@ html body:not(:has(.bo-shell)) #app .store-header .category-menu-panel :is(.cate
 html body:not(:has(.bo-shell)) #app .store-header .category-menu-panel :is(.category-menu-families button.is-active, .category-menu-families button:hover, .category-menu-families a:hover, .category-menu-sub a:hover, .category-menu-sub a:focus-visible) {
   color: var(--c-navy); background: var(--c-sky-soft);
 }
+@media (max-width: 700px) {
+  html body:not(:has(.bo-shell)) #app .brand-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
