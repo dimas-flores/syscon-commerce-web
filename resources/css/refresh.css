@@ -165,7 +165,7 @@ html body:not(:has(.bo-shell)) #app .store-header :is(.store-nav > a, .category-
 }
 
 /* ---------- Pie: dirección en Contacto; sello de pago junto a los enlaces legales ---------- */
-html body:not(:has(.bo-shell)) .store-footer-pin { display: inline-flex; flex: none; width: 20px; justify-content: center; color: #2dbcfe; }
-html body:not(:has(.bo-shell)) .store-footer-bottom-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; width: 100%; }
+html body:not(:has(.bo-shell)) .store-footer-pin { display: inline-flex; flex: none; width: 16px; justify-content: center; color: #2dbcfe; }
+html body:not(:has(.bo-shell)) .store-footer-bottom-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 32px; width: 100%; }
 html body:not(:has(.bo-shell)) .store-footer-bottom .store-payment-brand { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: #e6f5fdcc; }
 html body:not(:has(.bo-shell)) .store-footer-bottom .store-payment-brand svg { color: #2dbcfe; }
