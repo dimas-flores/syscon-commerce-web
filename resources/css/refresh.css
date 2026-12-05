@@ -221,3 +221,28 @@ html body:not(:has(.bo-shell)) #app li.home-rail-more > a:hover .home-rail-more-
 @media (prefers-reduced-motion: reduce) {
   html body:not(:has(.bo-shell)) #app li.home-rail-more > a:hover .home-rail-more-icon { transform: none; }
 }
+html body:not(:has(.bo-shell)) .store-footer-complaints {
+  display: inline-flex; padding: 4px 10px; border-radius: 12px; background: #fff;
+}
+html body:not(:has(.bo-shell)) .store-footer-complaints img { display: block; width: 100px; height: 60px; }
+html body:not(:has(.bo-shell)) .store-footer-complaints:focus-visible { outline: 2px solid #2dbcfe; outline-offset: 3px; }
+
+/* ---------- Marcas: nombre y cantidad, sin el escudo repetido ---------- */
+html body:not(:has(.bo-shell)) .brand-tiles a > span { display: flex; flex-direction: column; gap: 2px; }
+html body:not(:has(.bo-shell)) .brand-tiles small { font-size: 13px; color: var(--c-text); font-weight: 400; }
+
+/* ---------- Ingresar / Crear cuenta: la flecha va al lado de «Volver a la tienda» ---------- */
+html body:not(:has(.bo-shell)) .auth-footer .auth-footer-back { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; }
+
+/* ---------- Menú de Categorías: panel blanco como el resto del header (antes gris #333) ---------- */
+html body:not(:has(.bo-shell)) #app .store-header .category-menu-panel {
+  background: #fff; color: var(--c-ink); border: 1px solid var(--c-line); box-shadow: 0 12px 32px rgba(15, 28, 51, 0.12);
+}
+html body:not(:has(.bo-shell)) #app .store-header .category-menu-panel::before { border-bottom-color: #fff; }
+html body:not(:has(.bo-shell)) #app .store-header .category-menu-families { border-right: 1px solid var(--c-line); }
+html body:not(:has(.bo-shell)) #app .store-header .category-menu-panel :is(.category-menu-families button, .category-menu-families a, .category-menu-sub a) {
+  color: var(--c-ink); background: none;
+}
+html body:not(:has(.bo-shell)) #app .store-header .category-menu-panel :is(.category-menu-families button.is-active, .category-menu-families button:hover, .category-menu-families a:hover, .category-menu-sub a:hover, .category-menu-sub a:focus-visible) {
+  color: var(--c-navy); background: var(--c-sky-soft);
+}

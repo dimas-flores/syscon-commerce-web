@@ -7,7 +7,6 @@ import { api } from '../services/api';
 import { money, useShop } from '../state';
 import { useConfirmAdd } from '../components/cart/AddToCartDialog';
 import { ProductPhotoViewer } from '../components/product/ProductPhotoViewer';
-import { InfoRows } from '../components/cart/OrderSummary';
 import { PageSection } from '../components/layout/PageHero';
 import { QuantityStepper } from '../components/shared/QuantityStepper';
 import { DeliveryPreview } from '../components/product/DeliveryPreview';
@@ -366,40 +365,42 @@ export function ProductPage() {
       </section>
       <PageSection id="product-information" title="Información del producto">
         {description && <p className="product-description">{description}</p>}
-        {specifications.length > 0 && (
-          <section aria-label="Características técnicas">
-            <table className="product-specifications">
-              <caption className="visually-hidden">{data.name}</caption>
-              <tbody>
-                {specifications.map(({ label, value, text }, index) =>
-                  label ? (
-                    <tr key={index}>
-                      <th scope="row">{label}</th>
-                      <td>{value}</td>
-                    </tr>
-                  ) : (
-                    <tr key={index}>
-                      <td colSpan={2}>{text}</td>
-                    </tr>
-                  ),
-                )}
-              </tbody>
-            </table>
-          </section>
-        )}
+        {/* One table: the technical rows first, then brand, category and code. */}
+        <section aria-label="Características técnicas">
+          <table className="product-specifications">
+            <caption className="visually-hidden">{data.name}</caption>
+            <tbody>
+              {specifications.map(({ label, value, text }, index) =>
+                label ? (
+                  <tr key={index}>
+                    <th scope="row">{label}</th>
+                    <td>{value}</td>
+                  </tr>
+                ) : (
+                  <tr key={index}>
+                    <td colSpan={2}>{text}</td>
+                  </tr>
+                ),
+              )}
+              {[
+                ['Marca', publicBrand(data) || '—'],
+                ['Categoría', data.category || '—'],
+                ['Código', publicProductCode(data)],
+              ].map(([label, value]) => (
+                <tr key={label} className="is-meta">
+                  <th scope="row">{label}</th>
+                  <td>{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
         {!description && !specifications.length && (
           <p className="product-information-empty">
             Las características técnicas todavía no están publicadas.{' '}
             <Link to={inquiryUrl}>Si necesitas un dato técnico, pregúntanos.</Link>
           </p>
         )}
-        <InfoRows
-          rows={[
-            { label: 'Marca', value: publicBrand(data) || '—' },
-            { label: 'Categoría', value: data.category || '—' },
-            { label: 'Código', value: publicProductCode(data) },
-          ]}
-        />
       </PageSection>
       {related.length > 0 && (
         <PageSection title={data.category ? `Más en ${data.category}` : 'Productos relacionados'}>

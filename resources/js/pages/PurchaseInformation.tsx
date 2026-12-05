@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { PageHero, PageSection } from '../components/layout/PageHero';
-import { ShoppingBackLink } from '../components/shared/ShoppingBackLink';
 import { DeliveryPreview } from '../components/product/DeliveryPreview';
 import { useAccountPath } from '../hooks/useAccountPath';
 import { onlineGateway } from '../lib/sales';
@@ -15,12 +14,10 @@ export function PurchaseInformation() {
   return (
     <>
       <PageHero title="Información de compra" text="Abre el tema que necesitas consultar." />
-      <div className="container shopping-navigation">
-        <ShoppingBackLink to={accountPath('/catalogo')}>Volver a productos</ShoppingBackLink>
-      </div>
       <PageSection>
         <div className="purchase-information-grid">
-          <details className="purchase-information-card">
+          {/* Delivery is the most asked topic: open from the start so the page never looks empty. */}
+          <details className="purchase-information-card" open>
             <summary>
               <span>
                 <strong>Entrega</strong>

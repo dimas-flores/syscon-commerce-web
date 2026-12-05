@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import homeIcon from '../../images/catalog/home.svg';
 import { ProductImage } from '../components/ProductImage';
-import { ArrowRightIcon, HeadsetIcon, ShieldIcon } from '../components/icons';
+import { ArrowRightIcon, HeadsetIcon } from '../components/icons';
 import { catalogParams, groupProducts } from '../lib/catalog';
 import { api } from '../services/api';
 import { useData, ErrorBox, Loading, Empty } from '../ui';
@@ -132,11 +132,10 @@ export function Categories() {
                   {summary.brands.map((brand) => (
                     <li key={brand.name}>
                       <Link to={byBrand(brand.name)}>
-                        <i>
-                          <ShieldIcon size={18} />
-                        </i>
+                        {/* The same shield on every brand said nothing: the count says something. */}
                         <span>
                           <strong>{brand.name}</strong>
+                          <small>{count(brand.count)}</small>
                         </span>
                       </Link>
                     </li>

@@ -103,7 +103,7 @@ function ComplaintIntro({ onStart }: { onStart: () => void }) {
         Antes de registrar una queja o un reclamo
       </h2>
       <p>
-        En nuestra página de <Link to="/contacto">Ayuda y contacto</Link>,{' '}
+        En nuestra página de <Link to="/contacto">Contacto</Link>,{' '}
         <strong>
           te orientamos y puedes comunicarte con nosotros por teléfono, WhatsApp o correo
         </strong>{' '}

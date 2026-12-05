@@ -1,16 +1,12 @@
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import {
   BusinessSecurity,
   CameraCarousel,
   CategoryCarousel,
   HomeHero,
   ProductRail,
-  StoreBenefits,
-  BrandStrip,
   TrustStrip,
 } from '../components/home/HomeSections';
-import { ArrowRightIcon } from '../components/icons';
 import { FiconBanner } from '../components/home/FiconBanner';
 import { groupProducts, normalize, pickFeatured } from '../lib/catalog';
 import { api } from '../services/api';
@@ -103,7 +99,6 @@ export function Home() {
             )}
       </div>
       <TrustStrip />
-      {summary && <BrandStrip brands={summary.brands} />}
       {loading ? (
         <Loading page cards />
       ) : error ? (
@@ -116,11 +111,6 @@ export function Home() {
               category={summary.cameras[0].category ?? 'Cámaras IP'}
             />
           )}
-          <div className="home-catalog-cta">
-            <Link to="/catalogo">
-              Ver todo el catálogo <ArrowRightIcon size={16} />
-            </Link>
-          </div>
           <BusinessSecurity />
           {summary.rails.map((rail) => (
             <ProductRail
@@ -146,7 +136,6 @@ export function Home() {
           text="Estamos preparando el catálogo. Mientras tanto puedes pedir una cotización o escribirnos desde Contacto."
         />
       )}
-      <StoreBenefits />
     </div>
   );
 }

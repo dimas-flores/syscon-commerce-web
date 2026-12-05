@@ -2,12 +2,7 @@ import { Link } from 'react-router-dom';
 import { useAccountPath } from '../hooks/useAccountPath';
 import team from '../../images/photos/nosotros.webp';
 import homeIcon from '../../images/catalog/home.svg';
-import {
-  HeadsetIcon,
-  SearchIcon,
-  ShieldIcon,
-  StoreIcon,
-} from '../components/icons';
+import { HeadsetIcon, SearchIcon, ShieldIcon, StoreIcon } from '../components/icons';
 import { api } from '../services/api';
 import { useData } from '../ui';
 import { company } from '../components/layout/Header';
@@ -64,25 +59,13 @@ export function About() {
             región Puno.
           </p>
           <div className="about-hero-actions">
-            <a href="#que-hacemos" className="is-primary">
-              Ver qué hacemos ↓
-            </a>
-            <Link to={accountPath('/contacto')}>
+            <Link to={accountPath('/contacto')} className="is-primary">
               <HeadsetIcon size={15} /> Hablar con un asesor
             </Link>
           </div>
         </div>
         <figure>
           <img src={team} alt="Técnico trabajando en un servidor" />
-          <figcaption>
-            <i>
-              <ShieldIcon size={20} />
-            </i>
-            <span>
-              <strong>Grupo Syscon S.A.C. · Juliaca</strong>
-              <code>Soporte técnico y redes</code>
-            </span>
-          </figcaption>
         </figure>
       </section>
 
@@ -132,9 +115,6 @@ export function About() {
         <div className="container">
           <h2 id="about-visit">Dónde encontrarnos</h2>
           <ul className="about-visit">
-            <li>
-              <strong>Ciudad</strong> {company.city}
-            </li>
             <li>
               <strong>Dirección</strong> {pickup?.address || company.address}
             </li>
