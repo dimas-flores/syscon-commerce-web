@@ -154,7 +154,7 @@ function AddToCartDialog({ request, onClose }: { request: Request; onClose: () =
         <footer className="add-dialog-actions">
           {added ? (
             <>
-              <button type="button" className="is-soft" onClick={onClose}>
+              <button type="button" className="is-text" onClick={onClose}>
                 Seguir comprando
               </button>
               <Link to={accountPath('/carrito')} className="is-soft" onClick={onClose}>

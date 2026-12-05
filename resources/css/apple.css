@@ -29,7 +29,7 @@ html body:not(:has(.bo-shell)) #app :is(h1, h2, h3, h4, [class*='title']) {
 html body:not(:has(.bo-shell)) #app h1 { letter-spacing: -0.02em; }
 
 /* ---------- 2. Botones en píldora, con los colores de SYSCON ---------- */
-html body:not(:has(.bo-shell)) #app :is(.button, .button-primary, .button-secondary, .flow-button, .catalog-card-add, .accent-action, a.is-primary, button.is-primary, .business-security-primary, .business-security-secondary, .ficon-banner-cta, .promo-banner-cta, .home-hero-primary, .home-hero-secondary, .contact-channels a:not(.contact-channel-alt), .about-cta-actions a, .about-hero a, .product-quote button, .home-catalog-cta a, .catalog-help a, .catalog-card-actions a, .store-search button) {
+html body:not(:has(.bo-shell)) #app :is(.button, .button-primary, .button-secondary, .flow-button, .catalog-card-add, .accent-action, a.is-primary, button.is-primary, .business-security-primary, .business-security-secondary, .ficon-banner-cta, .promo-banner-cta, .home-hero-primary, .home-hero-secondary, .contact-channels a:not(.contact-channel-alt), .about-cta-actions a, .about-hero a, .home-catalog-cta a, .catalog-help a, .catalog-card-actions a, .store-search button) {
   border-radius: 9999px !important;
 }
 /* El toque: el botón se achica al instante al presionarlo, como en iOS. */
