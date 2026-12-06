@@ -48,7 +48,13 @@ export function FiconBanner({ fromPrice, plans }: { fromPrice: number | null; pl
           {sorted.map((plan) => (
             <li key={plan.id}>
               <Link to={`/producto/${plan.id}`}>
-                <small>{plan.name.replace(/^Internet\s+/i, '')}</small>
+                {/* «Hogar» / «Empresa»: the speed is already the big line below. */}
+                <small>
+                  {plan.name
+                    .replace(/^Internet\s+/i, '')
+                    .replace(speedOf(plan) ?? '', '')
+                    .trim() || 'Plan'}
+                </small>
                 <strong>{speedOf(plan) ?? plan.name}</strong>
                 <span>
                   {money(Number(plan.price))} <em>/mes</em>
