@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
+import { productSpecifications } from '../../lib/catalog';
 import { money } from '../../state';
+import type { Product } from '../../types';
 
 /** Name shown until the partner sends its logo. */
 export function FiconWordmark() {
@@ -11,16 +13,22 @@ export function FiconWordmark() {
   );
 }
 
+/** Speed published in the plan's specifications, e.g. «200 Mbps»; null when it is missing. */
+const speedOf = (plan: Product) =>
+  productSpecifications(plan.specifications).find((entry) => /velocidad/i.test(entry.label ?? ''))
+    ?.value ?? null;
+
 /**
- * Home strip of Ficon, the partner that brings fibre optic internet: the benefit, the lowest
- * monthly price published in the catalog and one link. It used to be a 426 px banner with an
- * animated fibre drawing; a strip says the same without competing with the products.
+ * Home block of Ficon, the partner that brings fibre optic internet: the benefit and link on the
+ * left, and the published plans (speed and monthly price) on the right, each opening its page.
+ * Mid-sized on purpose: the old 426 px banner was decoration, a bare strip looked loose.
  */
-export function FiconBanner({ fromPrice }: { fromPrice: number | null }) {
+export function FiconBanner({ fromPrice, plans }: { fromPrice: number | null; plans: Product[] }) {
+  const sorted = [...plans].sort((a, b) => Number(a.price) - Number(b.price)).slice(0, 3);
   return (
     <section className="ficon-strip" aria-labelledby="home-ficon">
-      <FiconWordmark />
       <div className="ficon-strip-copy">
+        <FiconWordmark />
         <h2 id="home-ficon">Internet de fibra óptica para tu casa y tu empresa</h2>
         <p>
           Con Ficon, nuestra empresa aliada
@@ -31,10 +39,25 @@ export function FiconBanner({ fromPrice }: { fromPrice: number | null }) {
           )}
           .
         </p>
+        <Link className="ficon-banner-cta" to="/ficon">
+          Ver planes y cobertura
+        </Link>
       </div>
-      <Link className="ficon-banner-cta" to="/ficon">
-        Ver planes
-      </Link>
+      {sorted.length > 0 && (
+        <ul className="ficon-strip-plans">
+          {sorted.map((plan) => (
+            <li key={plan.id}>
+              <Link to={`/producto/${plan.id}`}>
+                <small>{plan.name.replace(/^Internet\s+/i, '')}</small>
+                <strong>{speedOf(plan) ?? plan.name}</strong>
+                <span>
+                  {money(Number(plan.price))} <em>/mes</em>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
