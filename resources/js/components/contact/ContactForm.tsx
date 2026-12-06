@@ -20,8 +20,15 @@ const subjects = [
 /** Corporate quote message with the details the sales team needs for that kind of project. */
 function projectMessage(project: string) {
   // Three different requests: a home or shop installation, a company project, a volume purchase.
+  // Ficon does not publish speeds: ask where (for coverage) and, if no plan was chosen, which one.
   const fields = /fibra|internet/i.test(project)
-    ? ['Dirección o distrito:', 'Es para hogar o empresa:', 'Velocidad de interés:']
+    ? /\(.+\)/.test(project)
+      ? ['Dirección o distrito (para revisar la cobertura):']
+      : [
+          'Dirección o distrito (para revisar la cobertura):',
+          'Es para hogar o empresa:',
+          'Plan de interés:',
+        ]
     : /instalaci/i.test(project)
       ? ['Distrito o dirección:', 'Cantidad aproximada de cámaras:', 'Interior, exterior o ambos:']
       : /videovigilancia|camara|cámara/i.test(project)
