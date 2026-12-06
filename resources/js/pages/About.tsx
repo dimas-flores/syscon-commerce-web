@@ -5,6 +5,7 @@ import homeIcon from '../../images/catalog/home.svg';
 import { HeadsetIcon, SearchIcon, ShieldIcon, StoreIcon } from '../components/icons';
 import { api } from '../services/api';
 import { useData } from '../ui';
+import { SecuritySectors } from '../components/home/HomeSections';
 import { company } from '../components/layout/Header';
 import '../../css/about.css';
 
@@ -82,6 +83,16 @@ export function About() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Moved from the home camera block: who the security projects are for. */}
+      <section className="about-band about-sectors" aria-labelledby="about-sectors">
+        <div className="container">
+          <div className="about-center">
+            <h2 id="about-sectors">A quién atendemos</h2>
+          </div>
+          <SecuritySectors />
         </div>
       </section>
 

@@ -51,7 +51,7 @@ export function ProductComparison({
         <select value={other.id} onChange={(event) => setSelected(event.target.value)}>
           {choices.map((item) => (
             <option key={item.id} value={item.id}>
-              {item.name} · {item.sku}
+              {item.name} · {publicProductCode(item)}
             </option>
           ))}
         </select>

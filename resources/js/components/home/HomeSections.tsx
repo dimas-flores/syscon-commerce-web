@@ -550,7 +550,11 @@ export function ProductRail({
 }) {
   const { rail, edges, update, move, scrolls } = useRail(products.length);
   return (
-    <section className="home-block home-product-rail" aria-labelledby={id}>
+    // Up to three products fill the width as a grid instead of leaving an empty fourth slot.
+    <section
+      className={`home-block home-product-rail${products.length <= 3 ? ' is-grid' : ''}`}
+      aria-labelledby={id}
+    >
       <div className="section-head">
         <div className="section-title">
           <h2 id={id}>{title}</h2>
@@ -655,10 +659,7 @@ export function BusinessSecurity() {
       <div className="business-security-intro">
         <div>
           <h2 id="home-business-security">Videovigilancia para hogares, negocios y empresas</h2>
-          <p>
-            De una cámara para tu casa a varias sedes de tu empresa: te ayudamos a armar el sistema
-            completo.
-          </p>
+          <p>De una cámara para tu casa a varias sedes: armamos el sistema completo.</p>
           <ul className="business-security-steps">
             {securitySteps.map((step) => (
               <li key={step}>{step}</li>
@@ -679,16 +680,25 @@ export function BusinessSecurity() {
           />
         </figure>
       </div>
-      <ul className="business-security-sectors">
-        {securitySectors.map((sector) => (
-          <li key={sector.title}>
-            <span>{sector.icon}</span>
-            <strong>{sector.title}</strong>
-            <p>{sector.text}</p>
-          </li>
-        ))}
-      </ul>
     </section>
+  );
+}
+
+/**
+ * Who the camera projects are for. It used to close the home block; it now lives on «Nosotros»
+ * so the home keeps one title, one text, the concrete benefits and one action.
+ */
+export function SecuritySectors() {
+  return (
+    <ul className="business-security-sectors">
+      {securitySectors.map((sector) => (
+        <li key={sector.title}>
+          <span>{sector.icon}</span>
+          <strong>{sector.title}</strong>
+          <p>{sector.text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 

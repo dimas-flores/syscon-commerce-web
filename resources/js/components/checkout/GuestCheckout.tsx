@@ -59,6 +59,15 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
       />
       <div className="container checkout-layout">
         <PageSection title="Tus datos de contacto">
+          {/* The real flow: these contact details, then delivery, receipt and payment on one page. */}
+          <ol className="checkout-progress" aria-label="Pasos de la compra">
+            <li aria-current="step">
+              <span>1</span> Tus datos
+            </li>
+            <li>
+              <span>2</span> Entrega, comprobante y pago
+            </li>
+          </ol>
           <form className="guest-form" onSubmit={submit}>
             <label>
               Nombres
@@ -83,6 +92,7 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
               <input
                 required
                 type="email"
+                aria-describedby="guest-email-note"
                 autoComplete="email"
                 value={form.email}
                 onChange={(event) => set('email', event.target.value)}
@@ -102,9 +112,10 @@ export function GuestCheckout({ children }: { children: ReactNode }) {
                 }
               />
             </label>
-            <p className="guest-account-note">
-              Guardamos tu pedido con tu correo para que lo sigas en «Mis pedidos» desde este
-              equipo. Si luego quieres verlo desde otro, podrás crear una contraseña con ese correo.
+            {/* Right under the e-mail and phone row, which it explains. */}
+            <p className="guest-account-note" id="guest-email-note">
+              Con este correo sigues tu pedido en «Mis pedidos» desde este equipo. Desde otro, crea
+              una contraseña con el mismo correo.
             </p>
             <p className="guest-terms-note">
               Al continuar, aceptas los{' '}

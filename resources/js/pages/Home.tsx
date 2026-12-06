@@ -81,6 +81,11 @@ export function Home() {
     };
   }, [data]);
 
+  // Lowest monthly price of the Ficon plans in the catalog; undefined hides the strip.
+  const ficonPlans = (data ?? []).filter((product) => product.brand === 'Ficon');
+  const ficonFrom = ficonPlans.length
+    ? Math.min(...ficonPlans.map((product) => Number(product.price))) || null
+    : undefined;
   return (
     <div className="container home">
       <div className="home-top">
@@ -128,7 +133,7 @@ export function Home() {
               noun={rail.noun}
             />
           ))}
-          {data?.some((product) => product.brand === 'Ficon') && <FiconBanner />}
+          {ficonFrom !== undefined && <FiconBanner fromPrice={ficonFrom} />}
         </>
       ) : (
         <Empty

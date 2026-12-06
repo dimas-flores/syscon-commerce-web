@@ -10,14 +10,13 @@ const categoryUrl = (name: string) =>
   `/catalogo?${catalogParams.category}=${encodeURIComponent(name)}`;
 
 /**
- * "Categorías" of the main navigation (Mercado Libre style): a dark panel with the families
- * and, beside the active one, its categories. Opens on hover or click; Escape closes it.
+ * "Categorías" of the main navigation: one panel with every category under its family. Opens on
+ * hover or click; Escape closes it and returns the focus to the button.
  */
 export function CategoryMenu() {
   const { data } = useData(api.categories);
   const families = groupCategories(data ?? []);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
   const location = useLocation();
   const closeTimer = useRef<number | undefined>(undefined);
   const root = useRef<HTMLDivElement>(null);
@@ -49,7 +48,6 @@ export function CategoryMenu() {
   const hide = () => {
     closeTimer.current = window.setTimeout(() => setOpen(false), 180);
   };
-  const current = families[Math.min(active, families.length - 1)];
 
   return (
     <div className="category-menu" ref={root} onMouseEnter={show} onMouseLeave={hide}>
@@ -66,37 +64,26 @@ export function CategoryMenu() {
           <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
         </svg>
       </button>
+      {/* Every category in one panel, under its family heading: no second panel to open. */}
       {open && (
-        <div id="category-menu-panel" className="category-menu-panel">
-          <ul className="category-menu-families">
-            {families.map((family, index) => (
-              <li key={family.name}>
-                <button
-                  type="button"
-                  className={index === active ? 'is-active' : undefined}
-                  aria-expanded={index === active}
-                  onMouseEnter={() => setActive(index)}
-                  onFocus={() => setActive(index)}
-                  onClick={() => setActive(index)}
-                >
-                  {family.name}
-                  <ChevronRightIcon size={16} />
-                </button>
-              </li>
+        <div id="category-menu-panel" className="category-menu-panel is-flat">
+          <div className="category-menu-columns">
+            {families.map((family) => (
+              <section key={family.name} aria-label={family.name}>
+                <p>{family.name}</p>
+                <ul>
+                  {family.categories.map((category) => (
+                    <li key={category}>
+                      <Link to={categoryUrl(category)}>{category}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ul>
-          {current && (
-            <div className="category-menu-sub">
-              <p>{current.name}</p>
-              <ul>
-                {current.categories.map((category) => (
-                  <li key={category}>
-                    <Link to={categoryUrl(category)}>{category}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          </div>
+          <Link className="category-menu-all" to="/categorias">
+            Ver todas las categorías <ChevronRightIcon size={16} />
+          </Link>
         </div>
       )}
     </div>
