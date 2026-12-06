@@ -108,7 +108,7 @@ export function Ficon() {
         text="Ficon es nuestra empresa aliada. Elige tu plan y te ayudamos a contratarlo junto con tus equipos de red y cámaras."
       >
         <div className="ficon-hero-brand">
-          <FiconWordmark />
+          <FiconWordmark clear />
         </div>
       </PageHero>
       <PageSection title="Planes disponibles">
