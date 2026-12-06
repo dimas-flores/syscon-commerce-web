@@ -204,24 +204,25 @@ export function ContactForm() {
           </select>
           {fieldError('subject')}
         </label>
+        <label>
+          <span>
+            Nombre <em>*</em>
+          </span>
+          <input
+            id="contact-name"
+            required
+            {...invalid('name')}
+            minLength={3}
+            maxLength={255}
+            value={form.name}
+            onChange={(event) => set('name')(event.target.value)}
+            placeholder="Nombre y apellido"
+            autoComplete="name"
+          />
+          {fieldError('name')}
+        </label>
+        {/* Phone and e-mail side by side: either one is enough, as the note under them says. */}
         <div className="contact-grid">
-          <label>
-            <span>
-              Nombre <em>*</em>
-            </span>
-            <input
-              id="contact-name"
-              required
-              {...invalid('name')}
-              minLength={3}
-              maxLength={255}
-              value={form.name}
-              onChange={(event) => set('name')(event.target.value)}
-              placeholder="Nombre y apellido"
-              autoComplete="name"
-            />
-            {fieldError('name')}
-          </label>
           <label>
             <span>Celular o WhatsApp</span>
             <input
