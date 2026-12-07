@@ -462,3 +462,14 @@ html body:not(:has(.bo-shell)) #app .store-main section.contact-faq { border: 0 
 html body:not(:has(.bo-shell)) #app .contact-faq .contact-center p { margin-inline: auto; }
 html body:not(:has(.bo-shell)) #app .contact-faq li { border: 1px solid var(--c-line); border-radius: 14px; box-shadow: none; }
 html body:not(:has(.bo-shell)) #app .contact-form .contact-form-hint { margin-top: -4px; }
+
+/* ---------- Catálogo: la columna de filtros sin barra propia ----------
+   It was sticky at 16px, under the 117px sticky header, with a max height: its top hid behind the
+   header and «¿Compras por volumen?» was cut at the bottom behind its own scrollbar. Now it scrolls
+   with the page; it only follows the visitor on screens tall enough to show it whole, below the header. */
+@media (min-width: 1001px) {
+  html body:not(:has(.bo-shell)) #app .catalog-body > .catalog-side { position: static; max-height: none; overflow: visible; }
+}
+@media (min-width: 1001px) and (min-height: 960px) {
+  html body:not(:has(.bo-shell)) #app .catalog-body > .catalog-side { position: sticky; top: 136px; }
+}
