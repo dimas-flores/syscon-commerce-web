@@ -458,7 +458,7 @@ html body:not(:has(.bo-shell)) #app .contact-channels li > h2 + p { min-height: 
 @media (max-width: 900px) { html body:not(:has(.bo-shell)) #app .contact-channels li > h2 + p { min-height: 0 !important; } }
 
 /* ---------- Contacto: preguntas sin recuadro exterior, subtítulo centrado ---------- */
-html body:not(:has(.bo-shell)) .store-main .contact-faq { border: 0 !important; background: none !important; padding: 0 !important; }
+html body:not(:has(.bo-shell)) #app .store-main section.contact-faq { border: 0 !important; background: none !important; padding: 0 !important; }
 html body:not(:has(.bo-shell)) #app .contact-faq .contact-center p { margin-inline: auto; }
 html body:not(:has(.bo-shell)) #app .contact-faq li { border: 1px solid var(--c-line); border-radius: 14px; box-shadow: none; }
 html body:not(:has(.bo-shell)) #app .contact-form .contact-form-hint { margin-top: -4px; }
