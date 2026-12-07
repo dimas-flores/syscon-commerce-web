@@ -504,3 +504,48 @@ html body:not(:has(.bo-shell)) #app .contact-page .contact-form { max-width: non
 html body:not(:has(.bo-shell)) #app .contact-faq ul { max-width: none !important; width: 100% !important; margin-inline: 0 !important; }
 html body:not(:has(.bo-shell)) #app .contact-faq .contact-center { max-width: none !important; margin-inline: 0 !important; text-align: left !important; }
 html body:not(:has(.bo-shell)) #app .contact-faq .contact-center p { margin-inline: 0 !important; max-width: none !important; }
+
+/* ---------- Cabecera compacta al bajar (clase .is-compact desde Header.tsx) ----------
+   Same colours; only sizes change. The JS keeps the page from moving while it shrinks. */
+html body:not(:has(.bo-shell)) #app .store-header { transition: box-shadow 250ms ease; }
+html body:not(:has(.bo-shell)) #app .store-header .store-mainbar-row { transition: min-height 250ms ease, padding 250ms ease; }
+html body:not(:has(.bo-shell)) #app .store-header .store-mainbar .brand img { transition: width 250ms ease, max-height 250ms ease; }
+html body:not(:has(.bo-shell)) #app .store-header .store-search { transition: height 250ms ease; }
+html body:not(:has(.bo-shell)) #app .store-header.is-compact { box-shadow: 0 1px 0 var(--c-line), 0 6px 20px rgba(26, 68, 136, 0.14); }
+html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-mainbar .brand { padding-block: 2px; }
+html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-search { height: 42px; }
+html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-search input { padding-block: 6px; }
+html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-search button { min-height: 34px; padding-block: 0; }
+
+@media (min-width: 901px) {
+  html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-mainbar-row { min-height: 52px; }
+  html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-mainbar .brand img { width: 150px; max-height: 42px; }
+  /* The second row folds up. Grid rows animate the height without knowing it in advance. */
+  html body:not(:has(.bo-shell)) #app .store-header .store-navbar {
+    display: grid; grid-template-rows: 1fr; opacity: 1;
+    transition: grid-template-rows 250ms ease, opacity 250ms ease, border-color 250ms ease;
+  }
+  html body:not(:has(.bo-shell)) #app .store-header .store-navbar > .store-navbar-row { min-height: 0; }
+  html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-navbar { grid-template-rows: 0fr; opacity: 0; border-top-color: transparent; }
+  /* Clipped only while folded, so the open categories panel is never cut. */
+  html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-navbar > .store-navbar-row { overflow: hidden; }
+  /* Folded, it comes back when the pointer rests on the header or the keyboard enters it, so
+     Productos, Categorías, Nosotros and Contacto stay one step away at any scroll. */
+  html body:not(:has(.bo-shell)) #app .store-header.is-compact:is(:hover, :focus-within) .store-navbar {
+    grid-template-rows: 1fr; opacity: 1; border-top-color: var(--c-line-soft); transition-delay: 150ms;
+  }
+  html body:not(:has(.bo-shell)) #app .store-header.is-compact:is(:hover, :focus-within) .store-navbar > .store-navbar-row { overflow: visible; }
+}
+@media (max-width: 900px) {
+  html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-mainbar-row { min-height: 0; padding-block: 6px; row-gap: 6px; }
+  html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-mainbar .brand img { width: 112px; max-height: 32px; }
+}
+/* The catalog filters follow the header's real height instead of a fixed 136px. */
+@media (min-width: 1001px) and (min-height: 960px) {
+  html body:not(:has(.bo-shell)) #app .catalog-body > .catalog-side { top: calc(var(--store-header-h, 120px) + 16px); transition: top 250ms ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body:not(:has(.bo-shell)) #app .store-header,
+  html body:not(:has(.bo-shell)) #app .store-header :is(.store-mainbar-row, .store-navbar, .store-search, .store-mainbar .brand img),
+  html body:not(:has(.bo-shell)) #app .catalog-body > .catalog-side { transition: none; }
+}
