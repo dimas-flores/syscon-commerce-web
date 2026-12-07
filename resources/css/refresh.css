@@ -479,3 +479,20 @@ html body:not(:has(.bo-shell)) #app .contact-form .contact-form-hint { margin-to
 html body:not(:has(.bo-shell)) #app .contact-form :is(input, select, textarea) { font-size: 15px; }
 html body:not(:has(.bo-shell)) #app .contact-form :is(input, select) { box-sizing: border-box; height: 46px; min-height: 46px; padding-block: 0; }
 @media (max-width: 700px) { html body:not(:has(.bo-shell)) #app .contact-form :is(input, select, textarea) { font-size: 16px; } }
+
+/* ---------- Contacto: una sola escala de letra ----------
+   Before: 13 / 14 / 16 / 18 px mixed in the cards, and the number as big as the card title.
+   Now: card title 20 · value 17 · text 15 · small 14; form labels 14, fields 15. */
+html body:not(:has(.bo-shell)) #app .contact-channels li > h2 { font-size: 20px !important; }
+html body:not(:has(.bo-shell)) #app .contact-channels li > h2 + p,
+html body:not(:has(.bo-shell)) #app .contact-channel-note,
+html body:not(:has(.bo-shell)) #app .contact-channel-address span,
+html body:not(:has(.bo-shell)) #app .contact-form-lead,
+html body:not(:has(.bo-shell)) #app .contact-faq button { font-size: 15px !important; line-height: 1.5; }
+html body:not(:has(.bo-shell)) #app .contact-channels li a.contact-channel-value,
+html body:not(:has(.bo-shell)) #app .contact-channel-address strong { font-size: 17px !important; font-weight: 700 !important; }
+html body:not(:has(.bo-shell)) #app .contact-channel-hint,
+html body:not(:has(.bo-shell)) #app .contact-form-hint { font-size: 14px !important; }
+html body:not(:has(.bo-shell)) #app .contact-form label > span { font-size: 14px !important; }
+html body:not(:has(.bo-shell)) #app .contact-channels li > h2 + p { min-height: 3em !important; }
+@media (max-width: 900px) { html body:not(:has(.bo-shell)) #app .contact-channels li > h2 + p { min-height: 0 !important; } }
