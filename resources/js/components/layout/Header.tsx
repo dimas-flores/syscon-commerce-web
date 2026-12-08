@@ -140,6 +140,13 @@ export function Header() {
   const quote = useQuote();
   const staff = canUseBackoffice(user);
   const compact = useCompactHeader();
+  // The cart count gives a small jump when it goes up (not on load, not when it goes down).
+  const lastCount = useRef(count);
+  const [bump, setBump] = useState(0);
+  useEffect(() => {
+    if (count > lastCount.current) setBump((value) => value + 1);
+    lastCount.current = count;
+  }, [count]);
 
   useEffect(() => {
     setOpen(false);
@@ -230,7 +237,11 @@ export function Header() {
             >
               <span className="store-cart-icon">
                 <img src={cartIcon} alt="" />
-                {count > 0 && <span className="store-badge">{count}</span>}
+                {count > 0 && (
+                  <span key={bump} className={`store-badge${bump ? ' is-bump' : ''}`}>
+                    {count}
+                  </span>
+                )}
               </span>
               {count > 0 && (
                 <span className="store-cart-text">

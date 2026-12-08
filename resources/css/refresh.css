@@ -559,3 +559,42 @@ html body:not(:has(.bo-shell)) #app .store-header.is-compact .store-search butto
 html body:not(:has(.bo-shell)) #app .product-buy:is([class], *) { flex-wrap: nowrap; }
 @media (min-width: 701px) { html body:not(:has(.bo-shell)) #app .product-buy { flex-wrap: wrap; } }
 html body:not(:has(.bo-shell)) #app .product-buy > .product-length-unit { flex: none; min-width: 0; }
+
+/* ---------- Efectos útiles: carrito, preguntas, fotos ---------- */
+/* 1. The cart count jumps a little when a product is added. */
+@keyframes store-badge-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+html body:not(:has(.bo-shell)) #app .store-header .store-badge.is-bump { animation: store-badge-bump 320ms ease-out; }
+
+/* 2. FAQ answers slide open (grid rows animate to the real height of each answer). */
+html body:not(:has(.bo-shell)) #app .contact-faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 250ms ease; }
+html body:not(:has(.bo-shell)) #app .contact-faq li.is-open .contact-faq-answer { grid-template-rows: 1fr; }
+html body:not(:has(.bo-shell)) #app .contact-faq-answer > div { min-height: 0; overflow: hidden; }
+html body:not(:has(.bo-shell)) #app .contact-faq-answer p { font-size: 15px; line-height: 1.6; opacity: 0; transition: opacity 200ms ease; }
+html body:not(:has(.bo-shell)) #app .contact-faq li.is-open .contact-faq-answer p { opacity: 1; transition-delay: 60ms; }
+
+/* 3. Product photos fade in once loaded (opacity only, so nothing moves). */
+html body:not(:has(.bo-shell)) #app img.is-loading { opacity: 0; }
+html body:not(:has(.bo-shell)) #app :is(.catalog-card-media, .product-gallery, .home-rail, .product-view) img { transition: opacity 220ms ease; }
+
+/* 4. «✓ 2 en tu carrito» on the photo of a product already in the cart. */
+html body:not(:has(.bo-shell)) #app .catalog-card { position: relative; }
+@keyframes catalog-incart-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+html body:not(:has(.bo-shell)) #app .catalog-card-incart {
+  position: absolute; z-index: 2; top: 24px; left: 24px;
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 9999px;
+  background: var(--c-navy); color: #fff; font-size: 12px; font-weight: 700; pointer-events: none;
+  box-shadow: 0 2px 6px rgba(15, 28, 51, 0.25);
+  animation: catalog-incart-in 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body:not(:has(.bo-shell)) #app :is(.store-badge.is-bump, .catalog-card-incart) { animation: none; }
+  html body:not(:has(.bo-shell)) #app :is(.contact-faq-answer, .contact-faq-answer p, .catalog-card-media img, .product-gallery img, .home-rail img, .product-view img) { transition: none; }
+}

@@ -21,6 +21,8 @@ export function ProductImage({
   sizes?: string;
 }) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
+  // Fades in once loaded instead of painting in pieces (opacity only: nothing moves).
+  const [loadedSource, setLoadedSource] = useState<string | null>(null);
   // The 450 px copy of a stock photo may not exist where the photo is hosted: on the first error
   // retry with the full photo alone, and show the category icon only if that fails too.
   const [noSmallFor, setNoSmallFor] = useState<string | null>(null);
@@ -39,7 +41,12 @@ export function ProductImage({
         sizes={small ? sizes : undefined}
         alt={product.name}
         loading={loading}
-        className={reference ? 'is-reference-photo' : undefined}
+        className={
+          [reference && 'is-reference-photo', loadedSource !== source && 'is-loading']
+            .filter(Boolean)
+            .join(' ') || undefined
+        }
+        onLoad={() => setLoadedSource(source)}
         onError={() => (small ? setNoSmallFor(source) : setFailedSource(source))}
       />
     </>
