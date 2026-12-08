@@ -43,6 +43,7 @@ import type {
   SupplierJob,
   User,
 } from '../types';
+import { inventoryListError } from '../lib/inventory';
 
 type Envelope<T> = { success: boolean; message?: string; data: T };
 export class ApiError extends Error {
@@ -341,7 +342,11 @@ export const api = {
   createInternalUse: (use: { productId: string; quantity: number; reason: string }) =>
     request<InternalUse>('/admin/internal-uses', { method: 'POST', body: json(use) }),
   destinationStock: (filters: { q?: string; page?: number }) =>
-    request<AdminPage<DestinationStock>>(`/admin/inventory/stock${query(filters)}`),
+    request<AdminPage<DestinationStock>>(`/admin/inventory/stock${query(filters)}`).catch(
+      (error: unknown) => {
+        throw inventoryListError(error);
+      },
+    ),
   transferStock: (transfer: {
     productId: string;
     from: StockDestination;
@@ -357,7 +362,12 @@ export const api = {
     productId?: string;
     destination?: StockDestination;
     page?: number;
-  }) => request<AdminPage<StockMovement>>(`/admin/inventory/movements${query(filters)}`),
+  }) =>
+    request<AdminPage<StockMovement>>(`/admin/inventory/movements${query(filters)}`).catch(
+      (error: unknown) => {
+        throw inventoryListError(error);
+      },
+    ),
   /** The platform assigns series and number; asking again for the order's document returns it. */
   createInvoice: (
     invoice: InvoiceCustomer & {
