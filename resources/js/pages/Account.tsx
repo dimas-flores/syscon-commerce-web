@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
 import { AccountLayout } from '../components/account/AccountLayout';
 import {
   ArrowRightIcon,
@@ -18,15 +19,42 @@ import { deliveryMethodLabels } from '../lib/delivery';
 import { paymentMethodLabel } from '../lib/sales';
 import { api } from '../services/api';
 import { money, useShop } from '../state';
-import type { Order } from '../types';
+import type { Order, Profile } from '../types';
 import { useData, ErrorBox, Loading, Empty } from '../ui';
 import '../../css/account.css';
 
 const units = (order: Order) => order.details.reduce((sum, line) => sum + line.quantity, 0);
 
 export function Account() {
-  const { user } = useShop();
+  const { user, reloadUser } = useShop();
   const orders = useData(api.orders);
+  const profile = useData(api.profile);
+  const [details, setDetails] = useState<Omit<Profile, 'email'> | null>(null);
+  const [profileError, setProfileError] = useState('');
+  const [profileSaved, setProfileSaved] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
+  useEffect(() => {
+    if (profile.data && !details) {
+      const { firstName, lastName, documentType, documentNumber, phone } = profile.data;
+      setDetails({ firstName, lastName, documentType, documentNumber, phone });
+    }
+  }, [profile.data, details]);
+  const saveProfile = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!details) return;
+    setSavingProfile(true);
+    setProfileError('');
+    setProfileSaved(false);
+    try {
+      await api.updateProfile(details);
+      await reloadUser();
+      setProfileSaved(true);
+    } catch (error) {
+      setProfileError(error instanceof Error ? error.message : 'No se pudo guardar el perfil.');
+    } finally {
+      setSavingProfile(false);
+    }
+  };
   const summary = accountSummary(orders.data ?? []);
   const current = summary.current;
   const firstName = user?.firstName?.trim() || (user ? displayName(user) : '');
@@ -77,6 +105,20 @@ export function Account() {
             <ArrowRightIcon size={17} />
           </Link>
         </nav>
+        <section className="customer-profile" aria-labelledby="customer-profile-title">
+          <h2 id="customer-profile-title">Mis datos de facturación</h2>
+          <p>Actualízalos para tus próximos pedidos. Los comprobantes emitidos conservan sus datos originales.</p>
+          {profile.loading ? <Loading /> : profile.error ? <ErrorBox message={profile.error} retry={profile.reload} /> : details && (
+            <form onSubmit={saveProfile} className="customer-profile-form">
+              <label>Nombre<input required maxLength={80} value={details.firstName ?? ''} onChange={(e) => setDetails({ ...details, firstName: e.target.value })} /></label>
+              <label>Apellido<input required maxLength={80} value={details.lastName ?? ''} onChange={(e) => setDetails({ ...details, lastName: e.target.value })} /></label>
+              <label>Tipo de documento<select required value={details.documentType ?? ''} onChange={(e) => setDetails({ ...details, documentType: e.target.value as Profile['documentType'] })}><option value="">Selecciona</option><option value="DNI">DNI</option><option value="CE">CE</option><option value="RUC">RUC</option><option value="PASAPORTE">Pasaporte</option></select></label>
+              <label>Número de documento<input required maxLength={15} value={details.documentNumber ?? ''} onChange={(e) => setDetails({ ...details, documentNumber: e.target.value })} /></label>
+              <label>Celular<input required inputMode="tel" pattern="9[0-9]{8}" maxLength={9} value={details.phone ?? ''} onChange={(e) => setDetails({ ...details, phone: e.target.value })} /></label>
+              <div className="customer-profile-actions"><button type="submit" disabled={savingProfile}>{savingProfile ? 'Guardando…' : 'Guardar datos'}</button>{profileSaved && <span role="status">Datos guardados</span>}{profileError && <span role="alert">{profileError}</span>}</div>
+            </form>
+          )}
+        </section>
         {!orders.loading && !orders.error && summary.count > 0 && (
           <ul className="portal-kpis">
             <li>

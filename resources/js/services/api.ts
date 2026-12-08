@@ -177,6 +177,8 @@ export const api = {
   orderInvoices: (id: string) =>
     request<OrderInvoice[]>(`/orders/${encodeURIComponent(id)}/invoices`),
   profile: () => request<Profile>('/profile'),
+  updateProfile: (profile: Omit<Profile, 'email'>) =>
+    request<Profile>('/profile', { method: 'PATCH', body: json(profile) }),
   deliveryOptions: () => request<DeliveryOptions>('/delivery-options'),
   /** Retrying with the same idempotencyKey returns the order already created. */
   createOrder: (order: {

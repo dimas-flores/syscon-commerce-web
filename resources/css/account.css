@@ -1061,3 +1061,22 @@
  .customer-dashboard { gap: 18px; }
  .customer-dashboard .portal-welcome h1 { font-size: 26px; line-height: 32px; }
 }
+.customer-profile {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid #d8e3ef;
+  border-radius: 16px;
+  background: #fff;
+}
+.customer-profile h2 { margin: 0 0 .4rem; color: #173b73; }
+.customer-profile > p { margin: 0 0 1.25rem; color: #526174; }
+.customer-profile-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.customer-profile-form label { display: grid; gap: .35rem; font-weight: 600; color: #263b54; }
+.customer-profile-form input, .customer-profile-form select { width: 100%; min-height: 44px; padding: .6rem .75rem; border: 1px solid #b8c9dc; border-radius: 8px; background: #fff; color: #142238; font: inherit; }
+.customer-profile-form input:focus-visible, .customer-profile-form select:focus-visible { outline: 3px solid #73c7f1; outline-offset: 2px; }
+.customer-profile-actions { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; }
+.customer-profile-actions button { min-height: 44px; padding: .6rem 1rem; border: 0; border-radius: 8px; background: #1d498d; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.customer-profile-actions button:disabled { opacity: .65; cursor: wait; }
+.customer-profile-actions [role="alert"] { color: #a42424; }
+.customer-profile-actions [role="status"] { color: #146437; }
+@media (max-width: 640px) { .customer-profile { padding: 1rem; } .customer-profile-form { grid-template-columns: 1fr; } }
