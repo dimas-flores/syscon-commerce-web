@@ -689,7 +689,7 @@ const securitySteps = [
 /** Corporate video surveillance: many cameras for companies such as transport fleets. */
 export function BusinessSecurity() {
   const quote = `/contacto?${new URLSearchParams({
-    proyecto: 'un sistema de videovigilancia para mi empresa',
+    proyecto: 'un sistema de videovigilancia para mi casa o negocio',
   })}#formulario`;
   return (
     <section className="business-security" aria-labelledby="home-business-security">

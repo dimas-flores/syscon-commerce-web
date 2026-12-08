@@ -62,9 +62,8 @@ export function DeliveryPreview({ showTitle = true }: { showTitle?: boolean }) {
               </p>
             ) : (
               <p>
-                Al comprar eliges retiro en tienda. Si prefieres envío a domicilio, el asesor que
-                coordina tu pedido te indica el costo y el plazo según tu dirección antes de
-                enviarlo.
+                Al comprar eliges retiro en tienda. Si prefieres envío a domicilio, consúltanos el
+                costo y el plazo antes de pagar: un asesor te los confirma según tu dirección.
               </p>
             )}
           </details>
