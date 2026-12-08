@@ -165,7 +165,8 @@ export function ProductsAdmin() {
                       Disponible: {product.stock} <StockBadge stock={product.stock} />
                     </span>
                     <small>
-                      Físico: {product.physicalStock} · Reservado: {product.reservedStock}
+                      En venta: {product.physicalStock} · Reservado: {product.reservedStock}
+                      {product.heldStock ? ` · Fuera de venta: ${product.heldStock}` : ''}
                     </small>
                     <button
                       type="button"
@@ -213,7 +214,8 @@ export function ProductsAdmin() {
                         <td className="num">
                           {product.stock} <StockBadge stock={product.stock} />
                           <small>
-                            Físico: {product.physicalStock} · Reservado: {product.reservedStock}
+                            En venta: {product.physicalStock} · Reservado: {product.reservedStock}
+                            {product.heldStock ? ` · Fuera de venta: ${product.heldStock}` : ''}
                           </small>
                         </td>
                         <td className="num">

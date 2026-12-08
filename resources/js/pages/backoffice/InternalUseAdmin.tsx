@@ -39,7 +39,7 @@ function InternalUseForm({ products, onSaved }: { products: Product[]; onSaved: 
         reason: reason.trim(),
       });
       setMessage(
-        `Se retiraron ${use.quantity} × ${use.name}: ya no están disponibles para la venta.`,
+        `Se retiraron ${use.quantity} × ${use.name}: pasan a uso interno y ya no están a la venta.`,
       );
       setProductId('');
       setQuantity('1');
@@ -63,9 +63,10 @@ function InternalUseForm({ products, onSaved }: { products: Product[]; onSaved: 
     >
       <h2 id="internal-title">Retirar para uso interno</h2>
       <p className="muted">
-        Las unidades retiradas salen del stock:{' '}
-        <strong>no se pueden vender en la tienda ni facturar</strong>. Solo se retira lo disponible;
-        lo reservado por pedidos pendientes no se toca.
+        Las unidades retiradas pasan de venta al destino «uso interno»:{' '}
+        <strong>no se pueden vender en la tienda ni facturar</strong>, pero siguen registradas en
+        Stock por destino. Solo se retira lo disponible; lo reservado por pedidos pendientes no se
+        toca.
       </p>
       <div className="field-row">
         <label className="field">
@@ -122,8 +123,8 @@ function InternalUseForm({ products, onSaved }: { products: Product[]; onSaved: 
             <strong>
               {quantity} × {product.name}
             </strong>
-            . Quedarán {product.stock - Number(quantity)} unidades disponibles para la venta. Esta
-            acción no se deshace desde aquí.
+            . Quedarán {product.stock - Number(quantity)} unidades disponibles para la venta. Para
+            devolverlas a la venta, usa Stock por destino.
           </span>
           <span className="bo-inline-confirm">
             <button type="button" className="button button-danger" disabled={busy} onClick={save}>

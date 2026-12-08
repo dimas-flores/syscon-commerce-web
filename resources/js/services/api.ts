@@ -3,6 +3,9 @@ import type {
   AdminProduct,
   AdminOrderList,
   AdminPage,
+  DestinationStock,
+  StockDestination,
+  StockMovement,
   AdminPayment,
   AuditEntry,
   InternalUse,
@@ -184,7 +187,8 @@ export const api = {
   /** MANUAL returns the order's existing request; a gateway reuses its pending attempt or opens a new one. */
   createPayment: (orderId: string, provider: 'MANUAL' | 'SANDBOX' | 'MERCADOPAGO' = 'MANUAL') =>
     request<Payment>('/payments', { method: 'POST', body: json({ orderId, provider }) }),
-  paymentMethods: () => request<{ manual: boolean; gateways: string[]; reservationHours?: number }>('/payment-methods'),
+  paymentMethods: () =>
+    request<{ manual: boolean; gateways: string[]; reservationHours?: number }>('/payment-methods'),
   payment: (id: string) => request<Payment>(`/payments/${encodeURIComponent(id)}`),
   saveProduct: (product: Omit<Product, 'id'>) =>
     request<Product>('/admin/products', { method: 'POST', body: json(product) }),
@@ -336,6 +340,24 @@ export const api = {
     request<AdminPage<InternalUse>>(`/admin/internal-uses${query({ page })}`),
   createInternalUse: (use: { productId: string; quantity: number; reason: string }) =>
     request<InternalUse>('/admin/internal-uses', { method: 'POST', body: json(use) }),
+  destinationStock: (filters: { q?: string; page?: number }) =>
+    request<AdminPage<DestinationStock>>(`/admin/inventory/stock${query(filters)}`),
+  transferStock: (transfer: {
+    productId: string;
+    from: StockDestination;
+    to: StockDestination;
+    quantity: number;
+    reason: string;
+  }) =>
+    request<{ stock: DestinationStock; movement: StockMovement }>('/admin/inventory/transfers', {
+      method: 'POST',
+      body: json(transfer),
+    }),
+  stockMovements: (filters: {
+    productId?: string;
+    destination?: StockDestination;
+    page?: number;
+  }) => request<AdminPage<StockMovement>>(`/admin/inventory/movements${query(filters)}`),
   /** The platform assigns series and number; asking again for the order's document returns it. */
   createInvoice: (
     invoice: InvoiceCustomer & {

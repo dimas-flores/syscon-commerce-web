@@ -6,7 +6,10 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
-/** Wholesale purchases and internal use (/api/admin/purchases, /api/admin/internal-uses), requires inventory:manage. */
+/**
+ * Wholesale purchases, internal use, stock by destination, transfers and the movement log
+ * (/api/admin/purchases, /api/admin/internal-uses, /api/admin/inventory/*); all require inventory:manage.
+ */
 class InventoryGatewayController extends GatewayController
 {
     public function purchases(Request $request): JsonResponse
@@ -43,7 +46,38 @@ class InventoryGatewayController extends GatewayController
         return $this->stockChanged($this->api->authenticated('POST', '/api/admin/internal-uses', $data));
     }
 
-    /** Both movements change the stock the store shows. */
+    private const DESTINATIONS = 'SALE,INTERNAL_USE,WARRANTY,DEMO';
+
+    /** Stock of each product in sale, internal use, warranty and demonstration. */
+    public function stock(Request $request): JsonResponse
+    {
+        if ($error = $this->requirePermission('inventory:manage')) return $error;
+        $data = $request->validate(['page' => 'nullable|integer|min:1', 'q' => 'nullable|string|max:100']);
+        return $this->reply($this->api->authenticated('GET', '/api/admin/inventory/stock'.OrderGatewayController::query($data)));
+    }
+
+    /** Moves units between destinations; only what is in sale can be bought. */
+    public function transfer(Request $request): JsonResponse
+    {
+        if ($error = $this->requirePermission('inventory:manage')) return $error;
+        $data = $request->validate([
+            'productId' => 'required|uuid',
+            'from' => 'required|string|in:'.self::DESTINATIONS,
+            'to' => 'required|string|in:'.self::DESTINATIONS.'|different:from',
+            'quantity' => 'required|integer|min:1|max:100000',
+            'reason' => 'required|string|min:3|max:255',
+        ]);
+        return $this->stockChanged($this->api->authenticated('POST', '/api/admin/inventory/transfers', $data));
+    }
+
+    public function movements(Request $request): JsonResponse
+    {
+        if ($error = $this->requirePermission('inventory:manage')) return $error;
+        $data = $request->validate(['page' => 'nullable|integer|min:1', 'productId' => 'nullable|uuid', 'destination' => 'nullable|string|in:'.self::DESTINATIONS]);
+        return $this->reply($this->api->authenticated('GET', '/api/admin/inventory/movements'.OrderGatewayController::query($data)));
+    }
+
+    /** Purchases, internal uses and transfers change the stock the store shows. */
     private function stockChanged(array $result): JsonResponse
     {
         if ($result['status'] < 300) Cache::forget('catalog.products');

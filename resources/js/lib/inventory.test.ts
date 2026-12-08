@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Product } from '../types';
 import { toCsv } from './csv';
-import { stockBy, stockTotals } from './inventory';
+import { movableUnits, movementRoute, stockBy, stockTotals, transferError } from './inventory';
 
 const product = (id: string, patch: Partial<Product>): Product => ({
   id,
@@ -33,5 +33,57 @@ describe('inventory figures', () => {
   });
   it('quotes CSV cells that contain separators or quotes', () => {
     expect(toCsv(['a', 'b'], [['x;y', 'di "hola"']])).toBe('a;b\r\n"x;y";"di ""hola"""');
+  });
+});
+
+describe('stock by destination', () => {
+  const row = {
+    productId: 'p1',
+    sku: 'CAM-1',
+    name: 'Cámara IP',
+    sale: 5,
+    reserved: 2,
+    available: 3,
+    internalUse: 1,
+    warranty: 0,
+    demo: 2,
+    total: 8,
+  };
+
+  it('moves out of sale only what orders have not reserved', () => {
+    expect(movableUnits(row, 'SALE')).toBe(3);
+    expect(movableUnits(row, 'DEMO')).toBe(2);
+    expect(transferError(row, 'SALE', 'WARRANTY', '3', 'Cambio por garantía')).toBeNull();
+    expect(transferError(row, 'SALE', 'WARRANTY', '4', 'Cambio por garantía')).toBe(
+      'Solo puedes mover 3 de venta: 2 están reservadas por pedidos.',
+    );
+    expect(transferError({ ...row, available: 0, sale: 2 }, 'SALE', 'DEMO', '1', 'Muestra')).toBe(
+      'No hay unidades libres en venta: las 2 restantes están reservadas por pedidos.',
+    );
+  });
+
+  it('checks the destination, the quantity and the reason', () => {
+    expect(transferError(undefined, 'SALE', 'DEMO', '1', 'Muestra')).toBe('Elige el producto.');
+    expect(transferError(row, 'DEMO', 'DEMO', '1', 'Muestra')).toBe(
+      'Elige un destino distinto del origen.',
+    );
+    expect(transferError(row, 'WARRANTY', 'SALE', '1', 'Reparada')).toBe(
+      'No hay unidades en garantía.',
+    );
+    expect(transferError(row, 'DEMO', 'SALE', '1.5', 'Fin de la demo')).toBe(
+      'La cantidad debe ser un número entero mayor que cero.',
+    );
+    expect(transferError(row, 'DEMO', 'SALE', '3', 'Fin de la demo')).toBe(
+      'Solo hay 2 en demostración.',
+    );
+    expect(transferError(row, 'DEMO', 'SALE', '2', 'x')).toBe(
+      'Indica el motivo de la transferencia.',
+    );
+  });
+
+  it('describes where each movement went', () => {
+    expect(movementRoute({ from: 'SALE', to: 'WARRANTY' })).toBe('Venta → Garantía');
+    expect(movementRoute({ from: null, to: 'SALE' })).toBe('Entrada → Venta');
+    expect(movementRoute({ from: 'SALE', to: null })).toBe('Venta → Salida');
   });
 });
